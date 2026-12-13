@@ -1,0 +1,120 @@
+# Test profile (2026-12-10): Qwen4-35B-A3B on stock TensorFold 1.4.2, no patch of ours, built with
+# -Dflashnext-qwen4-moe=true (volume ieti-native117-v142q-build, benchmarks/tensorfold-zig-117-20261027/variants/v142q).
+# Serves the published TFQ5 pack (4.5 bpw routed experts, BF16 dense layers). With BF16 dense layers 1.4.2 opens it on
+# its Qwen4 CUDA engine, not on Flash Next: no image input there, and on 2026-12-10 it was far slower than NVFP4
+# (48 tok/s at 16 streams against 359; a cold 74k prompt did not finish in 7 minutes; 74 GiB used after load).
+# The 1.4.2 decode gain (47.0 to 53.3 tok/s) was measured on another pack: the same TFQ5 experts with MLX 4-bit dense
+# layers, which opens on Flash Next. Nobody publishes it. To try one, set TENSORFOLD_MODEL_ID/REVISION to an MLX
+# checkpoint whose config has a top-level "quantization" of 4 bits, group size 32, affine; this profile links the
+# expert shards of TENSORFOLD_EXPERTS_ID beside it. mlx-community/Qwen4-35B-A3B-4bit is group 64 and is refused.
+# It never builds or downloads. Fetch the weights once on the server (about 44 GiB):
+#   docker run --rm --entrypoint hf -v ieti-qwen4-35b-a3b-tensorfold-tfq5-hf-cache:/root/.cache/huggingface \
+#     <the vLLM qwen4 image> download aakaashj/Qwen4-35B-A3B-TFQ-Ultra --revision 4671d4bc01d8e734cea07942a40304162449a367
+# Only one model fits on a Spark: stop the production container first. Test port is loopback only.
+name: ieti-qwen4-35b-a3b-tensorfold-142-tfq5
+services:
+  qwen4-tensorfold-142-tfq5:
+    image: nvcr.io/nvidia/pytorch:26.07-py3@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c
+    platform: linux/arm64
+    pull_policy: missing
+    labels:
+      com.ieti.inference: "true"
+      com.ieti.profile: "qwen4-35b-a3b-tensorfold-142-tfq5-128gb.yml"
+    container_name: qwen4_35b_a3b_tensorfold_142_tfq5_cuda
+    restart: ${TENSORFOLD_RESTART:-no}
+    init: true
+    stop_grace_period: 60s
+    ipc: host
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ports:
+      - "${TENSORFOLD_BIND_ADDRESS:-127.0.0.1}:${TENSORFOLD_BIND_PORT:-8007}:8000"
+    volumes:
+      - upstream-runtime:/opt/ieti-tf116:ro
+      - jpeg-runtime:/opt/ieti-tf114:ro
+      - native-build:/opt/ieti-native:ro
+      - checkpoint-cache:/root/.cache/huggingface:ro
+    environment:
+      MODEL_ID: "${TENSORFOLD_MODEL_ID:-aakaashj/Qwen4-35B-A3B-TFQ-Ultra}"
+      MODEL_REVISION: "${TENSORFOLD_MODEL_REVISION:-4671d4bc01d8e734cea07942a40304162449a367}"
+      EXPERTS_ID: "${TENSORFOLD_EXPERTS_ID:-aakaashj/Qwen4-35B-A3B-TFQ-Ultra}"
+      EXPERTS_REVISION: "${TENSORFOLD_EXPERTS_REVISION:-4671d4bc01d8e734cea07942a40304162449a367}"
+      SERVED_NAME: "${TENSORFOLD_SERVED_NAME:-Qwen4-35B-A3B-TFQ5-Ultra}"
+      NATIVE_BINARY: /opt/ieti-native/install/native/bin/tensorfold-native
+      # 1.1.6's grammar library; 1.1.4's runtime only for libturbojpeg (vision)
+      LD_LIBRARY_PATH: /opt/ieti-tf116/tensorfold-1.1.6-linux-aarch64/lib:/opt/ieti-tf114/tensorfold-1.1.4-linux-aarch64/lib
+      CONTEXT_LENGTH: "${TENSORFOLD_CONTEXT:-75000}"
+      PARALLEL_STREAMS: "${TENSORFOLD_STREAMS:-16}"
+      TENSORFOLD_PROMPT_CACHE_GIB: "${TENSORFOLD_PROMPT_CACHE_GIB:-24}"
+      TENSORFOLD_KV_CACHE: "${TENSORFOLD_KV_CACHE:-bf16}"
+      REASONING_EFFORT: "${QWEN4_REASONING:-low}"
+      TENSORFOLD_NO_UPDATE_CHECK: "1"
+      DRAFTS_ENABLED: "${TENSORFOLD_DRAFTS_ENABLED:-1}"
+      VISION_ENABLED: "${TENSORFOLD_VISION_ENABLED:-0}"
+      # New in 1.4.2, off unless set: MiB of prepared images kept for reuse (--vision-image-cache-mib).
+      VISION_IMAGE_CACHE_MIB: "${TENSORFOLD_VISION_IMAGE_CACHE_MIB:-0}"
+      # Experiments: space-separated VAR=value pairs exported before the server starts, and extra serve options.
+      TF_EXTRA_ENV: "${TF_EXTRA_ENV:-}"
+      TF_EXTRA_ARGS: "${TF_EXTRA_ARGS:-}"
+    command:
+      - /bin/bash
+      - -lc
+      - |
+        set -euo pipefail
+        cd /opt/ieti-native/install/native/bin
+        sha256sum -c SHA256SUMS
+        "$${NATIVE_BINARY}" --version
+        if [ -n "$${TF_EXTRA_ENV}" ]; then export $${TF_EXTRA_ENV}; echo "extra env: $${TF_EXTRA_ENV}"; fi
+        SNAP="/root/.cache/huggingface/hub/models--$${MODEL_ID//\//--}/snapshots/$${MODEL_REVISION}"
+        test -f "$$SNAP/config.json"
+        EXPERTS="/root/.cache/huggingface/hub/models--$${EXPERTS_ID//\//--}/snapshots/$${EXPERTS_REVISION}"
+        test -f "$$EXPERTS/moe_L00.tffp5"
+        test -f "$$EXPERTS/pw_v5_tables.bin"
+        # Serve a folder that links the MLX checkpoint's files and the TFQ5 expert shards side by side.
+        MODEL_PATH=/tmp/model
+        mkdir -p "$$MODEL_PATH"
+        for f in "$$SNAP"/*; do ln -sf "$$f" "$$MODEL_PATH/"; done
+        for f in "$$EXPERTS"/moe_*.tffp5 "$$EXPERTS"/pw_v5_tables.bin; do ln -sf "$$f" "$$MODEL_PATH/"; done
+        if [ -d "$$SNAP/tokenizer-compat" ]; then
+          rm -f "$$MODEL_PATH/tokenizer-compat"
+          for f in "$$SNAP"/tokenizer-compat/*; do ln -sf "$$f" "$$MODEL_PATH/"; done
+        fi
+        options=()
+        if [ "$${DRAFTS_ENABLED}" = 0 ]; then options+=(--no-drafts); fi
+        if [ "$${VISION_ENABLED}" = 1 ]; then options+=(--vision --vision-max-images 1 --vision-image-tokens 4096); fi
+        if [ "$${VISION_ENABLED}" = 1 ] && [ "$${VISION_IMAGE_CACHE_MIB}" != 0 ]; then options+=(--vision-image-cache-mib "$${VISION_IMAGE_CACHE_MIB}"); fi
+        exec "$${NATIVE_BINARY}" serve "$$MODEL_PATH" \
+          --host 0.0.0.0 --port 8000 --name "$${SERVED_NAME}" \
+          --context "$${CONTEXT_LENGTH}" --parallel "$${PARALLEL_STREAMS}" \
+          --max-tokens 32768 --temperature 0.1 --top-p 0.95 --top-k 20 \
+          --thinking --reasoning-effort "$${REASONING_EFFORT}" --thinking-budget 1024 \
+          --prompt-cache-gib "$${TENSORFOLD_PROMPT_CACHE_GIB}" \
+          --kv-cache "$${TENSORFOLD_KV_CACHE}" \
+          "$${options[@]}" $${TF_EXTRA_ARGS} --no-update-check
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5).read()"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+volumes:
+  native-build:
+    external: true
+    name: ${TENSORFOLD_NATIVE_VOLUME:-ieti-native117-v142q-build}
+  upstream-runtime:
+    external: true
+    name: ieti-tensorfold-116-runtime
+  jpeg-runtime:
+    external: true
+    name: ieti-tensorfold-114-runtime
+  checkpoint-cache:
+    external: true
+    name: ${TENSORFOLD_CHECKPOINT_VOLUME:-ieti-qwen4-35b-a3b-tensorfold-tfq5-hf-cache}

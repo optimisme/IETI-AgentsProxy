@@ -12,7 +12,20 @@ served = [0]
 
 def health(base):
     with urllib.request.urlopen(base + '/health', timeout=5) as r:
-        h = json.load(r)
+        body = r.read()
+    if not body.strip():  # vLLM: /health has no body, the counters are Prometheus gauges
+        gauges = {}
+        try:
+            with urllib.request.urlopen(base + '/metrics', timeout=5) as r:
+                for line in r.read().decode().splitlines():
+                    if line.startswith(('vllm:num_requests_running', 'vllm:num_requests_waiting')):
+                        gauges[line.split('{')[0].split()[0]] = int(float(line.rsplit(' ', 1)[1]))
+        except OSError:
+            pass
+        return {'requests_running': gauges.get('vllm:num_requests_running', 0),
+                'requests_waiting': gauges.get('vllm:num_requests_waiting', 0),
+                'requests_total': served[0], 'memory': None}
+    h = json.loads(body)
     if 'requests_total' in h:
         return h
     live = h.get('live', {})

@@ -1,0 +1,115 @@
+# From docker/: docker compose -f models/qwen4-35b-a3b-vllm-qwen-fp8-mtp-128gb.yml up -d
+# Served model: Qwen/Qwen4-35B-A3B-FP8
+# TEST PROFILE (2026-12-04): Qwen4-35B-A3B, Qwen's own FP8 checkpoint, on vLLM's day-0 image at our 16 streams x 75k
+# tokens, to compare with Flash Next on TensorFold. Single 128GB DGX Spark / GB10.
+# Why vLLM: TensorFold's CUDA engine refuses this checkpoint's shapes (ashhart/TensorFold issue 6281, open) and its
+# TFQ5 route is an unmerged pull request (6286). vLLM's image was checked on a GB10 in vllm-project/vllm PR 71760;
+# the flags below are that recipe's, with our context, streams and port.
+# GB10 specifics: the KV cache is fp8 (the image's nvfp4 kernels cover sm_120, not GB10's sm_121); the 20.5 GB
+# n-gram table stays in pinned host memory, which is the same memory here.
+# Memory: QWEN4_GPU_FRACTION is vLLM's share of the 121.6 GiB. The recipe's 0.75 gave 8.2 GiB of KV (about 690k
+# tokens); 16 x 75k is 1.2M tokens, so the default here is higher. Check "max_model_len"/KV lines in the log.
+# Needs about 100 GiB of free memory at start: stop any other model first (one profile per machine).
+# The model reasons by default (reasoning_effort high). QWEN4_REASONING sets the server default, "low" to match the
+# Flash Next production profile; a request overrides it with "chat_template_kwargs": {"reasoning_effort": "off"}.
+# It never downloads: HF_HUB_OFFLINE=1. Fetch the weights once on the server (about 56 GiB):
+#   docker run --rm --entrypoint hf -v ieti-qwen4-35b-a3b-vllm-fp8-hf-cache:/root/.cache/huggingface \
+#     vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286 \
+#     download Qwen/Qwen4-35B-A3B-FP8 --revision 4d35041fcd017a5608bd83bb65388757919d029c
+# Test port is loopback only.
+name: ieti-qwen4-35b-a3b-vllm-fp8
+
+services:
+  qwen4-vllm:
+    # vllm/vllm-openai:qwen4 as published 2026-12-04 (multi-arch index; arm64 inside).
+    image: vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286
+    platform: linux/arm64
+    pull_policy: missing
+    labels:
+      com.ieti.inference: "true"
+      com.ieti.profile: "qwen4-35b-a3b-vllm-qwen-fp8-mtp-128gb.yml"
+    container_name: qwen4_35b_a3b_vllm_fp8_cuda
+    restart: ${QWEN4_RESTART:-no}
+    init: true
+    stop_grace_period: 60s
+    ipc: host
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ports:
+      - "${QWEN4_BIND_ADDRESS:-127.0.0.1}:${QWEN4_BIND_PORT:-8007}:8000"
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+      - vllm-cache:/root/.cache/vllm
+      - flashinfer-cache:/root/.cache/flashinfer
+    environment:
+      HF_HOME: /root/.cache/huggingface
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_CACHE_ROOT: /root/.cache/vllm
+      VLLM_NO_USAGE_STATS: "1"
+      VLLM_USE_RUST_FRONTEND: "${QWEN4_RUST_FRONTEND:-1}"
+      # A start with the checkpoint still in the page cache took up to 739 s on a GB10 (default limit: 600 s).
+      VLLM_ENGINE_READY_TIMEOUT_S: "3600"
+      PYTHONUNBUFFERED: "1"
+      MODEL_ID: "${QWEN4_MODEL_ID:-Qwen/Qwen4-35B-A3B-FP8}"
+      MODEL_REVISION: "${QWEN4_MODEL_REVISION:-4d35041fcd017a5608bd83bb65388757919d029c}"
+      CONTEXT_LENGTH: "${QWEN4_CONTEXT:-75000}"
+      PARALLEL_STREAMS: "${QWEN4_STREAMS:-16}"
+      GPU_FRACTION: "${QWEN4_GPU_FRACTION:-0.82}"
+      DRAFT_TOKENS: "${QWEN4_DRAFT_TOKENS:-3}"
+      REASONING_EFFORT: "${QWEN4_REASONING:-low}"
+      IMAGES_PER_PROMPT: "${QWEN4_IMAGES:-1}"
+      # Experiments: extra `vllm serve` arguments, space separated (no profile edit).
+      EXTRA_ARGS: "${QWEN4_EXTRA_ARGS:-}"
+    entrypoint: ["/bin/bash", "-lc"]
+    command:
+      - |
+        set -euo pipefail
+        options=()
+        if [ "$${DRAFT_TOKENS}" != 0 ]; then
+          options+=(--speculative-config "{\"method\":\"mtp\",\"num_speculative_tokens\":$${DRAFT_TOKENS},\"index_share_for_mtp_iteration\":true}")
+        fi
+        if [ -n "$${REASONING_EFFORT}" ]; then
+          options+=(--default-chat-template-kwargs "{\"reasoning_effort\":\"$${REASONING_EFFORT}\"}")
+        fi
+        echo "context=$${CONTEXT_LENGTH} streams=$${PARALLEL_STREAMS} gpu_fraction=$${GPU_FRACTION} drafts=$${DRAFT_TOKENS} reasoning=$${REASONING_EFFORT} extra=$${EXTRA_ARGS}"
+        # shellcheck disable=SC2086
+        exec vllm serve "$${MODEL_ID}" --revision "$${MODEL_REVISION}" \
+          --served-model-name "$${MODEL_ID}" \
+          --host 0.0.0.0 --port 8000 \
+          --trust-remote-code \
+          --enable-prefix-caching \
+          --tensor-parallel-size 1 \
+          --max-model-len "$${CONTEXT_LENGTH}" \
+          --max-num-seqs "$${PARALLEL_STREAMS}" \
+          --disable-flashinfer-autotune \
+          --attention-config.indexer_kv_dtype fp8 \
+          --kv-cache-dtype fp8 \
+          --gpu-memory-utilization "$${GPU_FRACTION}" \
+          --limit-mm-per-prompt "{\"image\":$${IMAGES_PER_PROMPT},\"video\":0}" \
+          --enable-auto-tool-choice \
+          --tool-call-parser qwen4 \
+          --reasoning-parser qwen4 \
+          "$${options[@]}" $${EXTRA_ARGS}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60m
+
+volumes:
+  hf-cache:
+    name: ieti-qwen4-35b-a3b-vllm-fp8-hf-cache
+  vllm-cache:
+    name: ieti-qwen4-35b-a3b-vllm-fp8-vllm-cache
+  flashinfer-cache:
+    name: ieti-qwen4-35b-a3b-vllm-fp8-flashinfer-cache

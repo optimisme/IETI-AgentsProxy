@@ -1,5 +1,38 @@
 # Models Docker
 
+## Perfil vàlid per defecte: Qwen4-35B-A3B amb TensorFold 1.4.2 (10 de desembre, revisió del 13)
+
+El perfil [`qwen4-35b-a3b-tensorfold-142-nvfp4-128gb.yml`](models/qwen4-35b-a3b-tensorfold-142-nvfp4-128gb.yml)
+és el que serveixen la 2225 i la 2226 des del 10 de desembre: TensorFold 1.4.2
+sense cap patch nostre, compilat amb `-Dflashnext-qwen4-moe=true`, sobre el
+checkpoint NVFP4 `RadixArk/Qwen4-35B-A3B-NVFP4`. Setze fluxos a 75k tokens, KV
+bf16, drafts, raonament `low` i entrada d'imatges.
+
+Des del 13 de desembre el perfil fixa la revisió `b5e5f103` del checkpoint, que
+és la versió preferida: porta el capçal de drafts MTP que Qwen va actualitzar
+el 7 de desembre. El model és el mateix i la qualitat mesurada també (76/80
+codi, 18/20 eines, 16/16 format), però s'accepten més drafts per ronda (4,8
+davant de 2,7 amb un flux) i el decode puja: 107 tokens/s amb un flux (abans
+76), 236 amb quatre (179), 436 amb setze (358), i 233 en la càrrega d'agent de
+setze usuaris (215). Cada flux de 75k ocupa 2,08 GiB en lloc d'1,93. La prova
+de capacitat 16×74k no s'ha repetit amb aquesta revisió. Per tornar a la
+revisió inicial: `TENSORFOLD_MODEL_REVISION=7d83fac3c8f038eebf69d6373e332853fb5001a7`.
+Dades a [`benchmarks/qwen4-nvfp4-b5e5-20261213/results/`](benchmarks/qwen4-nvfp4-b5e5-20261213/results/).
+
+Les xifres següents són de la revisió inicial (`7d83fac3`). Respecte de la 1.4.1 dona les
+mateixes velocitats (359 tokens/s de decode amb setze fluxos, 213 en la càrrega
+d'agent, 21 s un prompt fred de 74k) i tornades amb les setze finestres plenes
+un 12% més ràpides (165 i 152 s davant de 188 i 172). Sense valors d'entorn
+publica al port local 8007 sense reinici, per a proves; en servei s'arrenca amb
+`TENSORFOLD_BIND_ADDRESS=0.0.0.0 TENSORFOLD_BIND_PORT=8000 TENSORFOLD_RESTART=unless-stopped`
+i [`up.sh`](benchmarks/qwen4-35b-a3b-tf142-20261210/results/up.sh). El perfil
+anterior, [`qwen4-35b-a3b-tensorfold-141-nvfp4-128gb.yml`](models/qwen4-35b-a3b-tensorfold-141-nvfp4-128gb.yml),
+queda com a tornada enrere. El perfil
+[`qwen4-35b-a3b-tensorfold-142-tfq5-128gb.yml`](models/qwen4-35b-a3b-tensorfold-142-tfq5-128gb.yml)
+és només experimental: el paquet TFQ5 publicat va molt més lent (48 tokens/s
+amb setze fluxos). Dades a
+[`benchmarks/qwen4-35b-a3b-tf142-20261210/results/`](benchmarks/qwen4-35b-a3b-tf142-20261210/results/).
+
 ## Flash-Next: millor build TensorFold Zig (28 d'octubre)
 
 El perfil [`qwen38-flash-next-tensorfold-117-mlx-4bit-vision-128gb-best.yml`](models/qwen38-flash-next-tensorfold-117-mlx-4bit-vision-128gb-best.yml)

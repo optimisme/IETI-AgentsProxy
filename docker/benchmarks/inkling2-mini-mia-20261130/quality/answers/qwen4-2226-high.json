@@ -1,0 +1,2365 @@
+{
+ "url": "http://127.0.0.1:18007",
+ "model": "Qwen/Qwen4-35B-A3B-FP8",
+ "max_tokens": 30000,
+ "samples": 2,
+ "wall_seconds": 1056.3,
+ "results": [
+  {
+   "kind": "coding",
+   "case_id": "e01",
+   "sample": 0,
+   "content": "```python\ndef sum_of_evens(nums):\n    \"\"\"Return the sum of the even integers in `nums`.\n\n    Negative even numbers are included, zero counts as even, and an empty\n    list yields 0.\n    \"\"\"\n    return sum(n for n in nums if n % 2 == 0)\n```",
+   "reasoning_len": 554,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 98,
+    "total_tokens": 313,
+    "completion_tokens": 215,
+    "completion_tokens_details": {
+     "reasoning_tokens": 143
+    }
+   },
+   "elapsed": 8.44,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e01",
+   "sample": 1,
+   "content": "```python\nfrom typing import List\n\n\ndef sum_of_evens(nums: List[int]) -> int:\n    \"\"\"Return the sum of the even integers in ``nums``.\n\n    A number is considered even when it is divisible by 2, so negative\n    even numbers count and 0 is treated as even. An empty list sums to 0.\n\n    >>> sum_of_evens([1, 2, 3, 4, 5])\n    6\n    >>> sum_of_evens([-4, -3, 0, 7, 10])\n    6\n    >>> sum_of_evens([])\n    0\n    \"\"\"\n    return sum(n for n in nums if n % 2 == 0)\n```",
+   "reasoning_len": 318,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 98,
+    "total_tokens": 341,
+    "completion_tokens": 243,
+    "completion_tokens_details": {
+     "reasoning_tokens": 78
+    }
+   },
+   "elapsed": 9.68,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e02",
+   "sample": 0,
+   "content": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Return True if `s` reads the same forwards and backwards, considering\n    only letters and digits and ignoring case.\n\n    Empty strings, and strings containing no letters or digits, are\n    palindromes (True).\n\n    Only the Python standard library is used.\n    \"\"\"\n    if not isinstance(s, str):\n        raise TypeError(f\"expected str, got {type(s).__name__}\")\n\n    # Normalize case first (casefold handles more Unicode cases than lower),\n    # then keep only alphanumeric characters.\n    filtered = [ch for ch in s.casefold() if ch.isalnum()]\n\n    # List comparison yields a genuine bool.\n    return bool(filtered == filtered[::-1])\n```",
+   "reasoning_len": 2235,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 114,
+    "total_tokens": 824,
+    "completion_tokens": 710,
+    "completion_tokens_details": {
+     "reasoning_tokens": 543
+    }
+   },
+   "elapsed": 32.7,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e02",
+   "sample": 1,
+   "content": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if `s` reads the same forwards and backwards.\n\n    Only letters and digits are considered (everything else is skipped) and\n    letter case is ignored. An empty string, or one containing no letters or\n    digits at all, is considered a palindrome.\n    \"\"\"\n    left = 0\n    right = len(s) - 1\n\n    while left < right:\n        # Advance past characters that are not letters or digits.\n        while left < right and not s[left].isalnum():\n            left += 1\n        while left < right and not s[right].isalnum():\n            right -= 1\n\n        # Compare the next pair of significant characters, case-insensitively.\n        if s[left].lower() != s[right].lower():\n            return False\n\n        left += 1\n        right -= 1\n\n    return True\n```",
+   "reasoning_len": 1657,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 114,
+    "total_tokens": 725,
+    "completion_tokens": 611,
+    "completion_tokens_details": {
+     "reasoning_tokens": 409
+    }
+   },
+   "elapsed": 26.17,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e03",
+   "sample": 0,
+   "content": "```python\ndef fizzbuzz_list(n):\n    \"\"\"Return the FizzBuzz list for the numbers 1..n as strings.\n\n    Multiples of 15 -> 'FizzBuzz', of 3 -> 'Fizz', of 5 -> 'Buzz',\n    everything else -> the number as a string. n <= 0 gives an empty list.\n    \"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n must be an integer\")\n    if n <= 0:\n        return []\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result\n```",
+   "reasoning_len": 1107,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 127,
+    "total_tokens": 646,
+    "completion_tokens": 519,
+    "completion_tokens_details": {
+     "reasoning_tokens": 309
+    }
+   },
+   "elapsed": 19.44,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e03",
+   "sample": 1,
+   "content": "```python\ndef fizzbuzz_list(n):\n    \"\"\"Return a list of n FizzBuzz strings for the numbers 1..n.\n\n    'FizzBuzz' for multiples of 15, 'Fizz' for multiples of 3,\n    'Buzz' for multiples of 5, otherwise the number as a string.\n\n    >>> fizzbuzz_list(5)\n    ['1', '2', 'Fizz', '4', 'Buzz']\n    >>> fizzbuzz_list(15)[-1]\n    'FizzBuzz'\n    >>> fizzbuzz_list(0)\n    []\n    \"\"\"\n    return [\n        \"FizzBuzz\" if i % 15 == 0 else\n        \"Fizz\" if i % 3 == 0 else\n        \"Buzz\" if i % 5 == 0 else\n        str(i)\n        for i in range(1, n + 1)\n    ]\n```",
+   "reasoning_len": 1156,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 127,
+    "total_tokens": 627,
+    "completion_tokens": 500,
+    "completion_tokens_details": {
+     "reasoning_tokens": 298
+    }
+   },
+   "elapsed": 19.86,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e04",
+   "sample": 0,
+   "content": "```python\ndef count_vowels(s):\n    \"\"\"Return the number of vowels in the string s.\n\n    Vowels are the characters 'a', 'e', 'i', 'o', 'u' in either upper\n    or lower case. 'y' is not counted as a vowel.\n    \"\"\"\n    vowels = frozenset(\"aeiouAEIOU\")\n    return sum(1 for ch in s if ch in vowels)\n```",
+   "reasoning_len": 841,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 98,
+    "total_tokens": 417,
+    "completion_tokens": 319,
+    "completion_tokens_details": {
+     "reasoning_tokens": 218
+    }
+   },
+   "elapsed": 13.79,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e04",
+   "sample": 1,
+   "content": "```python\ndef count_vowels(s):\n    \"\"\"Return the number of vowel characters (a, e, i, o, u in either case) in `s`.\"\"\"\n    return sum(1 for ch in s if ch in \"aeiouAEIOU\")\n```",
+   "reasoning_len": 291,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 98,
+    "total_tokens": 229,
+    "completion_tokens": 131,
+    "completion_tokens_details": {
+     "reasoning_tokens": 69
+    }
+   },
+   "elapsed": 5.63,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e05",
+   "sample": 0,
+   "content": "```python\ndef second_largest(nums):\n    \"\"\"Return the second largest distinct value in nums, or None if there are\n    fewer than two distinct values.\"\"\"\n    distinct = set()\n    for n in nums:\n        distinct.add(n)\n\n    if len(distinct) < 2:\n        return None\n\n    largest = None\n    second = None\n    for value in distinct:\n        if largest is None or value > largest:\n            largest, second = value, largest\n        elif second is None or value > second:\n            second = value\n\n    return second\n```",
+   "reasoning_len": 878,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 91,
+    "total_tokens": 419,
+    "completion_tokens": 328,
+    "completion_tokens_details": {
+     "reasoning_tokens": 199
+    }
+   },
+   "elapsed": 13.1,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e05",
+   "sample": 1,
+   "content": "```python\ndef second_largest(nums):\n    \"\"\"Return the second largest distinct value in `nums`.\n\n    Returns None if `nums` contains fewer than two distinct values.\n    \"\"\"\n    largest = None\n    second = None\n\n    for value in nums:\n        if largest is None or value > largest:\n            # A new maximum: the old maximum becomes the runner-up.\n            second = largest\n            largest = value\n        elif value != largest:\n            # A duplicate of the maximum is ignored; otherwise update runner-up.\n            if second is None or value > second:\n                second = value\n\n    return second\n```",
+   "reasoning_len": 1768,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 91,
+    "total_tokens": 715,
+    "completion_tokens": 624,
+    "completion_tokens_details": {
+     "reasoning_tokens": 484
+    }
+   },
+   "elapsed": 25.91,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e06",
+   "sample": 0,
+   "content": "```python\ndef reverse_words(s):\n    \"\"\"Return the words of ``s`` in reverse order, joined by single spaces.\n\n    Words are maximal runs of non-whitespace characters; leading, trailing\n    and repeated whitespace is ignored. A string with no words yields ''.\n    \"\"\"\n    return ' '.join(reversed(s.split()))\n```",
+   "reasoning_len": 280,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 105,
+    "total_tokens": 249,
+    "completion_tokens": 144,
+    "completion_tokens_details": {
+     "reasoning_tokens": 69
+    }
+   },
+   "elapsed": 6.5,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e06",
+   "sample": 1,
+   "content": "```python\ndef reverse_words(s):\n    \"\"\"Return the words of ``s`` in reverse order, joined by single spaces.\n\n    Words are runs of non-whitespace characters. Any amount of leading,\n    trailing or repeated whitespace between words is ignored. A string\n    containing no words (including the empty string) yields ''.\n    \"\"\"\n    if not s:\n        return ''\n    return ' '.join(reversed(s.split()))\n```",
+   "reasoning_len": 379,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 105,
+    "total_tokens": 296,
+    "completion_tokens": 191,
+    "completion_tokens_details": {
+     "reasoning_tokens": 94
+    }
+   },
+   "elapsed": 8.19,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e07",
+   "sample": 0,
+   "content": "```python\ndef flatten(items):\n    \"\"\"Return a new flat list containing every non-list element of ``items``.\n\n    Nesting is followed to arbitrary depth, and the original left-to-right\n    order of the leaf elements is preserved.  Only objects whose type is\n    exactly ``list`` are flattened; strings, tuples, and any other objects\n    are treated as single, indivisible elements.\n\n    The traversal is iterative (an explicit stack), so very deep nesting\n    will not hit Python's recursion limit.\n    \"\"\"\n    result = []\n    stack = []\n\n    if isinstance(items, list):\n        stack.extend(reversed(items))\n    else:\n        stack.append(items)\n\n    while stack:\n        item = stack.pop()\n        if isinstance(item, list):\n            # Push children in reverse so they are popped in original order.\n            stack.extend(reversed(item))\n        else:\n            result.append(item)\n\n    return result\n```",
+   "reasoning_len": 2286,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 110,
+    "total_tokens": 860,
+    "completion_tokens": 750,
+    "completion_tokens_details": {
+     "reasoning_tokens": 540
+    }
+   },
+   "elapsed": 33.45,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e07",
+   "sample": 1,
+   "content": "```python\ndef flatten(items):\n    \"\"\"Return a new flat list containing every non-list element of `items`,\n    in original left-to-right order.\n\n    Only objects whose type is a list (or a subclass of one) are flattened;\n    strings, tuples and any other objects are kept as single elements.\n    The input is not modified. Implemented iteratively, so deeply nested\n    input cannot exhaust the recursion limit.\n    \"\"\"\n    result = []\n    stack = [iter(items)]  # stack of iterators, one per open nesting level\n\n    while stack:\n        for element in stack[-1]:\n            if isinstance(element, list):\n                stack.append(iter(element))\n                break  # resume from the newly pushed iterator\n            result.append(element)\n        else:\n            stack.pop()  # current level exhausted\n\n    return result\n```",
+   "reasoning_len": 1842,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 110,
+    "total_tokens": 731,
+    "completion_tokens": 621,
+    "completion_tokens_details": {
+     "reasoning_tokens": 435
+    }
+   },
+   "elapsed": 26.85,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e08",
+   "sample": 0,
+   "content": "```python\nfrom collections import Counter\n\n\ndef most_common_char(s):\n    \"\"\"\n    Return the character that occurs most often in the string `s`.\n\n    - Comparison is case-sensitive and spaces count as characters.\n    - If several characters tie for the highest count, the one with the\n      smallest character code (smallest by normal Python string comparison)\n      is returned.\n    - An empty string returns None.\n    \"\"\"\n    if s is None or len(s) == 0:\n        return None\n\n    counts = Counter(s)\n    # Sort key: highest count first (-count), then smallest character code.\n    best = min(counts.items(), key=lambda item: (-item[1], item[0]))\n    return best[0]\n```",
+   "reasoning_len": 727,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 114,
+    "total_tokens": 454,
+    "completion_tokens": 340,
+    "completion_tokens_details": {
+     "reasoning_tokens": 173
+    }
+   },
+   "elapsed": 14.67,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e08",
+   "sample": 1,
+   "content": "```python\nfrom collections import Counter\n\n\ndef most_common_char(s):\n    \"\"\"Return the most frequent character in `s`.\n\n    Case-sensitive; spaces count as ordinary characters. Ties are broken by\n    taking the smallest character (lowest character code) under normal\n    Python string comparison. Returns None for an empty string.\n    \"\"\"\n    if not s:\n        return None\n\n    counts = Counter(s)\n    highest = max(counts.values())\n    return min(ch for ch, n in counts.items() if n == highest)\n```",
+   "reasoning_len": 1420,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 114,
+    "total_tokens": 551,
+    "completion_tokens": 437,
+    "completion_tokens_details": {
+     "reasoning_tokens": 318
+    }
+   },
+   "elapsed": 19.95,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e09",
+   "sample": 0,
+   "content": "```python\nfrom collections import Counter\n\n\ndef is_anagram(a, b):\n    \"\"\"\n    Return True if `a` and `b` are anagrams of each other, ignoring case and\n    ignoring all whitespace characters. Every other character (letters,\n    digits, punctuation, symbols) must appear the same number of times in\n    both strings. Two strings that become empty once whitespace is removed\n    are considered anagrams.\n    \"\"\"\n\n    def _normalize(s):\n        # Lowercase first, then drop every whitespace character.\n        return Counter(c for c in s.lower() if not c.isspace())\n\n    return bool(_normalize(a) == _normalize(b))\n```",
+   "reasoning_len": 2158,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 121,
+    "total_tokens": 777,
+    "completion_tokens": 656,
+    "completion_tokens_details": {
+     "reasoning_tokens": 508
+    }
+   },
+   "elapsed": 31.3,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e09",
+   "sample": 1,
+   "content": "```python\nfrom collections import Counter\n\n\ndef _normalize(text):\n    \"\"\"Lowercase the text and drop every whitespace character from it.\"\"\"\n    return ''.join(ch for ch in text.lower() if not ch.isspace())\n\n\ndef is_anagram(a, b):\n    \"\"\"\n    Return True if `a` and `b` are anagrams of each other.\n\n    Comparison ignores letter case and all whitespace characters; every other\n    character (digits, punctuation, symbols, ...) must occur the same number\n    of times in both strings. Two strings that are empty (or whitespace-only)\n    are considered anagrams. The result is always a real bool.\n    \"\"\"\n    return bool(Counter(_normalize(a)) == Counter(_normalize(b)))\n```",
+   "reasoning_len": 836,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 121,
+    "total_tokens": 477,
+    "completion_tokens": 356,
+    "completion_tokens_details": {
+     "reasoning_tokens": 194
+    }
+   },
+   "elapsed": 17.25,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e10",
+   "sample": 0,
+   "content": "```python\nimport math\nfrom typing import List, Union\n\n\ndef gcd_list(nums: List[Union[int, float, str]]) -> int:\n    \"\"\"\n    Return the greatest common divisor of a list of integers.\n\n    Negative values are treated via their absolute value. The result is\n    always non-negative. An empty list (or a list of only zeros) yields 0.\n    \"\"\"\n    result = 0\n    if nums is None:\n        return 0\n    for value in nums:\n        # Accept anything convertible to an exact integer (reject non-integral floats/strings).\n        number = operator_index = None\n        try:\n            if isinstance(value, bool):\n                number = int(value)\n            elif isinstance(value, int):\n                number = value\n            elif isinstance(value, float):\n                if not value.is_integer():\n                    raise ValueError(\"non-integral float: %r\" % (value,))\n                number = int(value)\n            else:\n                number = int(str(value).strip())\n        except (TypeError, ValueError):\n            raise TypeError(\"gcd_list expects integers, got %r\" % (value,))\n\n        result = math.gcd(result, abs(number))\n        if result == 1:\n            # Early exit: gcd cannot get smaller than 1 from here.\n            return 1\n    return result\n```",
+   "reasoning_len": 144,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 103,
+    "total_tokens": 438,
+    "completion_tokens": 335,
+    "completion_tokens_details": {
+     "reasoning_tokens": 36
+    }
+   },
+   "elapsed": 14.28,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "e10",
+   "sample": 1,
+   "content": "```python\nfrom math import gcd\n\n\ndef gcd_list(nums):\n    \"\"\"Return the greatest common divisor of a list of integers (non-negative).\n\n    Negative values contribute their absolute value. An empty list, or a\n    list containing only zeros, yields 0.\n    \"\"\"\n    result = 0\n    for n in nums:\n        result = gcd(result, abs(n))\n        if result == 1:\n            break\n    return result if result >= 0 else -result\n```",
+   "reasoning_len": 1084,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 103,
+    "total_tokens": 480,
+    "completion_tokens": 377,
+    "completion_tokens_details": {
+     "reasoning_tokens": 268
+    }
+   },
+   "elapsed": 16.39,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h01",
+   "sample": 0,
+   "content": "```python\ndef max_overlap(intervals):\n    \"\"\"\n    Return the maximum number of closed integer intervals that share a common\n    integer point (an interval [s, e] contains both s and e, and intervals that\n    merely touch at an endpoint count as overlapping).\n\n    Uses a sweep line over the endpoints, so the cost is O(n log n) and does not\n    depend on the magnitude of the coordinates.\n    \"\"\"\n    if not intervals:\n        return 0\n\n    events = []\n    append = events.append\n    for interval in intervals:\n        start, end = interval[0], interval[1]\n        if start > end:  # be forgiving about ordering\n            start, end = end, start\n        append((start, 1))   # interval opens\n        append((end, -1))    # interval closes\n\n    # Sort by coordinate; at equal coordinates process opens (+1) before closes\n    # (-1) so that intervals meeting at a shared endpoint are counted together.\n    events.sort(key=lambda ev: (ev[0], -ev[1]))\n\n    best = 0\n    current = 0\n    for _, delta in events:\n        current += delta\n        if current > best:\n            best = current\n    return best if best > 0 else 0\n```",
+   "reasoning_len": 3262,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 160,
+    "total_tokens": 1288,
+    "completion_tokens": 1128,
+    "completion_tokens_details": {
+     "reasoning_tokens": 838
+    }
+   },
+   "elapsed": 51.29,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h01",
+   "sample": 1,
+   "content": "```python\ndef max_overlap(intervals):\n    \"\"\"\n    Return the maximum number of mutually overlapping closed integer intervals,\n    i.e. the largest number of intervals sharing one common integer point.\n\n    intervals: iterable of [start, end] with start <= end (endpoints included).\n    Coordinates may be arbitrarily large, so no coordinate-space iteration is used.\n\n    Time: O(n log n)  (dominated by the two sorts)\n    Space: O(n)\n    \"\"\"\n    ivs = list(intervals)\n    n = len(ivs)\n    if n == 0:\n        return 0\n\n    # Sort the endpoints of each side independently; a point p is covered by an\n    # interval iff that interval's start <= p and its end >= p. Sweeping the\n    # starts in increasing order, the currently open intervals are exactly those\n    # whose end >= current start, so the peak count of open intervals is the answer.\n    starts = sorted(iv[0] for iv in ivs)\n    ends = sorted(iv[1] for iv in ivs)\n\n    best = 0\n    open_count = 0\n    i = 0  # index into starts\n    j = 0  # index into ends (first end not yet \"closed off\")\n\n    while i < n:\n        if starts[i] <= ends[j]:\n            open_count += 1\n            i += 1\n            if open_count > best:\n                best = open_count\n        else:\n            # starts[i] > ends[j]: interval(s) ending at ends[j] are already done\n            open_count -= 1\n            j += 1\n\n    return best\n```",
+   "reasoning_len": 2270,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 160,
+    "total_tokens": 1144,
+    "completion_tokens": 984,
+    "completion_tokens_details": {
+     "reasoning_tokens": 612
+    }
+   },
+   "elapsed": 42.03,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h02",
+   "sample": 0,
+   "content": "```python\ndef free_slots(busy, day_start, day_end):\n    \"\"\"\n    Given a list of half-open busy intervals [start, end) (integers, any order,\n    possibly overlapping, touching, or partly/fully outside the day), return the\n    list of free half-open intervals [start, end) inside [day_start, day_end),\n    sorted ascending.\n\n    Empty busy intervals (end <= start) are ignored. Empty free slots are never\n    produced. If day_start >= day_end or the day is fully covered, return [].\n    \"\"\"\n    # Degenerate day window -> nothing can be free.\n    if day_start is None or day_end is None or day_start >= day_end:\n        return []\n\n    # Clip intervals to the day window, dropping empties and out-of-range ones.\n    clipped = []\n    for interval in busy:\n        try:\n            start, end = interval[0], interval[1]\n        except (TypeError, IndexError, KeyError):\n            continue\n        s = start if start > day_start else day_start\n        e = end if end < day_end else day_end\n        if e > s:  # non-empty after clipping\n            clipped.append((s, e))\n\n    clipped.sort()\n\n    free = []\n    cursor = day_start\n    for s, e in clipped:\n        if s > cursor:\n            free.append([cursor, s])\n        if e > cursor:\n            cursor = e\n            if cursor >= day_end:\n                break\n    if cursor < day_end:\n        free.append([cursor, day_end])\n\n    return free\n```",
+   "reasoning_len": 1150,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 189,
+    "total_tokens": 860,
+    "completion_tokens": 671,
+    "completion_tokens_details": {
+     "reasoning_tokens": 312
+    }
+   },
+   "elapsed": 24.93,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h02",
+   "sample": 1,
+   "content": "```python\ndef free_slots(busy, day_start, day_end):\n    \"\"\"Return the free (non-busy) half-open intervals inside [day_start, day_end).\"\"\"\n    if day_start >= day_end:\n        return []\n\n    # Clip busy intervals to the day window, ignoring empty ones.\n    clipped = []\n    for interval in busy:\n        if interval is None:\n            continue\n        start, end = interval[0], interval[1]\n        if end <= start:                      # empty interval -> ignore\n            continue\n        s = start if start > day_start else day_start\n        e = end if end < day_end else day_end\n        if e > s:                             # entirely outside the day -> ignore\n            clipped.append([s, e])\n\n    if not clipped:\n        return [[day_start, day_end]]\n\n    clipped.sort(key=lambda iv: (iv[0], iv[1]))\n\n    # Merge overlapping or touching intervals.\n    merged = []\n    for s, e in clipped:\n        if merged and s <= merged[-1][1]:\n            if e > merged[-1][1]:\n                merged[-1][1] = e\n        else:\n            merged.append([s, e])\n\n    # Gaps between merged busy blocks are the free slots.\n    result = []\n    cursor = day_start\n    for s, e in merged:\n        if s > cursor:\n            result.append([cursor, s])\n        if e > cursor:\n            cursor = e\n    if cursor < day_end:\n        result.append([cursor, day_end])\n\n    return result\n```",
+   "reasoning_len": 1771,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 189,
+    "total_tokens": 1027,
+    "completion_tokens": 838,
+    "completion_tokens_details": {
+     "reasoning_tokens": 479
+    }
+   },
+   "elapsed": 32.63,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h03",
+   "sample": 0,
+   "content": "```python\nimport heapq\n\n\ndef shortest_path(n, edges, src, dst):\n    \"\"\"Length of the shortest path between src and dst in an undirected,\n    non-negatively weighted graph with nodes 0..n-1.\n\n    Returns 0 if src == dst, or -1 if dst is unreachable (or indices invalid).\n    Handles parallel edges, zero-weight edges and self-loops.\n    \"\"\"\n    # Basic validation of the endpoints\n    if n <= 0 or not (0 <= src < n) or not (0 <= dst < n):\n        return -1\n    if src == dst:\n        return 0\n\n    # Build adjacency list (undirected: add both directions)\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        if not (isinstance(u, int) and isinstance(v, int) and isinstance(w, int)):\n            continue\n        if u < 0 or v < 0 or u >= n or v >= n or w < 0:\n            continue\n        adj[u].append((v, w))\n        adj[v].append((u, w))\n\n    # Dijkstra's algorithm with a binary heap\n    INF = float('inf')\n    dist = [INF] * n\n    dist[src] = 0\n    heap = [(0, src)]\n\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist[u]:          # stale heap entry\n            continue\n        if u == dst:             # shortest distance to dst finalized\n            return d\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(heap, (nd, v))\n\n    return -1 if dist[dst] == INF else dist[dst]\n```",
+   "reasoning_len": 1108,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 157,
+    "total_tokens": 933,
+    "completion_tokens": 776,
+    "completion_tokens_details": {
+     "reasoning_tokens": 361
+    }
+   },
+   "elapsed": 28.37,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h03",
+   "sample": 1,
+   "content": "```python\nimport heapq\n\n\ndef shortest_path(n, edges, src, dst):\n    \"\"\"\n    Length of the shortest path between src and dst in an undirected weighted\n    graph with nodes 0..n-1.\n\n    edges: list of (u, v, w) with non-negative integer weights; parallel edges,\n           zero-weight edges and self-loops are allowed.\n\n    Returns the minimum total weight, 0 if src == dst, or -1 if dst is\n    unreachable (or the endpoints are invalid).\n    \"\"\"\n    if src == dst:\n        return 0\n\n    if not isinstance(n, int) or n <= 0:\n        return -1\n    if not (0 <= src < n) or not (0 <= dst < n):\n        return -1\n\n    # Build adjacency list (undirected: add both directions).\n    adj = [[] for _ in range(n)]\n    if edges:\n        for edge in edges:\n            try:\n                u, v, w = edge\n            except (TypeError, ValueError):\n                continue\n            if not (0 <= u < n) or not (0 <= v < n):\n                continue\n            if w < 0:\n                continue\n            adj[u].append((v, w))\n            adj[v].append((u, w))\n\n    INF = float(\"inf\")\n    dist = [INF] * n\n    dist[src] = 0\n    heap = [(0, src)]\n\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist[u]:\n            continue  # stale heap entry\n        if u == dst:\n            return d  # Dijkstra: settled with the final distance\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(heap, (nd, v))\n\n    return -1 if dist[dst] == INF else dist[dst]\n```",
+   "reasoning_len": 1334,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 157,
+    "total_tokens": 999,
+    "completion_tokens": 842,
+    "completion_tokens_details": {
+     "reasoning_tokens": 398
+    }
+   },
+   "elapsed": 31.53,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h04",
+   "sample": 0,
+   "content": "```python\nimport heapq\n\n\ndef topo_smallest(n, edges):\n    \"\"\"Return the lexicographically smallest topological order of a DAG.\n\n    Nodes are 0..n-1; each (a, b) in `edges` means a must come before b.\n    Duplicate edges are ignored; a self-loop (or any cycle) yields [].\n    \"\"\"\n    if n <= 0:\n        return []\n\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    seen = set()\n\n    for a, b in edges:\n        if (a, b) in seen:\n            continue          # duplicate edge -> ignore\n        if a < 0 or a >= n or b < 0 or b >= n:\n            continue          # ignore out-of-range references\n        seen.add((a, b))\n        if a == b:\n            return []         # self-loop is a cycle\n        adj[a].append(b)\n        indeg[b] += 1\n\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n\n    order = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(order) != n:\n        return []             # cycle present\n    return order\n```",
+   "reasoning_len": 1496,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 157,
+    "total_tokens": 901,
+    "completion_tokens": 744,
+    "completion_tokens_details": {
+     "reasoning_tokens": 406
+    }
+   },
+   "elapsed": 27.89,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h04",
+   "sample": 1,
+   "content": "```python\nimport heapq\n\n\ndef topo_smallest(n, edges):\n    \"\"\"\n    Return the lexicographically smallest topological order of a DAG with\n    nodes 0..n-1, where each edge (a, b) means a must come before b.\n\n    Duplicate edges and self-loops may appear.  If the graph contains a cycle\n    (including a self-loop), return [].  For n == 0 return [].\n    \"\"\"\n    if n <= 0:\n        return []\n\n    adj = [set() for _ in range(n)]   # successors (deduplicated)\n    indeg = [0] * n\n\n    for a, b in edges:\n        if a == b:                    # self-loop -> cycle\n            return []\n        if b not in adj[a]:\n            adj[a].add(b)\n            indeg[b] += 1\n\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n\n    order = []\n    while heap:\n        u = heapq.heappop(heap)       # smallest available node\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n\n    if len(order) != n:               # some nodes never became available -> cycle\n        return []\n\n    return order\n```",
+   "reasoning_len": 1504,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 157,
+    "total_tokens": 871,
+    "completion_tokens": 714,
+    "completion_tokens_details": {
+     "reasoning_tokens": 397
+    }
+   },
+   "elapsed": 28.61,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h05",
+   "sample": 0,
+   "content": "```python\ndef osa_distance(a, b):\n    \"\"\"\n    Compute the optimal string alignment (OSA) distance, also known as the\n    restricted Damerau-Levenshtein distance, between two strings.\n\n    Allowed operations (each with unit cost):\n        - insert a character\n        - delete a character\n        - substitute a character\n        - transpose two adjacent characters\n\n    The restriction of the OSA distance is that no substring may be edited\n    more than once.  Because of this restriction the distance is not always\n    a true metric; e.g. osa_distance('ca', 'abc') == 3 while unrestricted\n    Damerau-Levenshtein distance would give 2.\n\n    Uses only the Python standard library (no imports required) and runs in\n    O(len(a) * len(b)) time with O(min(len(a), len(b))) extra space.\n    \"\"\"\n    if not isinstance(a, str) or not isinstance(b, str):\n        raise TypeError(\"osa_distance() expects two strings\")\n\n    m, n = len(a), len(b)\n    if m == 0:\n        return n\n    if n == 0:\n        return m\n\n    # Keep the work small in memory: a and b swapped is equivalent,\n    # so make 'b' the shorter string (the algorithm is symmetric).\n    if m < n:\n        a, b = b, a\n        m, n = n, m\n\n    # prev  -> row for a[:i-1]        (d[i-1][*])\n    # prev2 -> row for a[:i-2]        (d[i-2][*])\n    prev = list(range(n + 1))          # row i = 0\n    prev2 = None\n\n    for i in range(1, m + 1):\n        cur = [i] + [0] * n            # cur[0] = d[i][0] = i (deletions)\n        ci = a[i - 1]\n        ci2 = a[i - 2]                 # safe: only used when i >= 2\n\n        for j in range(1, n + 1):\n            cj = b[j - 1]\n            cost = 0 if ci == cj else 1\n\n            # substitution / deletion / insertion\n            best = prev[j] + 1                 # delete ci\n            ins = cur[j - 1] + 1               # insert cj\n            if ins < best:\n                best = ins\n            sub = prev[j - 1] + cost           # substitute or match\n            if sub < best:\n                best = sub\n\n            # transposition of two adjacent characters\n            if i >= 2 and j >= 2 and ci == b[j - 2] and ci2 == cj:\n                trans = prev2[j - 2] + 1\n                if trans < best:\n                    best = trans\n\n            cur[j] = best\n\n        prev2, prev = prev, cur\n\n    return prev[n]\n```",
+   "reasoning_len": 3424,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 159,
+    "total_tokens": 2174,
+    "completion_tokens": 2015,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1347
+    }
+   },
+   "elapsed": 81.15,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h05",
+   "sample": 1,
+   "content": "```python\ndef osa_distance(a, b):\n    \"\"\"Optimal string alignment (restricted Damerau-Levenshtein) distance.\n\n    Operations: insertion, deletion, substitution of a single character, or\n    the transposition (swap) of two adjacent characters, under the\n    restriction that no substring is edited more than once.\n    \"\"\"\n    n, m = len(a), len(b)\n    if n == 0:\n        return m\n    if m == 0:\n        return n\n\n    # d[i][j] = distance between a[:i] and b[:j]\n    d = [[0] * (m + 1) for _ in range(n + 1)]\n\n    for i in range(n + 1):\n        d[i][0] = i\n    for j in range(m + 1):\n        d[0][j] = j\n\n    for i in range(1, n + 1):\n        ai = a[i - 1]\n        row_prev = d[i - 1]\n        row = d[i]\n        for j in range(1, m + 1):\n            cost = 0 if ai == b[j - 1] else 1\n            best = row_prev[j] + 1          # deletion\n            v = row[j - 1] + 1              # insertion\n            if v < best:\n                best = v\n            v = row_prev[j - 1] + cost      # substitution / match\n            if v < best:\n                best = v\n            # transposition of two adjacent characters\n            if i > 1 and j > 1 and ai == b[j - 2] and a[i - 2] == b[j - 1]:\n                v = d[i - 2][j - 2] + cost\n                if v < best:\n                    best = v\n            row[j] = best\n\n    return d[n][m]\n```",
+   "reasoning_len": 2502,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 159,
+    "total_tokens": 1715,
+    "completion_tokens": 1556,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1124
+    }
+   },
+   "elapsed": 56.9,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h06",
+   "sample": 0,
+   "content": "```python\nfrom collections import defaultdict\n\n\ndef count_subsets(nums, target):\n    \"\"\"\n    Count subsets of the INDICES of `nums` whose elements sum to `target`.\n\n    Subsets are distinguished by position, not by value: with nums = [0, 0]\n    there are 4 subsets ({}, {0}, {1}, {0, 1}) and all 4 sum to 0.\n\n    Works with zeros, negative numbers and duplicates.  Uses only the\n    standard library and exact integer arithmetic.\n\n    :param nums: list (or any iterable) of integers\n    :param target: desired sum (int)\n    :return: number of index subsets summing to target\n    \"\"\"\n    nums = list(nums)\n\n    # counts[s] = number of subsets processed so far whose sum is s\n    counts = {0: 1}  # the empty subset\n\n    for n in nums:\n        if n == 0:\n            # Every existing subset gains a partner (either include this\n            # index or not), doubling the count for each reachable sum.\n            for key in counts:\n                counts[key] *= 2\n            continue\n\n        new_counts = defaultdict(int, counts)  # subsets not using index i\n        for s, c in counts.items():            # subsets using index i\n            new_counts[s + n] += c\n        counts = dict(new_counts)\n\n    return counts.get(target, 0)\n\n```",
+   "reasoning_len": 828,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 141,
+    "total_tokens": 692,
+    "completion_tokens": 551,
+    "completion_tokens_details": {
+     "reasoning_tokens": 231
+    }
+   },
+   "elapsed": 23.89,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h06",
+   "sample": 1,
+   "content": "```python\ndef count_subsets(nums, target):\n    \"\"\"\n    Count the subsets of the *indices* of `nums` whose elements sum to `target`.\n\n    Subsets are distinguished by position, so repeated values (including zeros)\n    are treated as distinct choices. The empty subset (sum 0) is included.\n\n    Only the Python standard library is used.\n    \"\"\"\n    # counts[s] = number of index-subsets of the prefix processed so far\n    # whose elements sum to s.\n    counts = {0: 1}\n\n    for x in nums:\n        if x == 0:\n            # Each zero can be in or out without changing any sum,\n            # so every sum's count simply doubles.\n            for s in counts:\n                counts[s] *= 2\n        else:\n            combined = dict(counts)          # subsets that skip x\n            for s, c in counts.items():      # subsets that take x\n                t = s + x\n                combined[t] = combined.get(t, 0) + c\n            counts = combined\n\n    return counts.get(target, 0)\n```",
+   "reasoning_len": 1537,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 141,
+    "total_tokens": 775,
+    "completion_tokens": 634,
+    "completion_tokens_details": {
+     "reasoning_tokens": 383
+    }
+   },
+   "elapsed": 28.27,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h07",
+   "sample": 0,
+   "content": "```python\n\"\"\"A tiny arithmetic expression evaluator (no eval / exec / ast).\"\"\"\n\n\ndef _tokenize(text):\n    \"\"\"Split an expression string into a list of (kind, value) tokens.\n\n    Kinds are: 'num', '+', '-', '*', '/', '(', ')'.\n    Whitespace is skipped entirely.\n    \"\"\"\n    tokens = []\n    i = 0\n    n = len(text)\n    while i < n:\n        ch = text[i]\n        if ch.isspace():\n            i += 1\n        elif '0' <= ch <= '9':\n            j = i\n            while j < n and '0' <= text[j] <= '9':\n                j += 1\n            tokens.append(('num', int(text[i:j])))\n            i = j\n        elif ch in '+-*/()':\n            tokens.append((ch, ch))\n            i += 1\n        else:\n            raise ValueError(\n                \"unexpected character %r at position %d\" % (ch, i)\n            )\n    return tokens\n\n\nclass _Parser(object):\n    \"\"\"Recursive descent parser: expr -> term {[+-] term},\n    term -> unary {[*/] unary}, unary -> [+|-] unary | atom,\n    atom -> number | '(' expr ')'.\n    \"\"\"\n\n    def __init__(self, tokens):\n        self.tokens = tokens\n        self.pos = 0\n\n    def _peek(self):\n        if self.pos < len(self.tokens):\n            return self.tokens[self.pos][0]\n        return None\n\n    def _advance(self):\n        kind = self._peek()\n        if kind is None:\n            raise ValueError(\"unexpected end of expression\")\n        token = self.tokens[self.pos]\n        self.pos += 1\n        return token\n\n    def _expect(self, kind):\n        if self._peek() != kind:\n            found = self._peek()\n            if found is None:\n                raise ValueError(\"unexpected end of expression, expected %r\" % kind)\n            raise ValueError(\"expected %r but found %r\" % (kind, found))\n        return self._advance()\n\n    def parse(self):\n        value = self._parse_expr()\n        leftover = self._peek()\n        if leftover is not None:\n            raise ValueError(\"unexpected token %r\" % (leftover,))\n        return value\n\n    def _parse_expr(self):\n        value = self._parse_term()\n        while True:\n            op = self._peek()\n            if op == '+':\n                self._advance()\n                value = value + self._parse_term()\n            elif op == '-':\n                self._advance()\n                value = value - self._parse_term()\n            else:\n                return value\n\n    def _parse_term(self):\n        value = self._parse_unary()\n        while True:\n            op = self._peek()\n            if op == '*':\n                self._advance()\n                value = value * self._parse_unary()\n            elif op == '/':\n                self._advance()\n                divisor = self._parse_unary()\n                if divisor == 0:\n                    raise ZeroDivisionError(\"division by zero\")\n                value = value / divisor\n            else:\n                return value\n\n    def _parse_unary(self):\n        op = self._peek()\n        if op == '+':\n            self._advance()\n            return self._parse_unary()\n        if op == '-':\n            self._advance()\n            return -self._parse_unary()\n        return self._parse_atom()\n\n    def _parse_atom(self):\n        kind = self._peek()\n        if kind is None:\n            raise ValueError(\"unexpected end of expression\")\n        if kind == 'num':\n            return self._advance()[1]\n        if kind == '(':\n            self._advance()\n            value = self._parse_expr()\n            self._expect(')')\n            return value\n        raise ValueError(\"unexpected token %r\" % (kind,))\n\n\ndef evaluate_expression(expr):\n    \"\"\"Evaluate an arithmetic expression given as a string.\n\n    Supported: non-negative integer literals, the binary operators\n    + - * / (with * and / binding tighter than + and -, both left\n    associative), parentheses, unary + and -, and any amount of\n    whitespace.  '/' always performs true division, so 10/4 == 2.5.\n\n    Returns the resulting number (int when no division occurs,\n    otherwise float).  Raises ZeroDivisionError if a division by\n    zero is attempted, and ValueError for malformed expressions.\n    \"\"\"\n    if not isinstance(expr, str):\n        raise TypeError(\"expression must be a string\")\n    return _Parser(_tokenize(expr)).parse()\n```",
+   "reasoning_len": 5324,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 179,
+    "total_tokens": 2568,
+    "completion_tokens": 2389,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1336
+    }
+   },
+   "elapsed": 89.7,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h07",
+   "sample": 1,
+   "content": "```python\ndef _tokenize(text):\n    \"\"\"Turn an expression string into a list of tokens.\n\n    Number tokens are ('num', int_value); everything else is (symbol, None)\n    where symbol is one of '+', '-', '*', '/', '(', ')'.\n    Whitespace is skipped; anything else is an error.\n    \"\"\"\n    tokens = []\n    i = 0\n    n = len(text)\n    while i < n:\n        ch = text[i]\n        if ch.isspace():\n            i += 1\n        elif '0' <= ch <= '9':\n            j = i\n            while j < n and '0' <= text[j] <= '9':\n                j += 1\n            tokens.append(('num', int(text[i:j])))\n            i = j\n        elif ch in '+-*/()':\n            tokens.append((ch, None))\n            i += 1\n        else:\n            raise ValueError(\n                \"unexpected character %r at position %d\" % (ch, i)\n            )\n    return tokens\n\n\ndef evaluate_expression(expr):\n    \"\"\"Evaluate an arithmetic expression string and return the numeric result.\n\n    Supported syntax: non-negative integer literals, the binary operators\n    + - * /, parentheses, unary minus and unary plus, and arbitrary\n    whitespace.  '*' and '/' bind tighter than '+' and '-', operators of\n    equal precedence are left-associative, and '/' performs true division\n    (10/4 == 2.5).\n\n    Division by zero raises ZeroDivisionError; malformed input raises\n    ValueError.\n    \"\"\"\n    if not isinstance(expr, str):\n        raise TypeError(\"expression must be a string\")\n\n    tokens = _tokenize(expr)\n    idx = 0\n\n    def peek():\n        return tokens[idx][0] if idx < len(tokens) else None\n\n    def parse_expression():\n        # expression := term (('+' | '-') term)*\n        nonlocal idx\n        value = parse_term()\n        while peek() in ('+', '-'):\n            op = tokens[idx][0]\n            idx += 1\n            rhs = parse_term()\n            if op == '+':\n                value = value + rhs\n            else:\n                value = value - rhs\n        return value\n\n    def parse_term():\n        # term := unary (('*' | '/') unary)*\n        nonlocal idx\n        value = parse_unary()\n        while peek() in ('*', '/'):\n            op = tokens[idx][0]\n            idx += 1\n            rhs = parse_unary()\n            if op == '*':\n                value = value * rhs\n            else:\n                if rhs == 0:\n                    raise ZeroDivisionError(\"division by zero\")\n                value = value / rhs\n        return value\n\n    def parse_unary():\n        # unary := ('+' | '-') unary | atom\n        nonlocal idx\n        op = peek()\n        if op == '-':\n            idx += 1\n            return -parse_unary()\n        if op == '+':\n            idx += 1\n            return parse_unary()\n        return parse_atom()\n\n    def parse_atom():\n        # atom := NUMBER | '(' expression ')'\n        nonlocal idx\n        tok = peek()\n        if tok is None:\n            raise ValueError(\"unexpected end of expression\")\n        if tok == 'num':\n            value = tokens[idx][1]\n            idx += 1\n            return value\n        if tok == '(':\n            idx += 1\n            value = parse_expression()\n            if peek() != ')':\n                raise ValueError(\"missing closing parenthesis\")\n            idx += 1\n            return value\n        raise ValueError(\"unexpected token %r\" % (tok,))\n\n    result = parse_expression()\n    if idx != len(tokens):\n        raise ValueError(\"unexpected trailing token %r\" % (peek(),))\n    return result\n```",
+   "reasoning_len": 5638,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 179,
+    "total_tokens": 2496,
+    "completion_tokens": 2317,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1459
+    }
+   },
+   "elapsed": 89.84,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h08",
+   "sample": 0,
+   "content": "```python\nfrom math import gcd\n\n\ndef _egcd(a, b):\n    \"\"\"Extended Euclidean algorithm: returns (g, x, y) with a*x + b*y = g = gcd(a, b).\"\"\"\n    old_r, r = a, b\n    old_x, x = 1, 0\n    old_y, y = 0, 1\n    while r:\n        q = old_r // r\n        old_r, r = r, old_r - q * r\n        old_x, x = x, old_x - q * x\n        old_y, y = y, old_y - q * y\n    return old_r, old_x, old_y\n\n\ndef _merge(a, m, b, n):\n    \"\"\"\n    Merge x = a (mod m) and x = b (mod n) into a single congruence.\n    Returns (x, lcm(m, n)) with 0 <= x < lcm(m, n), or None if inconsistent.\n    \"\"\"\n    g, p, _q = _egcd(m, n)          # m*p + n*q = g\n    diff = b - a\n    if diff % g:                    # no solution when g does not divide (b - a)\n        return None\n    lcm = (m // g) * n\n    n_mod = n // g\n    # t = p * (diff // g)  (mod n/g)\n    t = (p * (diff // g)) % n_mod\n    return (a + m * t) % lcm, lcm\n\n\ndef crt(remainders, moduli):\n    \"\"\"\n    Solve x = remainders[i] (mod moduli[i]) for all i.\n\n    The moduli need not be pairwise coprime; remainders may be negative or\n    larger than their modulus.\n\n    Returns (x, m) where m = lcm(moduli) and 0 <= x < m is the smallest\n    non-negative solution, or None if the system is inconsistent.\n    Returns (0, 1) when there are no congruences.\n    \"\"\"\n    rems = list(remainders)\n    mods = list(moduli)\n\n    if len(rems) != len(mods):\n        raise ValueError(\"remainders and moduli must have the same length\")\n\n    if not mods:\n        return (0, 1)\n\n    x, m = 0, 1\n    for r, mod in zip(rems, mods):\n        n = int(mod)\n        if n <= 0:\n            raise ValueError(\"all moduli must be positive integers\")\n        merged = _merge(x, m, int(r) % n, n)\n        if merged is None:\n            return None\n        x, m = merged\n\n    return (x, m)\n```",
+   "reasoning_len": 3108,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 172,
+    "total_tokens": 1865,
+    "completion_tokens": 1693,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1073
+    }
+   },
+   "elapsed": 67.5,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h08",
+   "sample": 1,
+   "content": "```python\nfrom math import gcd\n\n\ndef _egcd(a, b):\n    \"\"\"Extended Euclidean algorithm: returns (g, s, t) with a*s + b*t = g = gcd(a, b), g >= 0.\"\"\"\n    old_r, r = a, b\n    old_s, s = 1, 0\n    old_t, t = 0, 1\n    while r != 0:\n        q = old_r // r\n        old_r, r = r, old_r - q * r\n        old_s, s = s, old_s - q * s\n        old_t, t = t, old_t - q * t\n    if old_r < 0:\n        old_r, old_s, old_t = -old_r, -old_s, -old_t\n    return old_r, old_s, old_t\n\n\ndef crt(remainders, moduli):\n    \"\"\"\n    Solve x == remainders[i] (mod moduli[i]) for all i, with moduli not necessarily\n    coprime and remainders arbitrary integers.\n\n    Returns (x, m) with 0 <= x < m == lcm(moduli) being the general solution class,\n    or None if the system is inconsistent.  Returns (0, 1) for an empty system.\n    \"\"\"\n    remainders = list(remainders)\n    moduli = list(moduli)\n\n    if len(remainders) != len(moduli):\n        raise ValueError(\"remainders and moduli must have the same length\")\n\n    for m in moduli:\n        if m <= 0:\n            raise ValueError(\"all moduli must be positive integers\")\n\n    if not moduli:\n        return (0, 1)\n\n    x = 0  # current solution\n    M = 1  # current modulus (lcm of moduli processed so far)\n\n    for r, m in zip(remainders, moduli):\n        r = r % m  # normalize (handles negative / oversized remainders)\n\n        g, p, _q = _egcd(M, m)          # M*p + m*q = g = gcd(M, m)\n        diff = r - x\n\n        if diff % g != 0:\n            return None                  # inconsistent\n\n        lcm = M // g * m                 # new combined modulus\n        m2 = m // g\n\n        if m2 == 1:\n            t = 0\n        else:\n            # need M*t == diff (mod m)  <=>  t == (diff/g) * p (mod m/g)\n            t = ((diff // g) % m2) * (p % m2) % m2\n\n        x = (x + M * t) % lcm\n        M = lcm\n\n    return (x % M, M)\n```",
+   "reasoning_len": 3117,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 172,
+    "total_tokens": 1884,
+    "completion_tokens": 1712,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1090
+    }
+   },
+   "elapsed": 68.51,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h09",
+   "sample": 0,
+   "content": "```python\ndef trailing_zeros_factorial(n, base):\n    \"\"\"\n    Return the number of trailing zero digits of n! written in the given `base`.\n\n    This is the largest k such that base**k divides n!.\n\n    Works for composite bases (10, 12, 16, 49, ...) and for n up to ~10**18\n    (the factorial is never computed).\n\n    Method:\n        Factor base = p1**e1 * p2**e2 * ... * pm**em.\n        The exponent of prime p in n! is given by Legendre's formula:\n              v_p(n!) = sum_{j>=1} floor(n / p**j)\n        Then the answer is min over i of ( v_{p_i}(n!) // e_i ).\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if base < 2:\n        raise ValueError(\"base must be >= 2\")\n\n    # --- prime factorization of base (trial division) ---\n    factors = {}\n    b = base\n    d = 2\n    while d * d <= b:\n        while b % d == 0:\n            factors[d] = factors.get(d, 0) + 1\n            b //= d\n        d += 1 if d == 2 else 2\n    if b > 1:\n        factors[b] = factors.get(b, 0) + 1\n\n    # --- Legendre's formula for each prime, take the bottleneck ---\n    k = None\n    for p, e in factors.items():\n        count = 0\n        pk = p\n        while pk <= n:\n            count += n // pk\n            pk *= p\n        val = count // e\n        if k is None or val < k:\n            k = val\n\n    return k\n```",
+   "reasoning_len": 1691,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 159,
+    "total_tokens": 1104,
+    "completion_tokens": 945,
+    "completion_tokens_details": {
+     "reasoning_tokens": 524
+    }
+   },
+   "elapsed": 38.99,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h09",
+   "sample": 1,
+   "content": "```python\nimport math\nimport random\n\n# ---------- primality test (Miller-Rabin, deterministic for n < 3.3e24) ----------\n\ndef _is_prime(n):\n    if n < 2:\n        return False\n    small_primes = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)\n    for p in small_primes:\n        if n % p == 0:\n            return n == p\n    d = n - 1\n    r = 0\n    while d % 2 == 0:\n        d //= 2\n        r += 1\n    for a in small_primes:\n        x = pow(a, d, n)\n        if x == 1 or x == n - 1:\n            continue\n        composite = True\n        for _ in range(r - 1):\n            x = x * x % n\n            if x == n - 1:\n                composite = False\n                break\n        if composite:\n            return False\n    return True\n\n\n# ---------- integer factorization (Pollard-Brent rho) ----------\n\ndef _pollard_brent(n):\n    if n % 2 == 0:\n        return 2\n    if n % 3 == 0:\n        return 3\n    while True:\n        y = random.randrange(1, n)\n        c = random.randrange(1, n)\n        m = 128\n        g = r = q = 1\n        x = ys = y\n        while g == 1:\n            x = y\n            for _ in range(r):\n                y = (y * y + c) % n\n            k = 0\n            while k < r and g == 1:\n                ys = y\n                for _ in range(min(m, r - k)):\n                    y = (y * y + c) % n\n                    q = q * abs(x - y) % n\n                g = math.gcd(q, n)\n                k += m\n            r *= 2\n        if g == n:\n            g = 1\n            y = ys\n            while g == 1:\n                y = (y * y + c) % n\n                g = math.gcd(abs(x - y), n)\n        if g != n:\n            return g\n\n\ndef _factorize(n):\n    \"\"\"Return {prime: exponent} factorization of n (n >= 1).\"\"\"\n    factors = {}\n    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47):\n        while n % p == 0:\n            factors[p] = factors.get(p, 0) + 1\n            n //= p\n    if n == 1:\n        return factors\n    stack = [n]\n    while stack:\n        m = stack.pop()\n        if m == 1:\n            continue\n        if _is_prime(m):\n            factors[m] = factors.get(m, 0) + 1\n            continue\n        d = _pollard_brent(m)\n        stack.append(d)\n        stack.append(m // d)\n    return factors\n\n\n# ---------- Legendre's formula: exponent of p in n! ----------\n\ndef _legendre(n, p):\n    total = 0\n    q = n // p\n    while q:\n        total += q\n        q //= p\n    return total\n\n\ndef trailing_zeros_factorial(n, base):\n    \"\"\"\n    Largest k such that base**k divides n!.\n\n    n >= 0, base >= 2 (may be composite, e.g. 10, 12, 16, 49).\n    Runs in O(sqrt-ish factorization of base + log n) time; the factorial\n    itself is never computed.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if base < 2:\n        raise ValueError(\"base must be >= 2\")\n    if n < 2:\n        return 0  # 0! = 1! = 1, divisible by base**0 only\n\n    factors = _factorize(base)\n\n    k = None\n    for p, e in factors.items():\n        available = _legendre(n, p) // e\n        if k is None or available < k:\n            k = available\n            if k == 0:\n                return 0\n    return k\n```",
+   "reasoning_len": 4182,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 159,
+    "total_tokens": 2629,
+    "completion_tokens": 2470,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1412
+    }
+   },
+   "elapsed": 91.85,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h10",
+   "sample": 0,
+   "content": "```python\ndef parse_csv_line(line):\n    \"\"\"Parse one line of CSV text into a list of field strings.\n\n    Rules implemented:\n      * fields are separated by commas\n      * a field starting with '\"' is quoted; it ends at the next '\"' that is\n        not part of a doubled pair; commas inside it are ordinary characters;\n        '\"\"' inside it stands for one literal '\"'\n      * unquoted fields are kept exactly as written (no space stripping)\n      * empty fields are empty strings; a trailing comma yields a final empty\n        field; an empty line yields ['']\n    \"\"\"\n    fields = []\n    i = 0\n    n = len(line)\n\n    while True:\n        buf = []\n\n        if i < n and line[i] == '\"':\n            # ---- quoted field ----\n            i += 1  # consume the opening quote\n            while i < n:\n                ch = line[i]\n                if ch == '\"':\n                    if i + 1 < n and line[i + 1] == '\"':\n                        # doubled quote -> one literal quote\n                        buf.append('\"')\n                        i += 2\n                        continue\n                    # closing quote\n                    i += 1\n                    break\n                buf.append(ch)\n                i += 1\n            # anything between the closing quote and the comma is literal\n            while i < n and line[i] != ',':\n                buf.append(line[i])\n                i += 1\n        else:\n            # ---- unquoted field ----\n            while i < n and line[i] != ',':\n                buf.append(line[i])\n                i += 1\n\n        fields.append(''.join(buf))\n\n        if i < n:            # line[i] is a comma: field separator\n            i += 1\n            continue\n        break                # end of line\n\n    return fields\n\n```",
+   "reasoning_len": 7967,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 178,
+    "total_tokens": 2585,
+    "completion_tokens": 2407,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1998
+    }
+   },
+   "elapsed": 101.07,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h10",
+   "sample": 1,
+   "content": "```python\ndef parse_csv_line(line):\n    \"\"\"Parse one line of CSV text into a list of field strings.\n\n    Rules implemented:\n      * fields are separated by commas,\n      * a field beginning with '\"' is quoted: it ends at the first '\"' that is\n        not part of a doubled ('\"\"') sequence, commas inside are literal,\n        and each doubled '\"' inside stands for one literal '\"',\n      * unquoted fields are returned verbatim (whitespace is preserved),\n      * an empty field yields '', a trailing comma yields a final empty field,\n        and an empty line yields [''].\n    \"\"\"\n    fields = []\n    field = []            # characters accumulated for the current field\n    in_quotes = False     # inside a quoted field right now\n    quoted_field = False  # current field already started as a quoted field\n    i = 0\n    n = len(line)\n\n    while i < n:\n        ch = line[i]\n\n        if in_quotes:\n            if ch == '\"':\n                # doubled quote -> literal quote, keep scanning\n                if i + 1 < n and line[i + 1] == '\"':\n                    field.append('\"')\n                    i += 2\n                    continue\n                # lone quote -> closing quote\n                in_quotes = False\n                i += 1\n                continue\n            field.append(ch)\n            i += 1\n            continue\n\n        # Not inside a quoted field.\n        if ch == ',':\n            fields.append(''.join(field))\n            field = []\n            quoted_field = False\n            i += 1\n            continue\n\n        if ch == '\"' and not quoted_field and not field:\n            # Quote in first position of the field -> quoted field starts.\n            in_quotes = True\n            quoted_field = True\n            i += 1\n            continue\n\n        # Ordinary (unquoted) character, kept exactly as written.\n        field.append(ch)\n        quoted_field = False\n        i += 1\n\n    fields.append(''.join(field))\n    return fields\n\n```",
+   "reasoning_len": 10456,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 178,
+    "total_tokens": 3376,
+    "completion_tokens": 3198,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2749
+    }
+   },
+   "elapsed": 140.07,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h11",
+   "sample": 0,
+   "content": "```python\ndef largest_rectangle(heights):\n    \"\"\"\n    Return the area of the largest rectangle that fits entirely inside a\n    histogram whose bars are given by `heights` (each bar has width 1).\n\n    Uses a single left-to-right scan with a stack of indices whose heights\n    are strictly increasing, giving O(n) time and O(n) extra space.\n    An empty histogram yields 0.\n    \"\"\"\n    if not heights:\n        return 0\n\n    best = 0\n    stack = []  # indices with increasing heights\n    n = len(heights)\n\n    # Sentinel index n with height 0 flushes the stack.\n    for i in range(n + 1):\n        cur = heights[i] if i < n else 0\n\n        while stack and heights[stack[-1]] >= cur:\n            height = heights[stack.pop()]\n            # Bars from (stack[-1] + 1) up to (i - 1) all have height >= height,\n            # so a rectangle of that height spans that range.\n            left = stack[-1] + 1 if stack else 0\n            width = i - left\n            area = height * width\n            if area > best:\n                best = area\n\n        stack.append(i)\n\n    return best\n```",
+   "reasoning_len": 1903,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 133,
+    "total_tokens": 990,
+    "completion_tokens": 857,
+    "completion_tokens_details": {
+     "reasoning_tokens": 569
+    }
+   },
+   "elapsed": 36.85,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h11",
+   "sample": 1,
+   "content": "```python\ndef largest_rectangle(heights):\n    \"\"\"Return the area of the largest rectangle under a histogram.\n\n    Each bar has width 1. Runs in O(n) time using a stack of indices whose\n    heights are strictly increasing.\n    \"\"\"\n    h = list(heights)\n    n = len(h)\n    stack = []          # indices with increasing heights\n    best = 0\n\n    for i in range(n + 1):\n        cur = h[i] if i < n else -1  # sentinel: flush the stack at the end\n\n        while stack and h[stack[-1]] >= cur:\n            height = h[stack.pop()]\n            left = stack[-1] + 1 if stack else 0   # first index blocked on the left\n            width = i - left                       # last index i is exclusive\n            area = height * width\n            if area > best:\n                best = area\n\n        if i < n:\n            stack.append(i)\n\n    return best\n```",
+   "reasoning_len": 1500,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 133,
+    "total_tokens": 800,
+    "completion_tokens": 667,
+    "completion_tokens_details": {
+     "reasoning_tokens": 445
+    }
+   },
+   "elapsed": 28.32,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h12",
+   "sample": 0,
+   "content": "```python\ndef glob_match(pattern, text):\n    \"\"\"Return True if `text` fully matches the glob `pattern`.\n\n    Pattern syntax:\n      '*'  -> matches any sequence of characters (possibly empty)\n      '?'  -> matches exactly one character\n      '\\\\' -> escapes the next pattern character (matches it literally);\n              a trailing backslash matches a literal backslash\n      any other character matches itself\n\n    The match is performed with a greedy/two-pointer algorithm that only\n    backtracks to the most recent '*', so it runs in O(len(text) + len(pattern))\n    time instead of the exponential time of a naive recursive matcher.\n    \"\"\"\n    # ---- Parse the pattern into simple tokens: ('lit', ch) / ('any', None) / ('star', None)\n    tokens = []\n    n = len(pattern)\n    i = 0\n    while i < n:\n        c = pattern[i]\n        if c == '\\\\':\n            if i + 1 < n:\n                tokens.append(('lit', pattern[i + 1]))\n                i += 2\n            else:\n                # trailing backslash -> literal backslash\n                tokens.append(('lit', '\\\\'))\n                i += 1\n        elif c == '*':\n            # collapse runs of '*' into a single star token\n            if not tokens or tokens[-1][0] != 'star':\n                tokens.append(('star', None))\n            i += 1\n        elif c == '?':\n            tokens.append(('any', None))\n            i += 1\n        else:\n            tokens.append(('lit', c))\n            i += 1\n\n    m = len(tokens)\n    t = 0   # index into text\n    p = 0   # index into tokens\n    star_p = -1  # token index of the last '*' seen, or -1\n    star_t = 0   # text position that '*' was tentatively anchored at\n\n    while t < len(text):\n        if p < m:\n            kind = tokens[p][0]\n            if kind == 'lit':\n                if tokens[p][1] == text[t]:\n                    t += 1\n                    p += 1\n                    continue\n            elif kind == 'any':\n                t += 1\n                p += 1\n                continue\n            else:  # 'star'\n                star_p = p\n                star_t = t\n                p += 1\n                continue\n        # mismatch (or pattern exhausted while text remains)\n        if star_p != -1:\n            # backtrack: let the most recent '*' swallow one more character\n            p = star_p + 1\n            star_t += 1\n            t = star_t\n            continue\n        return False\n\n    # Text consumed; any remaining tokens must be all '*'\n    while p < m and tokens[p][0] == 'star':\n        p += 1\n\n    return p == m\n```",
+   "reasoning_len": 4059,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 187,
+    "total_tokens": 1894,
+    "completion_tokens": 1707,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1064
+    }
+   },
+   "elapsed": 76.86,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "h12",
+   "sample": 1,
+   "content": "```python\ndef glob_match(pattern, text):\n    \"\"\"Return True (a real bool) iff the whole of `text` matches the glob `pattern`.\n\n    Pattern syntax:\n        '*'   -> matches any sequence of characters (including none)\n        '?'   -> matches exactly one character\n        '\\\\x'  -> matches the literal character x (so '\\\\*' is a literal '*')\n        a '\\\\' at the very end of the pattern matches a literal '\\\\'\n        any other character matches itself\n\n    Implementation: the pattern is compiled into a list of items, and matching is\n    done with an NFA subset construction simulated with Python big integers (one\n    bit per pattern position).  This costs O(len(text) * len(pattern) / 64) bit\n    operations and O(len(pattern)) memory -- never exponential, even for\n    patterns such as 'a*a*a*a*a*a*a*a*b'.\n    \"\"\"\n    STAR = object()   # sentinel for the '*' wildcard\n    ANY = object()    # sentinel for the '?' wildcard\n\n    # ---- 1. compile the pattern -------------------------------------------\n    items = []\n    append = items.append\n    i, plen = 0, len(pattern)\n    while i < plen:\n        ch = pattern[i]\n        if ch == '\\\\':\n            if i + 1 < plen:\n                append(pattern[i + 1])      # escaped character: literal\n                i += 2\n            else:\n                append('\\\\')                # trailing backslash: literal '\\'\n                i += 1\n        elif ch == '*':\n            if not items or items[-1] is not STAR:   # collapse '**' -> '*'\n                append(STAR)\n            i += 1\n        elif ch == '?':\n            append(ANY)\n            i += 1\n        else:\n            append(ch)\n            i += 1\n\n    m = len(items)\n\n    # ---- 2. bit masks: one bit per pattern position -----------------------\n    stars = 0        # positions that are the '*' wildcard\n    anym = 0         # positions that are the '?' wildcard\n    lits = {}        # literal character -> bitmask of its positions\n    for pos, item in enumerate(items):\n        bit = 1 << pos\n        if item is STAR:\n            stars |= bit\n        elif item is ANY:\n            anym |= bit\n        else:\n            lits[item] = lits.get(item, 0) | bit\n\n    # for each character that occurs literally in the pattern, the full mask of\n    # positions that can consume that character (literals + '?')\n    get_mask = {c: anym | mask for c, mask in lits.items()}.get\n\n    # ---- 3. subset construction over the implicit NFA ---------------------\n    # bit k of `state` set  <=>  NFA state k is reachable\n    # state k means \"items[k:] still has to be matched\"\n    state = 1                                    # state 0 initially\n    while True:                                  # epsilon-closure: '*' may be skipped\n        new = ((state & stars) << 1) & ~state\n        if not new:\n            break\n        state |= new\n\n    for ch in text:\n        # consume one character:\n        #   * literal/'?' positions advance by one,\n        #   * '*' positions consume any character and stay where they are\n        nxt = ((state & get_mask(ch, anym)) << 1) | (state & stars)\n        if not nxt:                              # dead state: cannot match\n            return False\n        state = nxt\n        while True:                              # epsilon-closure again\n            new = ((state & stars) << 1) & ~state\n            if not new:\n                break\n            state |= new\n\n    # the whole text matched iff the \"everything consumed\" state (m) is reachable\n    return bool(state & (1 << m))\n```",
+   "reasoning_len": 51110,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 187,
+    "total_tokens": 16699,
+    "completion_tokens": 16512,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15653
+    }
+   },
+   "elapsed": 483.59,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m01",
+   "sample": 0,
+   "content": "```python\ndef _int_to_roman(n):\n    \"\"\"Render an integer 1..3999 as a standard Roman numeral.\"\"\"\n    out = []\n    for value, symbol in sorted(_ROMAN_VALUES.items(), reverse=True):\n        while n >= value:\n            out.append(symbol)\n            n -= value\n    return \"\".join(out)\n\n\n_ROMAN_VALUES = {\n    1000: \"M\", 900: \"CM\", 500: \"D\", 400: \"CD\",\n    100: \"C\", 90: \"XC\", 50: \"L\", 40: \"XL\",\n    10: \"X\", 9: \"IX\", 5: \"V\", 4: \"IV\", 1: \"I\",\n}\n\n_ROMAN_TOKENS = {\n    \"M\": 1000, \"CM\": 900, \"D\": 500, \"CD\": 400, \"C\": 100, \"XC\": 90,\n    \"L\": 50, \"XL\": 40, \"X\": 10, \"IX\": 9, \"V\": 5, \"IV\": 4, \"I\": 1,\n}\n\n_ROMAN_CHARS = frozenset(\"MDCLXVI\")\n\n\ndef roman_to_int(s):\n    \"\"\"Convert a valid upper-case Roman numeral (1-3999) to an integer.\n\n    Raises ValueError for anything that is not a canonical Roman numeral.\n    \"\"\"\n    if not isinstance(s, str) or not s:\n        raise ValueError(\"invalid Roman numeral: %r\" % (s,))\n    if any(ch not in _ROMAN_CHARS for ch in s):\n        raise ValueError(\"invalid Roman numeral: %r\" % (s,))\n\n    total = 0\n    i = 0\n    n = len(s)\n    while i < n:\n        pair = s[i:i + 2]\n        if len(pair) == 2 and pair in _ROMAN_TOKENS:\n            total += _ROMAN_TOKENS[pair]\n            i += 2\n        else:\n            total += _ROMAN_TOKENS[s[i]]\n            i += 1\n\n    if not 1 <= total <= 3999:\n        raise ValueError(\"Roman numeral out of range (1-3999): %r\" % (s,))\n    if _int_to_roman(total) != s:\n        raise ValueError(\"invalid Roman numeral: %r\" % (s,))\n    return total\n```",
+   "reasoning_len": 7188,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 108,
+    "total_tokens": 3004,
+    "completion_tokens": 2896,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2309
+    }
+   },
+   "elapsed": 121.61,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m01",
+   "sample": 1,
+   "content": "```python\ndef roman_to_int(s: str) -> int:\n    \"\"\"Convert a valid uppercase Roman numeral (1-3999) to an integer.\n\n    Uses the standard subtractive pairs (IV, IX, XL, XC, CD, CM).\n    Scanning right to left, a symbol whose value is smaller than the\n    largest value seen so far is subtracted; otherwise it is added.\n    \"\"\"\n    values = {\n        \"I\": 1,\n        \"V\": 5,\n        \"X\": 10,\n        \"L\": 50,\n        \"C\": 100,\n        \"D\": 500,\n        \"M\": 1000,\n    }\n\n    total = 0\n    largest = 0\n\n    for ch in reversed(s):\n        try:\n            value = values[ch]\n        except KeyError:\n            raise ValueError(f\"Invalid Roman numeral character: {ch!r}\") from None\n\n        if value < largest:\n            total -= value\n        else:\n            total += value\n            largest = value\n\n    return total\n```",
+   "reasoning_len": 2546,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 108,
+    "total_tokens": 997,
+    "completion_tokens": 889,
+    "completion_tokens_details": {
+     "reasoning_tokens": 637
+    }
+   },
+   "elapsed": 36.68,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m02",
+   "sample": 0,
+   "content": "```python\ndef int_to_roman(n):\n    \"\"\"Convert an integer in the range 1..3999 to an uppercase Roman numeral.\n\n    Uses the subtractive forms IV, IX, XL, XC, CD and CM.\n    \"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n must be an int\")\n    if not 1 <= n <= 3999:\n        raise ValueError(\"n must be between 1 and 3999 inclusive\")\n\n    values = (\n        (1000, \"M\"),\n        (900, \"CM\"),\n        (500, \"D\"),\n        (400, \"CD\"),\n        (100, \"C\"),\n        (90, \"XC\"),\n        (50, \"L\"),\n        (40, \"XL\"),\n        (10, \"X\"),\n        (9, \"IX\"),\n        (5, \"V\"),\n        (4, \"IV\"),\n        (1, \"I\"),\n    )\n\n    parts = []\n    for value, symbol in values:\n        count, n = divmod(n, value)\n        if count:\n            parts.append(symbol * count)\n    return \"\".join(parts)\n```",
+   "reasoning_len": 1400,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 107,
+    "total_tokens": 813,
+    "completion_tokens": 706,
+    "completion_tokens_details": {
+     "reasoning_tokens": 415
+    }
+   },
+   "elapsed": 25.82,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m02",
+   "sample": 1,
+   "content": "```python\ndef int_to_roman(n):\n    \"\"\"Convert an integer from 1 to 3999 into a standard uppercase Roman numeral.\n\n    Uses the subtractive forms IV, IX, XL, XC, CD and CM.\n\n    Args:\n        n: An integer in the inclusive range 1..3999.\n\n    Returns:\n        The Roman numeral representation of ``n`` as a string.\n\n    Raises:\n        TypeError: If ``n`` is not an integer.\n        ValueError: If ``n`` is outside the range 1..3999.\n    \"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n must be an integer\")\n    if not 1 <= n <= 3999:\n        raise ValueError(\"n must be between 1 and 3999 inclusive\")\n\n    # Value/symbol pairs in descending order, including subtractive forms.\n    TABLE = (\n        (1000, \"M\"),\n        (900, \"CM\"),\n        (500, \"D\"),\n        (400, \"CD\"),\n        (100, \"C\"),\n        (90, \"XC\"),\n        (50, \"L\"),\n        (40, \"XL\"),\n        (10, \"X\"),\n        (9, \"IX\"),\n        (5, \"V\"),\n        (4, \"IV\"),\n        (1, \"I\"),\n    )\n\n    result = []\n    for value, symbol in TABLE:\n        count, n = divmod(n, value)\n        if count:\n            result.append(symbol * count)\n    return \"\".join(result)\n```",
+   "reasoning_len": 1709,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 107,
+    "total_tokens": 987,
+    "completion_tokens": 880,
+    "completion_tokens_details": {
+     "reasoning_tokens": 496
+    }
+   },
+   "elapsed": 32.4,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m03",
+   "sample": 0,
+   "content": "```python\ndef merge_intervals(intervals):\n    \"\"\"\n    Merge overlapping (or merely touching) intervals.\n\n    Args:\n        intervals: a list of [start, end] lists (integers, start <= end),\n                   in any order.\n\n    Returns:\n        A new list of [start, end] lists, sorted by start, with overlapping\n        intervals merged. Intervals that only touch (e.g. [1, 4] and [4, 5])\n        are merged; intervals separated by a gap of at least 1 (e.g. [1, 2]\n        and [3, 4]) are not. The input is left unmodified.\n    \"\"\"\n    if not intervals:\n        return []\n\n    # Sort a copy of the data (as tuples) so the caller's lists are untouched.\n    ordered = sorted((int(iv[0]), int(iv[1])) for iv in intervals)\n\n    merged = []\n    for start, end in ordered:\n        if merged and start <= merged[-1][1]:\n            # Overlapping or touching: extend the current interval if needed.\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n```",
+   "reasoning_len": 1009,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 182,
+    "total_tokens": 724,
+    "completion_tokens": 542,
+    "completion_tokens_details": {
+     "reasoning_tokens": 255
+    }
+   },
+   "elapsed": 21.22,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m03",
+   "sample": 1,
+   "content": "```python\ndef merge_intervals(intervals):\n    \"\"\"\n    Merge overlapping (or touching) intervals.\n\n    intervals: a list of [start, end] lists (integers, start <= end), in any order.\n    Returns:   a new list of [start, end] lists, merged and sorted by start.\n\n    The input list and its inner lists are never modified.\n    \"\"\"\n    if not intervals:\n        return []\n\n    # sorted() returns a new list, leaving the original untouched.\n    ordered = sorted(intervals, key=lambda interval: (interval[0], interval[1]))\n\n    merged = []\n    current_start, current_end = ordered[0]\n\n    for start, end in ordered[1:]:\n        if start <= current_end:\n            # Overlapping or touching: extend the current interval.\n            if end > current_end:\n                current_end = end\n        else:\n            # Real gap: close the current interval and start a new one.\n            merged.append([current_start, current_end])\n            current_start, current_end = start, end\n\n    merged.append([current_start, current_end])\n    return merged\n```",
+   "reasoning_len": 1163,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 182,
+    "total_tokens": 726,
+    "completion_tokens": 544,
+    "completion_tokens_details": {
+     "reasoning_tokens": 288
+    }
+   },
+   "elapsed": 22.13,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m04",
+   "sample": 0,
+   "content": "```python\ndef valid_parentheses(s):\n    \"\"\"\n    Return True if `s` is a correctly balanced string of brackets,\n    False otherwise.\n\n    A string is balanced when:\n      * every opening bracket (, [, { is closed by the matching closing\n        bracket ), ], }\n      * brackets are properly nested (correct order)\n      * the empty string is balanced\n\n    Only the characters ()[]{} are considered brackets; any other\n    character is ignored.\n    \"\"\"\n    pairs = {')': '(', ']': '[', '}': '{'}\n    openers = set(pairs.values())\n\n    stack = []\n    for ch in s:\n        if ch in openers:\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n        # any other character is ignored\n\n    return len(stack) == 0\n```",
+   "reasoning_len": 79,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 111,
+    "total_tokens": 333,
+    "completion_tokens": 222,
+    "completion_tokens_details": {
+     "reasoning_tokens": 18
+    }
+   },
+   "elapsed": 9.93,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m04",
+   "sample": 1,
+   "content": "```python\ndef valid_parentheses(s):\n    \"\"\"Return True if the bracket string s is correctly balanced, else False.\n\n    Only the characters '(', ')', '[', ']', '{', '}' are considered;\n    any other character makes the string invalid.\n    \"\"\"\n    pairs = {')': '(', ']': '[', '}': '{'}\n    opens = set(pairs.values())\n\n    if not isinstance(s, str):\n        return False\n\n    stack = []\n    for ch in s:\n        if ch in opens:\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n        else:\n            return False\n\n    return not stack\n```",
+   "reasoning_len": 22,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 111,
+    "total_tokens": 280,
+    "completion_tokens": 169,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4
+    }
+   },
+   "elapsed": 6.82,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m05",
+   "sample": 0,
+   "content": "```python\nfrom collections import defaultdict\n\n\ndef group_anagrams(words):\n    \"\"\"Group lowercase words into lists of anagrams.\n\n    Each group is sorted alphabetically, and the groups are sorted\n    alphabetically by their first word. Duplicates are kept.\n    An empty input yields [].\n    \"\"\"\n    if not words:\n        return []\n\n    groups = defaultdict(list)\n    for word in words:\n        groups[''.join(sorted(word))].append(word)\n\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n```",
+   "reasoning_len": 1527,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 125,
+    "total_tokens": 611,
+    "completion_tokens": 486,
+    "completion_tokens_details": {
+     "reasoning_tokens": 351
+    }
+   },
+   "elapsed": 22.9,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m05",
+   "sample": 1,
+   "content": "```python\nfrom collections import defaultdict\n\n\ndef group_anagrams(words):\n    \"\"\"Group anagrams of the given words.\n\n    Returns a list of groups (each a list of words sorted alphabetically);\n    the groups themselves are sorted alphabetically by their first word.\n    Duplicate words are preserved.\n    \"\"\"\n    groups = defaultdict(list)\n    for word in words:\n        groups[''.join(sorted(word))].append(word)\n\n    result = [sorted(group) for group in groups.values()]\n    result.sort(key=lambda group: group[0])\n    return result\n```",
+   "reasoning_len": 790,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 125,
+    "total_tokens": 436,
+    "completion_tokens": 311,
+    "completion_tokens_details": {
+     "reasoning_tokens": 184
+    }
+   },
+   "elapsed": 13.11,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m06",
+   "sample": 0,
+   "content": "```python\ndef longest_common_prefix(strs):\n    \"\"\"Return the longest string that is a prefix of every string in ``strs``.\n\n    An empty list (or any list containing an empty string) yields ''.\n    Uses only the Python standard library (in fact, no imports at all).\n    \"\"\"\n    if not strs:\n        return ''\n\n    # The common prefix can never be longer than the shortest string.\n    shortest = min(strs, key=len)\n\n    for i, char in enumerate(shortest):\n        for s in strs:\n            if s[i] != char:\n                return shortest[:i]\n\n    return shortest\n```",
+   "reasoning_len": 2426,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 89,
+    "total_tokens": 806,
+    "completion_tokens": 717,
+    "completion_tokens_details": {
+     "reasoning_tokens": 573
+    }
+   },
+   "elapsed": 30.54,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m06",
+   "sample": 1,
+   "content": "```python\ndef longest_common_prefix(strs):\n    \"\"\"Return the longest string that is a prefix of every string in `strs`.\n\n    An empty list (or a list containing an empty string) yields ''.\n    \"\"\"\n    if strs is None:\n        return ''\n    strs = list(strs)\n    if not strs:\n        return ''\n\n    prefix = strs[0]\n    for s in strs[1:]:\n        # Shrink the prefix until it is a prefix of s.\n        while prefix and s[:len(prefix)] != prefix:\n            prefix = prefix[:-1]\n        if not prefix:\n            return ''\n    return prefix\n```",
+   "reasoning_len": 1006,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 89,
+    "total_tokens": 477,
+    "completion_tokens": 388,
+    "completion_tokens_details": {
+     "reasoning_tokens": 239
+    }
+   },
+   "elapsed": 16.37,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m07",
+   "sample": 0,
+   "content": "```python\ndef rotate_matrix(m):\n    \"\"\"\n    Rotate a rectangular matrix 90 degrees clockwise.\n\n    An R x C matrix becomes a C x R matrix, where the first row of the\n    result is the first column of the input read bottom-to-top.\n    An empty matrix returns [].\n    \"\"\"\n    if not m or not m[0]:\n        return []\n\n    rows = len(m)\n    cols = len(m[0])\n\n    # rotated[i][j] == m[rows - 1 - j][i]\n    return [[m[rows - 1 - j][i] for j in range(rows)] for i in range(cols)]\n```",
+   "reasoning_len": 358,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 109,
+    "total_tokens": 362,
+    "completion_tokens": 253,
+    "completion_tokens_details": {
+     "reasoning_tokens": 103
+    }
+   },
+   "elapsed": 11.47,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m07",
+   "sample": 1,
+   "content": "```python\ndef rotate_matrix(m):\n    \"\"\"\n    Rotate a rectangular matrix 90 degrees clockwise.\n\n    An R x C matrix becomes a C x R matrix, where\n        new[i][j] == m[R - 1 - j][i]\n\n    Returns a brand-new matrix; the input is left untouched.\n    An empty matrix returns [].\n    \"\"\"\n    if not m:                      # [] -> []\n        return []\n\n    rows = len(m)                  # R\n    cols = len(m[0])               # C\n\n    # Rotate clockwise: iterate over the C rows of the result.\n    return [[m[rows - 1 - j][i] for j in range(cols - 1, -1, -1)]\n            for i in range(cols)]\n```",
+   "reasoning_len": 446,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 109,
+    "total_tokens": 420,
+    "completion_tokens": 311,
+    "completion_tokens_details": {
+     "reasoning_tokens": 137
+    }
+   },
+   "elapsed": 14.2,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m08",
+   "sample": 0,
+   "content": "```python\ndef spiral_order(matrix):\n    \"\"\"Return the elements of a rectangular matrix in clockwise spiral order.\n\n    Starts at the top-left corner, walks the top row left to right, then the\n    right column downwards, then the bottom row right to left, then the left\n    column upwards, and repeats on the shrinking inner sub-matrix.\n    An empty matrix (or a matrix with no elements) yields [].\n    \"\"\"\n    if not matrix:\n        return []\n\n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, max(len(row) for row in matrix) - 1\n\n    while top <= bottom and left <= right:\n        # Top row, left -> right\n        for col in range(left, right + 1):\n            row = matrix[top]\n            if col < len(row):\n                result.append(row[col])\n        top += 1\n\n        # Right column, top -> bottom\n        for row_idx in range(top, bottom + 1):\n            row = matrix[row_idx]\n            if col_within := (right < len(row)):\n                result.append(row[right])\n        right -= 1\n\n        # Bottom row, right -> left\n        if top <= bottom:\n            for col in range(right, left - 1, -1):\n                row = matrix[bottom]\n                if col < len(row):\n                    result.append(row[col])\n            bottom -= 1\n\n        # Left column, bottom -> top\n        if left <= right:\n            for row_idx in range(bottom, top - 1, -1):\n                row = matrix[row_idx]\n                if left < len(row):\n                    result.append(row[left])\n            left += 1\n\n    return result\n```",
+   "reasoning_len": 1281,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 117,
+    "total_tokens": 848,
+    "completion_tokens": 731,
+    "completion_tokens_details": {
+     "reasoning_tokens": 340
+    }
+   },
+   "elapsed": 28.82,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m08",
+   "sample": 1,
+   "content": "```python\ndef spiral_order(matrix):\n    \"\"\"Return the elements of a rectangular matrix in clockwise spiral order.\"\"\"\n    if not matrix or not matrix[0]:\n        return []\n\n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n\n    while top <= bottom and left <= right:\n        # Top row, left -> right\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n        top += 1\n\n        # Right column, top -> bottom\n        for row in range(top, bottom + 1):\n            result.append(matrix[row][right])\n        right -= 1\n\n        # Bottom row, right -> left\n        if top <= bottom:\n            for col in range(right, left - 1, -1):\n                result.append(matrix[bottom][col])\n            bottom -= 1\n\n        # Left column, bottom -> top\n        if left <= right:\n            for row in range(bottom, top - 1, -1):\n                result.append(matrix[row][left])\n            left += 1\n\n    return result\n```",
+   "reasoning_len": 1096,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 117,
+    "total_tokens": 668,
+    "completion_tokens": 551,
+    "completion_tokens_details": {
+     "reasoning_tokens": 288
+    }
+   },
+   "elapsed": 19.3,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m09",
+   "sample": 0,
+   "content": "```python\ndef rle_encode(s):\n    \"\"\"Run-length encode a string.\n\n    Each maximal run of identical characters becomes that character\n    followed by the run length in decimal (counts of 1 are included).\n\n    >>> rle_encode('aaabcc')\n    'a3b1c2'\n    >>> rle_encode('')\n    ''\n    \"\"\"\n    if not s:\n        return ''\n    parts = []\n    current = s[0]\n    count = 1\n    for ch in s[1:]:\n        if ch == current:\n            count += 1\n        else:\n            parts.append(current)\n            parts.append(str(count))\n            current = ch\n            count = 1\n    parts.append(current)\n    parts.append(str(count))\n    return ''.join(parts)\n```",
+   "reasoning_len": 7,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 126,
+    "total_tokens": 313,
+    "completion_tokens": 187,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2
+    }
+   },
+   "elapsed": 7.35,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m09",
+   "sample": 1,
+   "content": "```python\ndef rle_encode(s):\n    \"\"\"Run-length encode a string.\n\n    Each maximal run of identical characters becomes that character followed\n    by the (decimal) length of the run, even when the length is 1.\n    Example: 'aaabcc' -> 'a3b1c2'; '' -> ''.\n    \"\"\"\n    if not s:\n        return ''\n    parts = []\n    run_char = s[0]\n    run_len = 1\n    for ch in s[1:]:\n        if ch == run_char:\n            run_len += 1\n        else:\n            parts.append(run_char)\n            parts.append(str(run_len))\n            run_char = ch\n            run_len = 1\n    parts.append(run_char)\n    parts.append(str(run_len))\n    return ''.join(parts)\n```",
+   "reasoning_len": 119,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 126,
+    "total_tokens": 339,
+    "completion_tokens": 213,
+    "completion_tokens_details": {
+     "reasoning_tokens": 25
+    }
+   },
+   "elapsed": 9.08,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m10",
+   "sample": 0,
+   "content": "```python\ndef lower_bound(arr, x):\n    \"\"\"\n    Return the smallest index i such that arr[i] >= x, or len(arr) if no such index.\n\n    Assumes `arr` is sorted in non-decreasing (ascending) order.\n    Runs in O(log n) time using binary search, O(1) extra space.\n    \"\"\"\n    lo, hi = 0, len(arr)          # search space: [lo, hi)\n    while lo < hi:\n        mid = (lo + hi) // 2      # avoids overflow (moot in Python, but good practice)\n        if arr[mid] >= x:\n            hi = mid              # mid is a candidate; keep it, search left\n        else:\n            lo = mid + 1          # arr[mid] < x, so discard the left half\n    return lo\n```",
+   "reasoning_len": 353,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 120,
+    "total_tokens": 383,
+    "completion_tokens": 263,
+    "completion_tokens_details": {
+     "reasoning_tokens": 72
+    }
+   },
+   "elapsed": 10.79,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m10",
+   "sample": 1,
+   "content": "```python\ndef lower_bound(arr, x):\n    \"\"\"\n    Return the smallest index i such that arr[i] >= x, or len(arr) if no\n    element satisfies that condition. arr must be sorted in non-decreasing\n    order. Runs in O(log n) time using binary search.\n    \"\"\"\n    lo, hi = 0, len(arr)          # search space is [lo, hi)\n    while lo < hi:\n        mid = (lo + hi) // 2      # avoids overflow-free midpoint; always inside [lo, hi)\n        if arr[mid] >= x:\n            hi = mid              # mid is a candidate answer, keep it and search left\n        else:\n            lo = mid + 1          # mid is too small, discard it and search right\n    return lo\n```",
+   "reasoning_len": 820,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 120,
+    "total_tokens": 505,
+    "completion_tokens": 385,
+    "completion_tokens_details": {
+     "reasoning_tokens": 204
+    }
+   },
+   "elapsed": 15.69,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m11",
+   "sample": 0,
+   "content": "```python\ndef max_subarray_sum(nums):\n    \"\"\"Return the largest sum of any non-empty contiguous subarray of `nums`.\n\n    Implements Kadane's algorithm: O(n) time, O(1) extra space.\n    If `nums` is empty there is no non-empty subarray, so 0 is returned.\n    If every element is negative, the result is the largest (least negative)\n    single element.\n    \"\"\"\n    iterator = iter(nums)\n    try:\n        best = current = next(iterator)\n    except StopIteration:\n        return 0  # empty input\n\n    for value in iterator:\n        # Either extend the running subarray or start a new one at `value`.\n        current = max(value, current + value)\n        if current > best:\n            best = current\n\n    return best\n\n```",
+   "reasoning_len": 1343,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 108,
+    "total_tokens": 643,
+    "completion_tokens": 535,
+    "completion_tokens_details": {
+     "reasoning_tokens": 349
+    }
+   },
+   "elapsed": 21.54,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m11",
+   "sample": 1,
+   "content": "```python\ndef max_subarray_sum(nums):\n    \"\"\"\n    Return the largest sum of a non-empty contiguous subarray of `nums`.\n\n    If `nums` is empty, returns 0. If all elements are negative, the result\n    is the largest (i.e., least negative) element.\n\n    Uses Kadane's algorithm: O(n) time, O(1) extra space.\n    \"\"\"\n    if not nums:\n        return 0\n\n    best = current = nums[0]\n    for value in nums[1:]:\n        current = max(value, current + value)\n        if current > best:\n            best = current\n    return best\n```",
+   "reasoning_len": 77,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 108,
+    "total_tokens": 278,
+    "completion_tokens": 170,
+    "completion_tokens_details": {
+     "reasoning_tokens": 20
+    }
+   },
+   "elapsed": 6.48,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m12",
+   "sample": 0,
+   "content": "```python\ndef coin_change_min(coins, amount):\n    \"\"\"\n    Return the minimum number of coins from `coins` that sum exactly to `amount`,\n    or -1 if no such combination exists. amount == 0 requires 0 coins.\n\n    Coins may be reused any number of times.\n    \"\"\"\n    if amount == 0:\n        return 0\n    if amount < 0 or not coins:\n        return -1\n\n    # Keep only usable (positive integer) denominations; dedupe for speed.\n    values = sorted({c for c in coins if isinstance(c, int) and c > 0 and c <= amount})\n    if not values:\n        return -1\n\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n\n    for value in values:\n        for target in range(value, amount + 1):\n            prev = dp[target - value]\n            if prev + 1 < dp[target]:\n                dp[target] = prev + 1\n\n    return -1 if dp[amount] == INF else dp[amount]\n```",
+   "reasoning_len": 801,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 115,
+    "total_tokens": 603,
+    "completion_tokens": 488,
+    "completion_tokens_details": {
+     "reasoning_tokens": 233
+    }
+   },
+   "elapsed": 19.32,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m12",
+   "sample": 1,
+   "content": "```python\ndef coin_change_min(coins, amount):\n    \"\"\"\n    Return the minimum number of coins from `coins` that sum exactly to `amount`,\n    or -1 if no such combination exists. amount == 0 requires 0 coins.\n    \"\"\"\n    if amount < 0:\n        return -1\n\n    # Keep only positive integer denominations, deduplicated.\n    usable = sorted({c for c in coins if isinstance(c, int) and not isinstance(c, bool) and c > 0})\n\n    if amount == 0:\n        return 0\n    if not usable:\n        return -1\n\n    INF = float('inf')\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n\n    for a in range(1, amount + 1):\n        best = INF\n        for c in usable:\n            if c > a:\n                break  # usable is sorted ascending\n            prev = dp[a - c]\n            if prev + 1 < best:\n                best = prev + 1\n        dp[a] = best\n\n    return -1 if dp[amount] == INF else dp[amount]\n```",
+   "reasoning_len": 538,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 115,
+    "total_tokens": 561,
+    "completion_tokens": 446,
+    "completion_tokens_details": {
+     "reasoning_tokens": 181
+    }
+   },
+   "elapsed": 16.39,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m13",
+   "sample": 0,
+   "content": "```python\ndef word_wrap(text, width):\n    \"\"\"Greedily wrap `text` into lines of at most `width` characters.\n\n    Words are taken in their original order, split on any whitespace, and\n    joined with a single space. A word longer than `width` is placed alone on\n    its own line (it is never cut or hyphenated).\n\n    Returns a list of strings; an input with no words yields an empty list.\n    \"\"\"\n    words = text.split()\n    lines = []\n    current = []\n    current_len = 0\n\n    for word in words:\n        if not current:\n            # First word on a fresh line: always place it, even if too long.\n            current = [word]\n            current_len = len(word)\n        elif current_len + 1 + len(word) <= width:\n            # Fits on the current line (one extra space between words).\n            current.append(word)\n            current_len += 1 + len(word)\n        else:\n            # Does not fit: close the line and start a new one.\n            lines.append(' '.join(current))\n            current = [word]\n            current_len = len(word)\n\n    if current:\n        lines.append(' '.join(current))\n\n    return lines\n```",
+   "reasoning_len": 1322,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 133,
+    "total_tokens": 761,
+    "completion_tokens": 628,
+    "completion_tokens_details": {
+     "reasoning_tokens": 343
+    }
+   },
+   "elapsed": 24.35,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m13",
+   "sample": 1,
+   "content": "```python\ndef word_wrap(text, width):\n    \"\"\"Greedily wrap `text` into lines of at most `width` characters.\n\n    Words are taken from `text.split()` (splitting on any run of whitespace)\n    in their original order and packed onto lines separated by a single\n    space. A word longer than `width` is placed alone on its own line and is\n    never truncated. Returns a list of lines ([] if there are no words).\n    \"\"\"\n    lines = []\n    current = None  # the line being built\n\n    for word in text.split():\n        if current is None:\n            # Start a fresh line with this word.\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            # Word still fits on the current line (with one separating space).\n            current = current + ' ' + word\n        else:\n            # Doesn't fit: close the current line and start a new one.\n            lines.append(current)\n            current = word\n\n    if current is not None:\n        lines.append(current)\n\n    return lines\n```",
+   "reasoning_len": 1323,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 133,
+    "total_tokens": 696,
+    "completion_tokens": 563,
+    "completion_tokens_details": {
+     "reasoning_tokens": 317
+    }
+   },
+   "elapsed": 24.07,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m14",
+   "sample": 0,
+   "content": "```python\ndef evaluate_rpn(tokens):\n    \"\"\"Evaluate an RPN expression given as a list of string tokens.\"\"\"\n    OPERATORS = ('+', '-', '*', '/')\n    stack = []\n\n    for token in tokens:\n        if token in OPERATORS:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            else:  # '/' -- truncate toward zero\n                quotient = abs(a) // abs(b)\n                if (a < 0) != (b < 0):\n                    quotient = -quotient\n                stack.append(quotient)\n        else:\n            stack.append(int(token))\n\n    return int(stack[-1])\n```",
+   "reasoning_len": 1140,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 140,
+    "total_tokens": 625,
+    "completion_tokens": 485,
+    "completion_tokens_details": {
+     "reasoning_tokens": 295
+    }
+   },
+   "elapsed": 19.46,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m14",
+   "sample": 1,
+   "content": "```python\ndef evaluate_rpn(tokens):\n    \"\"\"Evaluate an RPN expression given as a list of string tokens.\n\n    Supports '+', '-', '*', '/' on integers. Division truncates toward zero.\n    \"\"\"\n    operators = {'+', '-', '*', '/'}\n    stack = []\n\n    for token in tokens:\n        token = token.strip()\n        if not token:\n            continue\n        if token in operators:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            else:\n                if b == 0:\n                    raise ZeroDivisionError(\"division by zero in RPN expression\")\n                q = abs(a) // abs(b)\n                if (a < 0) != (b < 0):\n                    q = -q\n                stack.append(q)\n        else:\n            stack.append(int(token))\n\n    return stack[-1]\n```",
+   "reasoning_len": 421,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 140,
+    "total_tokens": 492,
+    "completion_tokens": 352,
+    "completion_tokens_details": {
+     "reasoning_tokens": 115
+    }
+   },
+   "elapsed": 14.72,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m15",
+   "sample": 0,
+   "content": "```python\ndef longest_unique_substring(s):\n    \"\"\"Return the length of the longest contiguous substring without repeated characters.\"\"\"\n    if not s:\n        return 0\n    last_seen = {}\n    longest = 0\n    start = 0\n    for i, ch in enumerate(s):\n        prev = last_seen.get(ch)\n        if prev is not None and prev >= start:\n            start = prev + 1\n        last_seen[ch] = i\n        length = i - start + 1\n        if length > longest:\n            longest = length\n    return longest\n```",
+   "reasoning_len": 66,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 95,
+    "total_tokens": 240,
+    "completion_tokens": 145,
+    "completion_tokens_details": {
+     "reasoning_tokens": 14
+    }
+   },
+   "elapsed": 5.43,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m15",
+   "sample": 1,
+   "content": "```python\ndef longest_unique_substring(s):\n    \"\"\"Return the length of the longest contiguous substring of `s`\n    containing no repeated character. Empty string -> 0.\n    \"\"\"\n    if not s:\n        return 0\n\n    last_seen = {}          # character -> most recent index where it appeared\n    start = 0               # left edge of the current window\n    best = 0\n\n    for i, ch in enumerate(s):\n        prev = last_seen.get(ch, -1)\n        if prev >= start:\n            start = prev + 1\n        last_seen[ch] = i\n        length = i - start + 1\n        if length > best:\n            best = length\n\n    return best\n```",
+   "reasoning_len": 47,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 95,
+    "total_tokens": 268,
+    "completion_tokens": 173,
+    "completion_tokens_details": {
+     "reasoning_tokens": 10
+    }
+   },
+   "elapsed": 6.97,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m16",
+   "sample": 0,
+   "content": "```python\ndef compress_ranges(nums):\n    \"\"\"Compress distinct sorted integers into a range string.\n\n    Runs of two or more consecutive integers become 'first-last';\n    isolated integers are written as-is. Groups are joined by commas.\n    \"\"\"\n    values = sorted(set(nums))\n    if not values:\n        return ''\n\n    parts = []\n    start = prev = values[0]\n\n    def emit(first, last):\n        return str(first) if first == last else f\"{first}-{last}\"\n\n    for v in values[1:]:\n        if v == prev + 1:\n            prev = v\n        else:\n            parts.append(emit(start, prev))\n            start = prev = v\n\n    parts.append(emit(start, prev))\n    return ','.join(parts)\n```",
+   "reasoning_len": 888,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 153,
+    "total_tokens": 566,
+    "completion_tokens": 413,
+    "completion_tokens_details": {
+     "reasoning_tokens": 235
+    }
+   },
+   "elapsed": 16.49,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m16",
+   "sample": 1,
+   "content": "```python\ndef compress_ranges(nums):\n    \"\"\"Return a compact string describing the distinct integers in `nums`.\n\n    The values are considered in ascending order. A sequence of two or more\n    consecutive integers is written as 'first-last'; a single isolated integer\n    is written on its own. Items are joined with commas (no spaces).\n\n    >>> compress_ranges([1, 2, 3, 5, 7, 8, 9])\n    '1-3,5,7-9'\n    >>> compress_ranges([4, 4, -2, -1, 0, 100])\n    '-2-0,4,100'\n    >>> compress_ranges([])\n    ''\n    \"\"\"\n    distinct = sorted(set(nums))\n    if not distinct:\n        return ''\n\n    parts = []\n    run_start = distinct[0]\n    run_end = distinct[0]\n\n    for value in distinct[1:]:\n        if value == run_end + 1:\n            run_end = value\n        else:\n            parts.append(_format_run(run_start, run_end))\n            run_start = value\n            run_end = value\n\n    parts.append(_format_run(run_start, run_end))\n    return ','.join(parts)\n\n\ndef _format_run(first, last):\n    \"\"\"Format one consecutive run as 'first-last' or just 'first'.\"\"\"\n    if last > first:\n        return f\"{first}-{last}\"\n    return str(first)\n```",
+   "reasoning_len": 1094,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 153,
+    "total_tokens": 773,
+    "completion_tokens": 620,
+    "completion_tokens_details": {
+     "reasoning_tokens": 289
+    }
+   },
+   "elapsed": 24.47,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m17",
+   "sample": 0,
+   "content": "```python\ndef _words_below_thousand(n):\n    \"\"\"Return English words for 1 <= n <= 999 (no 'and').\"\"\"\n    parts = []\n    hundreds, remainder = divmod(n, 100)\n    if hundreds:\n        parts.append(_ONES[hundreds])\n        parts.append('hundred')\n    if remainder:\n        if remainder < 20:\n            parts.append(_ONES[remainder])\n        else:\n            tens, ones = divmod(remainder, 10)\n            word = _TENS[tens]\n            if ones:\n                word += '-' + _ONES[ones]\n            parts.append(word)\n    return ' '.join(parts)\n\n\n_ONES = (\n    'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',\n    'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',\n    'sixteen', 'seventeen', 'eighteen', 'nineteen'\n)\n_TENS = (\n    '', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy',\n    'eighty', 'ninety'\n)\n\n\ndef number_to_words(n):\n    \"\"\"Convert an integer 0 <= n <= 999999 to lower-case English words.\"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError('n must be an integer')\n    if not 0 <= n <= 999999:\n        raise ValueError('n must be in the range 0..999999')\n\n    if n == 0:\n        return 'zero'\n\n    parts = []\n    thousands, remainder = divmod(n, 1000)\n    if thousands:\n        parts.append(_words_below_thousand(thousands))\n        parts.append('thousand')\n    if remainder:\n        parts.append(_words_below_thousand(remainder))\n    return ' '.join(parts)\n```",
+   "reasoning_len": 2220,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 176,
+    "total_tokens": 1349,
+    "completion_tokens": 1173,
+    "completion_tokens_details": {
+     "reasoning_tokens": 702
+    }
+   },
+   "elapsed": 43.74,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m17",
+   "sample": 1,
+   "content": "```python\nONES = [\n    'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',\n    'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',\n    'sixteen', 'seventeen', 'eighteen', 'nineteen'\n]\n\nTENS = [\n    '', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy',\n    'eighty', 'ninety'\n]\n\n\ndef _under_thousand(n):\n    \"\"\"Convert 1..999 into English words (no leading/trailing spaces).\"\"\"\n    if n < 20:\n        return ONES[n]\n\n    if n < 100:\n        tens, rest = divmod(n, 10)\n        if rest == 0:\n            return TENS[tens]\n        return TENS[tens] + '-' + ONES[rest]\n\n    hundreds, rest = divmod(n, 100)\n    if rest == 0:\n        return ONES[hundreds] + ' hundred'\n    return ONES[hundreds] + ' hundred ' + _under_thousand(rest)\n\n\ndef number_to_words(n):\n    \"\"\"Convert an integer 0 <= n <= 999999 into lower-case English words.\"\"\"\n    if not 0 <= n <= 999999:\n        raise ValueError('n must satisfy 0 <= n <= 999999')\n\n    if n == 0:\n        return 'zero'\n\n    parts = []\n\n    thousands, rest = divmod(n, 1000)\n    if thousands:\n        parts.append(_under_thousand(thousands) + ' thousand')\n    if rest:\n        parts.append(_under_thousand(rest))\n\n    return ' '.join(parts)\n```",
+   "reasoning_len": 1165,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 176,
+    "total_tokens": 965,
+    "completion_tokens": 789,
+    "completion_tokens_details": {
+     "reasoning_tokens": 352
+    }
+   },
+   "elapsed": 31.59,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m18",
+   "sample": 0,
+   "content": "```python\ndef excel_column(n):\n    \"\"\"Convert a 1-based column number to its Excel column label.\n\n    Examples:\n        excel_column(1) -> 'A'\n        excel_column(26) -> 'Z'\n        excel_column(27) -> 'AA'\n        excel_column(702) -> 'ZZ'\n        excel_column(703) -> 'AAA'\n    \"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        raise TypeError(\"column number must be an integer\")\n    if n < 1:\n        raise ValueError(\"column number must be >= 1\")\n\n    letters = []\n    while n > 0:\n        n, remainder = divmod(n - 1, 26)\n        letters.append(chr(ord('A') + remainder))\n    letters.reverse()\n    return ''.join(letters)\n```",
+   "reasoning_len": 241,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 132,
+    "total_tokens": 410,
+    "completion_tokens": 278,
+    "completion_tokens_details": {
+     "reasoning_tokens": 79
+    }
+   },
+   "elapsed": 9.6,
+   "error": null
+  },
+  {
+   "kind": "coding",
+   "case_id": "m18",
+   "sample": 1,
+   "content": "```python\ndef excel_column(n):\n    \"\"\"Convert a 1-based spreadsheet column number to its Excel label.\n\n    Examples: 1 -> 'A', 26 -> 'Z', 27 -> 'AA', 702 -> 'ZZ', 703 -> 'AAA'.\n    \"\"\"\n    n = int(n)\n    if n < 1:\n        raise ValueError(\"column number must be >= 1, got %d\" % n)\n    letters = []\n    while n > 0:\n        n, remainder = divmod(n - 1, 26)\n        letters.append(chr(ord('A') + remainder))\n    letters.reverse()\n    return ''.join(letters)\n```",
+   "reasoning_len": 600,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 132,
+    "total_tokens": 520,
+    "completion_tokens": 388,
+    "completion_tokens_details": {
+     "reasoning_tokens": 227
+    }
+   },
+   "elapsed": 14.16,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f01",
+   "sample": 0,
+   "content": "{\"name\": \"Ana Ruiz\", \"age\": 34, \"city\": \"Girona\"}",
+   "reasoning_len": 84,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 86,
+    "total_tokens": 141,
+    "completion_tokens": 55,
+    "completion_tokens_details": {
+     "reasoning_tokens": 31
+    }
+   },
+   "elapsed": 2.23,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f01",
+   "sample": 1,
+   "content": "{\"name\": \"Ana Ruiz\", \"age\": 34, \"city\": \"Girona\"}",
+   "reasoning_len": 25,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 86,
+    "total_tokens": 116,
+    "completion_tokens": 30,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6
+    }
+   },
+   "elapsed": 1.61,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f02",
+   "sample": 0,
+   "content": "{\"sorted\": [9, 7, 5, 3, 1]}",
+   "reasoning_len": 25,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 76,
+    "total_tokens": 102,
+    "completion_tokens": 26,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6
+    }
+   },
+   "elapsed": 1.4,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f02",
+   "sample": 1,
+   "content": "{\"sorted\": [9, 7, 5, 3, 1]}",
+   "reasoning_len": 238,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 76,
+    "total_tokens": 160,
+    "completion_tokens": 84,
+    "completion_tokens_details": {
+     "reasoning_tokens": 64
+    }
+   },
+   "elapsed": 4.03,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f03",
+   "sample": 0,
+   "content": "{\"table\": [7, 14, 21, 28, 35]}",
+   "reasoning_len": 30,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 71,
+    "total_tokens": 117,
+    "completion_tokens": 46,
+    "completion_tokens_details": {
+     "reasoning_tokens": 22
+    }
+   },
+   "elapsed": 1.78,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f03",
+   "sample": 1,
+   "content": "{\"table\": [7, 14, 21, 28, 35]}",
+   "reasoning_len": 19,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 71,
+    "total_tokens": 114,
+    "completion_tokens": 43,
+    "completion_tokens_details": {
+     "reasoning_tokens": 19
+    }
+   },
+   "elapsed": 2.0,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f04",
+   "sample": 0,
+   "content": "{\"emails\": [\"bob@example.com\", \"alice.smith@school.org\", \"carl_99@mail.net\"]}",
+   "reasoning_len": 184,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 94,
+    "total_tokens": 169,
+    "completion_tokens": 75,
+    "completion_tokens_details": {
+     "reasoning_tokens": 48
+    }
+   },
+   "elapsed": 3.13,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f04",
+   "sample": 1,
+   "content": "{\"emails\": [\"bob@example.com\", \"alice.smith@school.org\", \"carl_99@mail.net\"]}",
+   "reasoning_len": 192,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 94,
+    "total_tokens": 177,
+    "completion_tokens": 83,
+    "completion_tokens_details": {
+     "reasoning_tokens": 56
+    }
+   },
+   "elapsed": 3.93,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f05",
+   "sample": 0,
+   "content": "{\"the\": 3, \"cat\": 1, \"and\": 2, \"dog\": 1, \"bird\": 1}",
+   "reasoning_len": 152,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 76,
+    "total_tokens": 169,
+    "completion_tokens": 93,
+    "completion_tokens_details": {
+     "reasoning_tokens": 61
+    }
+   },
+   "elapsed": 4.01,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f05",
+   "sample": 1,
+   "content": "{\"the\": 3, \"cat\": 1, \"and\": 2, \"dog\": 1, \"bird\": 1}",
+   "reasoning_len": 212,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 76,
+    "total_tokens": 197,
+    "completion_tokens": 121,
+    "completion_tokens_details": {
+     "reasoning_tokens": 89
+    }
+   },
+   "elapsed": 4.86,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f06",
+   "sample": 0,
+   "content": "[{\"name\": \"ANA\", \"length\": 3}, {\"name\": \"JOAN\", \"length\": 4}, {\"name\": \"MAR\", \"length\": 3}]",
+   "reasoning_len": 64,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 86,
+    "total_tokens": 160,
+    "completion_tokens": 74,
+    "completion_tokens_details": {
+     "reasoning_tokens": 34
+    }
+   },
+   "elapsed": 3.32,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f06",
+   "sample": 1,
+   "content": "```json\n[\n  {\"name\": \"ANA\", \"length\": 3},\n  {\"name\": \"JOAN\", \"length\": 4},\n  {\"name\": \"MAR\", \"length\": 3}\n]\n```",
+   "reasoning_len": 121,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 86,
+    "total_tokens": 182,
+    "completion_tokens": 96,
+    "completion_tokens_details": {
+     "reasoning_tokens": 43
+    }
+   },
+   "elapsed": 4.41,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f07",
+   "sample": 0,
+   "content": "{\"year\": 2024, \"month\": 3, \"day\": 5}",
+   "reasoning_len": 346,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 74,
+    "total_tokens": 195,
+    "completion_tokens": 121,
+    "completion_tokens_details": {
+     "reasoning_tokens": 98
+    }
+   },
+   "elapsed": 5.69,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f07",
+   "sample": 1,
+   "content": "{\"year\": 2024, \"month\": 3, \"day\": 5}",
+   "reasoning_len": 238,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 74,
+    "total_tokens": 154,
+    "completion_tokens": 80,
+    "completion_tokens_details": {
+     "reasoning_tokens": 57
+    }
+   },
+   "elapsed": 3.66,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f08",
+   "sample": 0,
+   "content": "{\"sum\": 20, \"product\": 384, \"mean\": 5}",
+   "reasoning_len": 80,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 81,
+    "total_tokens": 151,
+    "completion_tokens": 70,
+    "completion_tokens_details": {
+     "reasoning_tokens": 47
+    }
+   },
+   "elapsed": 2.81,
+   "error": null
+  },
+  {
+   "kind": "format",
+   "case_id": "f08",
+   "sample": 1,
+   "content": "{\"sum\": 20, \"product\": 384, \"mean\": 5}",
+   "reasoning_len": 61,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 81,
+    "total_tokens": 146,
+    "completion_tokens": 65,
+    "completion_tokens_details": {
+     "reasoning_tokens": 42
+    }
+   },
+   "elapsed": 2.04,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t01",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 65,
+   "tool_calls": [
+    {
+     "id": "call_acc87a92c77c4577b1c2f3bc",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\": \"src/app.js\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 416,
+    "total_tokens": 461,
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+     "reasoning_tokens": 17
+    }
+   },
+   "elapsed": 2.56,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t01",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 0,
+   "tool_calls": [
+    {
+     "id": "call_a2fe5961b4e44aa6b586f1b6",
+     "type": "function",
+     "function": {
+      "name": "read_file",
+      "arguments": "{\"path\": \"src/app.js\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 416,
+    "total_tokens": 444,
+    "completion_tokens": 28,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "elapsed": 1.53,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t02",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 44,
+   "tool_calls": [
+    {
+     "id": "call_24748258a0444733901d30a5",
+     "type": "function",
+     "function": {
+      "name": "run_shell",
+      "arguments": "{\"command\": \"ls -la && cat package.json\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 382,
+    "total_tokens": 426,
+    "completion_tokens": 44,
+    "completion_tokens_details": {
+     "reasoning_tokens": 10
+    }
+   },
+   "elapsed": 2.22,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t02",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 0,
+   "tool_calls": [
+    {
+     "id": "call_bbc33e4c2e084e27bdcb7e04",
+     "type": "function",
+     "function": {
+      "name": "run_shell",
+      "arguments": "{\"command\": \"ls && cat package.json\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 382,
+    "total_tokens": 414,
+    "completion_tokens": 32,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "elapsed": 1.78,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t03",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 21,
+   "tool_calls": [
+    {
+     "id": "call_5ca1fc7c363e429d9f508372",
+     "type": "function",
+     "function": {
+      "name": "write_file",
+      "arguments": "{\"path\": \"hello.py\", \"content\": \"print(\\\"Hello, students!\\\")\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 343,
+    "total_tokens": 393,
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5
+    }
+   },
+   "elapsed": 2.35,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t03",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 70,
+   "tool_calls": [
+    {
+     "id": "call_dc5505872d2744e5b86a1683",
+     "type": "function",
+     "function": {
+      "name": "write_file",
+      "arguments": "{\"path\": \"hello.py\", \"content\": \"print(\\\"Hello, students!\\\")\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 343,
+    "total_tokens": 404,
+    "completion_tokens": 61,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16
+    }
+   },
+   "elapsed": 2.86,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t04",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 71,
+   "tool_calls": [
+    {
+     "id": "call_9fa9f98f8f564e3a9e195cd9",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Barcelona\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 285,
+    "total_tokens": 328,
+    "completion_tokens": 43,
+    "completion_tokens_details": {
+     "reasoning_tokens": 16
+    }
+   },
+   "elapsed": 2.15,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t04",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 70,
+   "tool_calls": [
+    {
+     "id": "call_eb00d972cee5447794336097",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Barcelona\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 285,
+    "total_tokens": 327,
+    "completion_tokens": 42,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15
+    }
+   },
+   "elapsed": 1.99,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t05",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 79,
+   "tool_calls": [
+    {
+     "id": "call_e0e6e424c4714301b99fcd7b",
+     "type": "function",
+     "function": {
+      "name": "search",
+      "arguments": "{\"query\": \"how SQLite WAL mode works\"}"
+     }
+    },
+    {
+     "id": "call_d2e034b67f9140e58111617b",
+     "type": "function",
+     "function": {
+      "name": "search",
+      "arguments": "{\"query\": \"SQLite write-ahead logging WAL internals wal-index checkpointing\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 383,
+    "total_tokens": 464,
+    "completion_tokens": 81,
+    "completion_tokens_details": {
+     "reasoning_tokens": 20
+    }
+   },
+   "elapsed": 4.15,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t05",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 94,
+   "tool_calls": [
+    {
+     "id": "call_5798065d035c4e6a888460b6",
+     "type": "function",
+     "function": {
+      "name": "search",
+      "arguments": "{\"query\": \"SQLite WAL mode how it works write-ahead logging\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 383,
+    "total_tokens": 438,
+    "completion_tokens": 55,
+    "completion_tokens_details": {
+     "reasoning_tokens": 22
+    }
+   },
+   "elapsed": 2.66,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t06",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 105,
+   "tool_calls": [
+    {
+     "id": "call_ca81d6cffda04abc93cd5fb0",
+     "type": "function",
+     "function": {
+      "name": "run_shell",
+      "arguments": "{\"command\": \"pytest -q\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 504,
+    "total_tokens": 560,
+    "completion_tokens": 56,
+    "completion_tokens_details": {
+     "reasoning_tokens": 26
+    }
+   },
+   "elapsed": 2.97,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t06",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 53,
+   "tool_calls": [
+    {
+     "id": "call_ad86159467d0417dbad35ccc",
+     "type": "function",
+     "function": {
+      "name": "run_shell",
+      "arguments": "{\"command\": \"pytest -q\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 504,
+    "total_tokens": 549,
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15
+    }
+   },
+   "elapsed": 2.23,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t07",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 0,
+   "tool_calls": [
+    {
+     "id": "call_b5e31a7aeff5456eb4e11dd6",
+     "type": "function",
+     "function": {
+      "name": "run_shell",
+      "arguments": "{\"command\": \"git status && echo \\\"---\\\" && git diff --stat\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 485,
+    "total_tokens": 523,
+    "completion_tokens": 38,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "elapsed": 1.97,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t07",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 0,
+   "tool_calls": [
+    {
+     "id": "call_142b5480970c4cc58a311761",
+     "type": "function",
+     "function": {
+      "name": "run_shell",
+      "arguments": "{\"command\": \"git status\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 485,
+    "total_tokens": 514,
+    "completion_tokens": 29,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "elapsed": 1.64,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t08",
+   "sample": 0,
+   "content": null,
+   "reasoning_len": 22,
+   "tool_calls": [
+    {
+     "id": "call_6e5f747843c9473c8518cc2f",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 287,
+    "total_tokens": 332,
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5
+    }
+   },
+   "elapsed": 2.19,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t08",
+   "sample": 1,
+   "content": null,
+   "reasoning_len": 22,
+   "tool_calls": [
+    {
+     "id": "call_419f58dbc3ec4cdbbef931fb",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+     }
+    }
+   ],
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 287,
+    "total_tokens": 332,
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5
+    }
+   },
+   "elapsed": 2.05,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t09",
+   "sample": 0,
+   "content": "**Short answer:** a `list` is mutable (changeable after creation) and a `tuple` is immutable (fixed once created). Almost every other difference follows from that.\n\n## Practical differences\n\n| | `list` | `tuple` |\n|---|---|---|\n| Syntax | `[1, 2, 3]` | `(1, 2, 3)` — the parens alone aren't enough; `(1,)` is a 1-tuple, `(1)` is just the int `1` |\n| Mutability | Can append, remove, reassign items, sort in place | Fixed size and contents; any mutation raises `TypeError` |\n| Hashable | No (can't be a dict key or set member) | Yes, if all its elements are hashable — so tuples can be dict keys / set elements |\n| Performance | Slight overhead for the resizable-array machinery | Marginally faster to create and index; smaller memory footprint |\n| Common use | Ordered collections you expect to grow or edit | Fixed records, heterogeneous groups, function returns, dict keys, \"structure\" values |\n\n```python\nxs = [1, 2, 3]\nxs.append(4)          # ok\n\npt = (1, 2, 3)\npt[0] = 99            # TypeError: 'tuple' object does not support item assignment\n\nd = {pt: \"value\"}     # ok — tuples are hashable\n# d = {xs: \"value\"}   # TypeError: unhashable type: 'list'\n```\n\n## A few nuances worth knowing\n\n- **Shallow immutability:** a tuple can contain mutable objects. `t = ([1, 2],)` means `t[0].append(3)` works fine — the *slot* can't be rebound, but the list inside can still be mutated.\n- **Tuple unpacking** is a first-class feature: `x, y = point`, and `for k, v in d.items():`.\n- **Named results:** `collections.namedtuple` and `dataclasses` (frozen) give you tuple-like or record types with readable field names.\n- **Method surface:** lists have `append`, `extend`, `insert`, `remove`, `pop`, `sort`, `reverse`; tuples only have `count` and `index` plus the usual sequence operations.\n\n## Rule of thumb\n\nUse a **tuple** when the values form a fixed unit (a coordinate, a `(key, value)` pair, a multiple return value) or when you need it as a dict key. Use a **list** when you have a collection of similar items that may change. When in doubt, a list is the safer default — immutability is a feature you should choose deliberately, not something to discover by hitting a `TypeError`.\n\nI haven't read or modified anything in your workspace; this was answered from general knowledge. If you'd like, I can look at your code to suggest where switching between the two would be worthwhile.",
+   "reasoning_len": 60,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 324,
+    "total_tokens": 982,
+    "completion_tokens": 658,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12
+    }
+   },
+   "elapsed": 31.75,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t09",
+   "sample": 1,
+   "content": "Lists and tuples are both ordered sequences in Python, but they differ in a few important ways:\n\n## 1. Mutability (the core difference)\n\n**Lists are mutable** — you can change, add, or remove elements after creation:\n```python\nnums = [1, 2, 3]\nnums[0] = 99        # OK\nnums.append(4)      # OK\ndel nums[1]         # OK\n```\n\n**Tuples are immutable** — once created, their contents can't change:\n```python\npoint = (1, 2)\npoint[0] = 99       # TypeError: 'tuple' object does not support item assignment\n```\n\nNote: immutability is *shallow*. A tuple holding a list can still have that list mutated:\n```python\nt = (1, [2, 3])\nt[1].append(4)      # OK! t is now (1, [2, 3, 4])\nt[0] = 5            # TypeError\n```\n\n## 2. Syntax\n\n```python\na = [1, 2, 3]       # brackets\nb = (1, 2, 3)       # parentheses\nc = 1, 2, 3         # bare comma is also a tuple!\nd = ()              # empty tuple\ne = (5,)            # single-element tuple needs the trailing comma\n```\n\n## 3. Hashability / usable as dict keys or set members\n\nOnly immutable, hashable things can go in sets or act as dict keys.\n```python\n{(1, 2): \"ok\"}          # works\n# {[1, 2]: \"no\"}        # TypeError: unhashable type: 'list'\n```\n\n## 4. Performance\n\n- Tuple creation is slightly faster and uses less memory (no over-allocation for growth).\n- Tuples are a bit faster to index/access.\n- Lists are optimized for growth (they over-allocate capacity when you `append`).\n\n## 5. Method surface\n\nLists have in-place methods: `append`, `extend`, `insert`, `remove`, `pop`, `sort`, `reverse`, `clear`.\nTuples only support the read-only side: `count`, `index`, plus all sequence operations (`+`, `*`, slicing, iteration, `in`).\n\n## 6. Typical use cases\n\n| Use list | Use tuple |\n|---|---|\n| Collection of items you'll modify | Fixed record of related values (`x, y`, RGB, DB row) |\n| Homogeneous data of changing size | Dictionary keys / set elements |\n| Building/accumulating data | Heterogeneous structured data (unpacking) |\n| Stacks, queues, buffers | Function return of multiple values, `*args`/`**kwargs` |\n\n```python\n# tuples for fixed records\nrecord = (\"Ada\", 1852)\nname, birth = record          # unpacking\n\n# lists for mutable collections\ntasks = [\"write tests\"]\ntasks.append(\"deploy\")\n```\n\n## Other notes\n\n- Both support `len()`, indexing, negative indices, slicing, iteration, `in`, `+`, `*`, and `min`/`max`/`sorted`.\n- Neither supports `list.remove`-style operations, and tuples have no `append`.\n- Named tuples (`collections.namedtuple`) and dataclasses give you tuple-like immutability with named fields.\n- Slicing a list gives a new list; slicing a tuple gives a new tuple.\n- `list(t)` and `tuple(l)` convert between them.\n\n**Rule of thumb:** if the collection's contents never change and you want it hashable/cheap, use a tuple; otherwise use a list.",
+   "reasoning_len": 83,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 324,
+    "total_tokens": 1159,
+    "completion_tokens": 835,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15
+    }
+   },
+   "elapsed": 37.93,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t10",
+   "sample": 0,
+   "content": "The HTTP status code 404 means that the server could not find the requested resource, typically because the URL is incorrect or the page no longer exists.",
+   "reasoning_len": 129,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 292,
+    "total_tokens": 358,
+    "completion_tokens": 66,
+    "completion_tokens_details": {
+     "reasoning_tokens": 32
+    }
+   },
+   "elapsed": 3.68,
+   "error": null
+  },
+  {
+   "kind": "tools",
+   "case_id": "t10",
+   "sample": 1,
+   "content": "The HTTP status code 404 means \"Not Found\" — the server could not find the requested resource or webpage at the given URL.",
+   "reasoning_len": 82,
+   "tool_calls": null,
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 292,
+    "total_tokens": 344,
+    "completion_tokens": 52,
+    "completion_tokens_details": {
+     "reasoning_tokens": 21
+    }
+   },
+   "elapsed": 2.9,
+   "error": null
+  }
+ ]
+}
