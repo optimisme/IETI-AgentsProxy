@@ -1,0 +1,322 @@
+[
+ {
+  "id": "e01",
+  "level": "easy",
+  "prompt": "Write a single Python function `sum_of_evens(nums)`. It receives a list of integers and returns the sum of the even numbers (negative evens count, zero is even); an empty list gives 0. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "sum_of_evens",
+  "tests": "assert sum_of_evens([]) == 0\nassert sum_of_evens([1, 3, 5]) == 0\nassert sum_of_evens([2, 4, 6]) == 12\nassert sum_of_evens([-2, -3, 4]) == 2\nassert sum_of_evens([0]) == 0\nassert sum_of_evens([1, 2, 3, 4, 5, 6]) == 12\nassert sum_of_evens([10**12, 1]) == 10**12\nassert sum_of_evens([-4, -6]) == -10\n",
+  "reference": "def sum_of_evens(nums):\n    return sum(x for x in nums if x % 2 == 0)\n"
+ },
+ {
+  "id": "e02",
+  "level": "easy",
+  "prompt": "Write a single Python function `is_palindrome(s)`. It returns True (a real bool) if the string reads the same forwards and backwards when only letters and digits are considered and case is ignored, otherwise False. An empty string, or one with no letters or digits, is a palindrome. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "is_palindrome",
+  "tests": "assert is_palindrome(\"A man, a plan, a canal: Panama\") is True\nassert is_palindrome(\"\") is True\nassert is_palindrome(\"race a car\") is False\nassert is_palindrome(\"0P\") is False\nassert is_palindrome(\".,\") is True\nassert is_palindrome(\"Ab,ba\") is True\nassert is_palindrome(\"ab\") is False\nassert is_palindrome(\"12321\") is True\nassert is_palindrome(\"No 'x' in Nixon\") is True\n",
+  "reference": "def is_palindrome(s):\n    t = [c.lower() for c in s if c.isalnum()]\n    return t == t[::-1]\n"
+ },
+ {
+  "id": "e03",
+  "level": "easy",
+  "prompt": "Write a single Python function `fizzbuzz_list(n)`. It returns a list of n strings for the numbers 1..n: 'FizzBuzz' for multiples of 15, 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, otherwise the number as a string. n = 0 gives an empty list. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "fizzbuzz_list",
+  "tests": "assert fizzbuzz_list(0) == []\nassert fizzbuzz_list(1) == [\"1\"]\nassert fizzbuzz_list(5) == [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]\nr = fizzbuzz_list(15)\nassert len(r) == 15 and r[14] == \"FizzBuzz\" and r[9] == \"Buzz\" and r[8] == \"Fizz\"\nr = fizzbuzz_list(30)\nassert r[29] == \"FizzBuzz\" and r[27] == \"28\" and r[24] == \"Buzz\"\nassert fizzbuzz_list(3) == [\"1\", \"2\", \"Fizz\"]\n",
+  "reference": "def fizzbuzz_list(n):\n    out = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            out.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            out.append(\"Fizz\")\n        elif i % 5 == 0:\n            out.append(\"Buzz\")\n        else:\n            out.append(str(i))\n    return out\n"
+ },
+ {
+  "id": "e04",
+  "level": "easy",
+  "prompt": "Write a single Python function `count_vowels(s)`. It returns how many characters of the string are vowels: a, e, i, o, u in either case ('y' is not a vowel). Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "count_vowels",
+  "tests": "assert count_vowels(\"\") == 0\nassert count_vowels(\"hello\") == 2\nassert count_vowels(\"AEIOU\") == 5\nassert count_vowels(\"rhythm\") == 0\nassert count_vowels(\"Why do you try?\") == 3\nassert count_vowels(\"queue\") == 4\nassert count_vowels(\"12345\") == 0\nassert count_vowels(\"aAeEiIoOuU\") == 10\n",
+  "reference": "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in \"aeiou\")\n"
+ },
+ {
+  "id": "e05",
+  "level": "easy",
+  "prompt": "Write a single Python function `second_largest(nums)`. It returns the second largest DISTINCT value of a list of integers, or None if the list has fewer than two distinct values. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "second_largest",
+  "tests": "assert second_largest([1, 2, 3]) == 2\nassert second_largest([3, 3, 2]) == 2\nassert second_largest([5, 5]) is None\nassert second_largest([]) is None\nassert second_largest([7]) is None\nassert second_largest([-1, -2, -3]) == -2\nassert second_largest([1, 2, 2, 3, 3]) == 2\nassert second_largest([10, 10, 9, 9, 8]) == 9\nassert second_largest([0, -5]) == -5\n",
+  "reference": "def second_largest(nums):\n    s = sorted(set(nums))\n    return s[-2] if len(s) >= 2 else None\n"
+ },
+ {
+  "id": "e06",
+  "level": "easy",
+  "prompt": "Write a single Python function `reverse_words(s)`. It returns the words of the string in reverse order, joined by single spaces. Words are separated by any amount of whitespace; leading, trailing and repeated whitespace is dropped. A string without words gives ''. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "reverse_words",
+  "tests": "assert reverse_words(\"hello world\") == \"world hello\"\nassert reverse_words(\"  a   b  c \") == \"c b a\"\nassert reverse_words(\"\") == \"\"\nassert reverse_words(\"single\") == \"single\"\nassert reverse_words(\"   \") == \"\"\nassert reverse_words(\"one two three four\") == \"four three two one\"\nassert reverse_words(\"a\\tb\\nc\") == \"c b a\"\n",
+  "reference": "def reverse_words(s):\n    return \" \".join(s.split()[::-1])\n"
+ },
+ {
+  "id": "e07",
+  "level": "easy",
+  "prompt": "Write a single Python function `flatten(items)`. It receives a list that may contain arbitrarily deeply nested lists and returns a flat list with all non-list elements in their original left-to-right order. Only objects of type list are flattened: strings and tuples are kept as single elements. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "flatten",
+  "tests": "assert flatten([]) == []\nassert flatten([1, [2, [3, [4]]]]) == [1, 2, 3, 4]\nassert flatten([[], [[]]]) == []\nassert flatten([\"ab\", [\"cd\"]]) == [\"ab\", \"cd\"]\nassert flatten([1, (2, 3), [4]]) == [1, (2, 3), 4]\nassert flatten([[1, 2], [3, [4, 5]], 6]) == [1, 2, 3, 4, 5, 6]\nassert flatten([None, [None]]) == [None, None]\norig = [1, [2, [3]]]\nflatten(orig)\nassert orig == [1, [2, [3]]]\n",
+  "reference": "def flatten(items):\n    out = []\n    for x in items:\n        if isinstance(x, list):\n            out.extend(flatten(x))\n        else:\n            out.append(x)\n    return out\n"
+ },
+ {
+  "id": "e08",
+  "level": "easy",
+  "prompt": "Write a single Python function `most_common_char(s)`. It returns the character that occurs most often in the string (case-sensitive, spaces count as characters). If several characters tie, return the one with the smallest character code (the smallest by normal Python string comparison). An empty string gives None. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "most_common_char",
+  "tests": "assert most_common_char(\"aab\") == \"a\"\nassert most_common_char(\"abab\") == \"a\"\nassert most_common_char(\"bbaa\") == \"a\"\nassert most_common_char(\"\") is None\nassert most_common_char(\"zzz\") == \"z\"\nassert most_common_char(\"hello\") == \"l\"\nassert most_common_char(\"Aa\") == \"A\"\nassert most_common_char(\"112233\") == \"1\"\nassert most_common_char(\"a b b\") == \" \"\n",
+  "reference": "from collections import Counter\n\ndef most_common_char(s):\n    if not s:\n        return None\n    c = Counter(s)\n    return min(c, key=lambda ch: (-c[ch], ch))\n"
+ },
+ {
+  "id": "e09",
+  "level": "easy",
+  "prompt": "Write a single Python function `is_anagram(a, b)`. It returns True (a real bool) if the two strings are anagrams of each other, ignoring case and ignoring all whitespace characters; every other character (punctuation, digits) must match in count. Two strings that are empty after removing whitespace are anagrams. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "is_anagram",
+  "tests": "assert is_anagram(\"Listen\", \"Silent\") is True\nassert is_anagram(\"Dormitory\", \"dirty room\") is True\nassert is_anagram(\"abc\", \"abd\") is False\nassert is_anagram(\"\", \"\") is True\nassert is_anagram(\"a\", \"\") is False\nassert is_anagram(\"aab\", \"abb\") is False\nassert is_anagram(\"Hello, World\", \"dlroW ,olleH\") is True\nassert is_anagram(\"a b\", \"ab\") is True\nassert is_anagram(\"ab\", \"abc\") is False\nassert is_anagram(\"a.b\", \"ab\") is False\n",
+  "reference": "from collections import Counter\n\ndef is_anagram(a, b):\n    f = lambda s: Counter(c.lower() for c in s if not c.isspace())\n    return f(a) == f(b)\n"
+ },
+ {
+  "id": "e10",
+  "level": "easy",
+  "prompt": "Write a single Python function `gcd_list(nums)`. It returns the greatest common divisor of a list of integers as a non-negative number. Negative numbers use their absolute value; gcd of zeros only (or an empty list) is 0. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "gcd_list",
+  "tests": "assert gcd_list([]) == 0\nassert gcd_list([0]) == 0\nassert gcd_list([12]) == 12\nassert gcd_list([12, 18, 24]) == 6\nassert gcd_list([7, 13]) == 1\nassert gcd_list([0, 5]) == 5\nassert gcd_list([-12, 18]) == 6\nassert gcd_list([0, 0, 0]) == 0\nassert gcd_list([100, 75, 50]) == 25\nassert gcd_list([-7]) == 7\n",
+  "reference": "import math\nfrom functools import reduce\n\ndef gcd_list(nums):\n    return reduce(math.gcd, nums, 0)\n"
+ },
+ {
+  "id": "m01",
+  "level": "medium",
+  "prompt": "Write a single Python function `roman_to_int(s)`. It converts a valid Roman numeral (upper case, value 1 to 3999, standard subtractive forms such as IV, IX, XL, XC, CD, CM) to an integer. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "roman_to_int",
+  "tests": "assert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXCIV\") == 1994\nassert roman_to_int(\"MMMCMXCIX\") == 3999\nassert roman_to_int(\"XL\") == 40\nassert roman_to_int(\"CDXLIV\") == 444\nassert roman_to_int(\"I\") == 1\nassert roman_to_int(\"MDCLXVI\") == 1666\n",
+  "reference": "def roman_to_int(s):\n    v = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n    total = 0\n    for i, c in enumerate(s):\n        if i + 1 < len(s) and v[c] < v[s[i + 1]]:\n            total -= v[c]\n        else:\n            total += v[c]\n    return total\n"
+ },
+ {
+  "id": "m02",
+  "level": "medium",
+  "prompt": "Write a single Python function `int_to_roman(n)`. It converts an integer from 1 to 3999 to its standard Roman numeral in upper case, using the subtractive forms (IV, IX, XL, XC, CD, CM). Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "int_to_roman",
+  "tests": "assert int_to_roman(1) == \"I\"\nassert int_to_roman(4) == \"IV\"\nassert int_to_roman(9) == \"IX\"\nassert int_to_roman(58) == \"LVIII\"\nassert int_to_roman(1994) == \"MCMXCIV\"\nassert int_to_roman(3999) == \"MMMCMXCIX\"\nassert int_to_roman(40) == \"XL\"\nassert int_to_roman(444) == \"CDXLIV\"\nassert int_to_roman(2024) == \"MMXXIV\"\nassert int_to_roman(900) == \"CM\"\nassert int_to_roman(3000) == \"MMM\"\n",
+  "reference": "def int_to_roman(n):\n    table = [(1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"), (100, \"C\"), (90, \"XC\"),\n             (50, \"L\"), (40, \"XL\"), (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\")]\n    out = []\n    for val, sym in table:\n        while n >= val:\n            out.append(sym)\n            n -= val\n    return \"\".join(out)\n"
+ },
+ {
+  "id": "m03",
+  "level": "medium",
+  "prompt": "Write a single Python function `merge_intervals(intervals)`. It receives a list of [start, end] lists (integers, start <= end, in any order) and returns a new list of [start, end] lists with overlapping intervals merged. Intervals that merely touch (one ends exactly where the next starts, e.g. [1,4] and [4,5]) are merged too; intervals separated by a gap, even a gap of 1 (e.g. [1,2] and [3,4]), are not. The result is sorted by start. The input must not be modified. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "merge_intervals",
+  "tests": "assert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[5, 6], [1, 2]]) == [[1, 2], [5, 6]]\nassert merge_intervals([[1, 10], [2, 3], [4, 5]]) == [[1, 10]]\nassert merge_intervals([[1, 2], [3, 4]]) == [[1, 2], [3, 4]]\nassert merge_intervals([[2, 2], [2, 2]]) == [[2, 2]]\nassert merge_intervals([[-5, -1], [-3, 2]]) == [[-5, 2]]\nassert merge_intervals([[1, 4], [0, 0]]) == [[0, 0], [1, 4]]\ninp = [[5, 8], [1, 3], [2, 4]]\nassert merge_intervals(inp) == [[1, 4], [5, 8]]\nassert inp == [[5, 8], [1, 3], [2, 4]]\n",
+  "reference": "def merge_intervals(intervals):\n    out = []\n    for s, e in sorted(([a, b] for a, b in intervals)):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n"
+ },
+ {
+  "id": "m04",
+  "level": "medium",
+  "prompt": "Write a single Python function `valid_parentheses(s)`. It returns True (a real bool) if a string made only of the characters ()[]{} is correctly balanced: every bracket is closed by the same type of bracket in the right order. The empty string is valid. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "valid_parentheses",
+  "tests": "assert valid_parentheses(\"()\") is True\nassert valid_parentheses(\"()[]{}\") is True\nassert valid_parentheses(\"(]\") is False\nassert valid_parentheses(\"([)]\") is False\nassert valid_parentheses(\"{[]}\") is True\nassert valid_parentheses(\"\") is True\nassert valid_parentheses(\"(\") is False\nassert valid_parentheses(\")\") is False\nassert valid_parentheses(\"((()))\") is True\nassert valid_parentheses(\"(()\") is False\nassert valid_parentheses(\"]\") is False\nassert valid_parentheses(\"{[()()]}[\") is False\n",
+  "reference": "def valid_parentheses(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    st = []\n    for c in s:\n        if c in \"([{\":\n            st.append(c)\n        else:\n            if not st or st.pop() != pairs[c]:\n                return False\n    return not st\n"
+ },
+ {
+  "id": "m05",
+  "level": "medium",
+  "prompt": "Write a single Python function `group_anagrams(words)`. It groups the words (lower-case strings, duplicates allowed and kept) that are anagrams of each other. Return a list of groups (lists of words); inside each group the words are sorted alphabetically, and the groups are sorted alphabetically by their first word. An empty input gives []. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "group_anagrams",
+  "tests": "assert group_anagrams([]) == []\nassert group_anagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]) == [[\"ate\", \"eat\", \"tea\"], [\"bat\"], [\"nat\", \"tan\"]]\nassert group_anagrams([\"\"]) == [[\"\"]]\nassert group_anagrams([\"a\"]) == [[\"a\"]]\nassert group_anagrams([\"ab\", \"ba\", \"ab\"]) == [[\"ab\", \"ab\", \"ba\"]]\nassert group_anagrams([\"def\", \"abc\"]) == [[\"abc\"], [\"def\"]]\nassert group_anagrams([\"listen\", \"silent\", \"enlist\", \"google\", \"gogole\"]) == [[\"enlist\", \"listen\", \"silent\"], [\"gogole\", \"google\"]]\nassert group_anagrams([\"b\", \"a\", \"\", \"\"]) == [[\"\", \"\"], [\"a\"], [\"b\"]]\n",
+  "reference": "def group_anagrams(words):\n    d = {}\n    for w in words:\n        d.setdefault(\"\".join(sorted(w)), []).append(w)\n    return sorted(sorted(g) for g in d.values())\n"
+ },
+ {
+  "id": "m06",
+  "level": "medium",
+  "prompt": "Write a single Python function `longest_common_prefix(strs)`. It returns the longest string that is a prefix of every string in the list. An empty list gives ''. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "longest_common_prefix",
+  "tests": "assert longest_common_prefix([]) == \"\"\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"racecar\", \"car\"]) == \"\"\nassert longest_common_prefix([\"a\"]) == \"a\"\nassert longest_common_prefix([\"abc\", \"abc\"]) == \"abc\"\nassert longest_common_prefix([\"\", \"b\"]) == \"\"\nassert longest_common_prefix([\"ab\", \"abc\", \"a\"]) == \"a\"\nassert longest_common_prefix([\"interview\", \"internet\", \"internal\", \"interval\"]) == \"inter\"\n",
+  "reference": "def longest_common_prefix(strs):\n    if not strs:\n        return \"\"\n    p = strs[0]\n    for s in strs[1:]:\n        i = 0\n        while i < len(p) and i < len(s) and p[i] == s[i]:\n            i += 1\n        p = p[:i]\n    return p\n"
+ },
+ {
+  "id": "m07",
+  "level": "medium",
+  "prompt": "Write a single Python function `rotate_matrix(m)`. It receives a rectangular matrix (list of equally long lists, possibly not square) and returns a NEW matrix rotated 90 degrees clockwise (so an R x C matrix becomes C x R). An empty matrix gives []. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "rotate_matrix",
+  "tests": "assert rotate_matrix([]) == []\nassert rotate_matrix([[1]]) == [[1]]\nassert rotate_matrix([[1, 2], [3, 4]]) == [[3, 1], [4, 2]]\nassert rotate_matrix([[1, 2, 3], [4, 5, 6]]) == [[4, 1], [5, 2], [6, 3]]\nassert rotate_matrix([[1, 2, 3]]) == [[1], [2], [3]]\nassert rotate_matrix([[1], [2], [3]]) == [[3, 2, 1]]\nassert rotate_matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == [[7, 4, 1], [8, 5, 2], [9, 6, 3]]\nm = [[1, 2], [3, 4]]\nrotate_matrix(m)\nassert m == [[1, 2], [3, 4]]\n",
+  "reference": "def rotate_matrix(m):\n    return [list(r) for r in zip(*m[::-1])]\n"
+ },
+ {
+  "id": "m08",
+  "level": "medium",
+  "prompt": "Write a single Python function `spiral_order(matrix)`. It returns the elements of a rectangular matrix (list of equally long lists) in clockwise spiral order starting at the top-left corner: first the top row left to right, then the right column downwards, and so on inwards. An empty matrix gives []. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "spiral_order",
+  "tests": "assert spiral_order([]) == []\nassert spiral_order([[1]]) == [1]\nassert spiral_order([[1, 2, 3]]) == [1, 2, 3]\nassert spiral_order([[1], [2], [3]]) == [1, 2, 3]\nassert spiral_order([[1, 2], [3, 4]]) == [1, 2, 4, 3]\nassert spiral_order([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == [1, 2, 3, 6, 9, 8, 7, 4, 5]\nassert spiral_order([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]) == [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]\nassert spiral_order([[1, 2, 3], [4, 5, 6]]) == [1, 2, 3, 6, 5, 4]\nassert spiral_order([[1, 2], [3, 4], [5, 6]]) == [1, 2, 4, 6, 5, 3]\n",
+  "reference": "def spiral_order(matrix):\n    res = []\n    if not matrix or not matrix[0]:\n        return res\n    t, b, l, r = 0, len(matrix) - 1, 0, len(matrix[0]) - 1\n    while t <= b and l <= r:\n        for j in range(l, r + 1):\n            res.append(matrix[t][j])\n        for i in range(t + 1, b + 1):\n            res.append(matrix[i][r])\n        if t < b and l < r:\n            for j in range(r - 1, l - 1, -1):\n                res.append(matrix[b][j])\n            for i in range(b - 1, t, -1):\n                res.append(matrix[i][l])\n        t += 1; b -= 1; l += 1; r -= 1\n    return res\n"
+ },
+ {
+  "id": "m09",
+  "level": "medium",
+  "prompt": "Write a single Python function `rle_encode(s)`. It run-length encodes a string: every maximal run of the same character becomes the character followed by the decimal length of the run, always including the count even when it is 1 (e.g. 'aaabcc' -> 'a3b1c2'). The empty string gives ''. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "rle_encode",
+  "tests": "assert rle_encode(\"aaabcc\") == \"a3b1c2\"\nassert rle_encode(\"\") == \"\"\nassert rle_encode(\"a\") == \"a1\"\nassert rle_encode(\"a\" * 12) == \"a12\"\nassert rle_encode(\"abc\") == \"a1b1c1\"\nassert rle_encode(\"aabbaa\") == \"a2b2a2\"\nassert rle_encode(\"1112\") == \"1321\"\nassert rle_encode(\"zzzzzzzzzzz\" + \"y\") == \"z11y1\"\n",
+  "reference": "def rle_encode(s):\n    out = []\n    i = 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        out.append(s[i] + str(j - i))\n        i = j\n    return \"\".join(out)\n"
+ },
+ {
+  "id": "m10",
+  "level": "medium",
+  "prompt": "Write a single Python function `lower_bound(arr, x)`. It receives a list of integers sorted in ascending order (duplicates possible) and an integer x, and returns the smallest index i such that arr[i] >= x, or len(arr) if there is no such element. It must run in O(log n). Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "lower_bound",
+  "tests": "assert lower_bound([], 5) == 0\nassert lower_bound([1, 2, 2, 2, 3], 2) == 1\nassert lower_bound([1, 2, 2, 2, 3], 3) == 4\nassert lower_bound([1, 2, 3], 4) == 3\nassert lower_bound([1, 2, 3], 0) == 0\nassert lower_bound([1, 3, 5], 4) == 2\nassert lower_bound([2, 2, 2], 2) == 0\nassert lower_bound([2, 2, 2], 3) == 3\nassert lower_bound([1, 3, 5, 7], 7) == 3\nassert lower_bound([1], 1) == 0\nbig = list(range(0, 2000000, 2))\nassert lower_bound(big, 1999998) == 999999\nassert lower_bound(big, 1999999) == 1000000\n",
+  "reference": "def lower_bound(arr, x):\n    lo, hi = 0, len(arr)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if arr[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n"
+ },
+ {
+  "id": "m11",
+  "level": "medium",
+  "prompt": "Write a single Python function `max_subarray_sum(nums)`. It returns the largest sum of a non-empty contiguous subarray of a list of integers (which may all be negative, in which case the answer is the largest element). An empty list gives 0. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "max_subarray_sum",
+  "tests": "assert max_subarray_sum([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6\nassert max_subarray_sum([-3, -1, -2]) == -1\nassert max_subarray_sum([5]) == 5\nassert max_subarray_sum([]) == 0\nassert max_subarray_sum([1, 2, 3]) == 6\nassert max_subarray_sum([-1]) == -1\nassert max_subarray_sum([2, -1, 2, -1, 2]) == 4\nassert max_subarray_sum([0, 0, 0]) == 0\nassert max_subarray_sum([-2, -3, 4, -1, -2, 1, 5, -3]) == 7\n",
+  "reference": "def max_subarray_sum(nums):\n    if not nums:\n        return 0\n    best = cur = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best\n"
+ },
+ {
+  "id": "m12",
+  "level": "medium",
+  "prompt": "Write a single Python function `coin_change_min(coins, amount)`. It returns the minimum number of coins needed to make exactly `amount` using the given coin values (positive integers, each usable any number of times), or -1 if it is impossible. amount 0 needs 0 coins. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "coin_change_min",
+  "tests": "assert coin_change_min([1, 2, 5], 11) == 3\nassert coin_change_min([2], 3) == -1\nassert coin_change_min([1], 0) == 0\nassert coin_change_min([2], 0) == 0\nassert coin_change_min([1, 3, 4], 6) == 2\nassert coin_change_min([5, 10], 7) == -1\nassert coin_change_min([186, 419, 83, 408], 6249) == 20\nassert coin_change_min([1, 2, 5], 100) == 20\nassert coin_change_min([3, 7], 11) == -1\nassert coin_change_min([3, 7], 13) == 3\nassert coin_change_min([2, 2, 5], 9) == 3\n",
+  "reference": "def coin_change_min(coins, amount):\n    INF = float(\"inf\")\n    dp = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]:\n                dp[a] = dp[a - c] + 1\n    return -1 if dp[amount] == INF else dp[amount]\n"
+ },
+ {
+  "id": "m13",
+  "level": "medium",
+  "prompt": "Write a single Python function `word_wrap(text, width)`. It splits `text` into words on any whitespace and greedily packs them into lines of at most `width` characters, words in a line separated by one space, never reordering words. A word longer than width is put alone on its own line without being cut. Returns the list of lines; text without words gives []. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "word_wrap",
+  "tests": "assert word_wrap(\"the quick brown fox\", 10) == [\"the quick\", \"brown fox\"]\nassert word_wrap(\"aaa bbb ccc\", 7) == [\"aaa bbb\", \"ccc\"]\nassert word_wrap(\"aaa bbb ccc\", 6) == [\"aaa\", \"bbb\", \"ccc\"]\nassert word_wrap(\"\", 5) == []\nassert word_wrap(\"   \", 5) == []\nassert word_wrap(\"supercalifragilistic a\", 5) == [\"supercalifragilistic\", \"a\"]\nassert word_wrap(\"a b c d e\", 3) == [\"a b\", \"c d\", \"e\"]\nassert word_wrap(\"hello world\", 11) == [\"hello world\"]\nassert word_wrap(\"hello world\", 10) == [\"hello\", \"world\"]\nassert word_wrap(\"x  y\\nz\", 5) == [\"x y z\"]\nassert word_wrap(\"a supercalifragilistic b\", 5) == [\"a\", \"supercalifragilistic\", \"b\"]\n",
+  "reference": "def word_wrap(text, width):\n    lines = []\n    cur = \"\"\n    for w in text.split():\n        if not cur:\n            cur = w\n        elif len(cur) + 1 + len(w) <= width:\n            cur += \" \" + w\n        else:\n            lines.append(cur)\n            cur = w\n    if cur:\n        lines.append(cur)\n    return lines\n"
+ },
+ {
+  "id": "m14",
+  "level": "medium",
+  "prompt": "Write a single Python function `evaluate_rpn(tokens)`. It evaluates an arithmetic expression in Reverse Polish Notation given as a list of string tokens. Tokens are integers (possibly negative, like '-11') or one of the operators '+', '-', '*', '/'. Division of integers truncates toward zero (so -7/2 is -3, not -4). The result is an int. The expression is always valid. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "evaluate_rpn",
+  "tests": "assert evaluate_rpn([\"2\", \"1\", \"+\", \"3\", \"*\"]) == 9\nassert evaluate_rpn([\"4\", \"13\", \"5\", \"/\", \"+\"]) == 6\nassert evaluate_rpn([\"10\", \"6\", \"9\", \"3\", \"+\", \"-11\", \"*\", \"/\", \"*\", \"17\", \"+\", \"5\", \"+\"]) == 22\nassert evaluate_rpn([\"7\", \"-2\", \"/\"]) == -3\nassert evaluate_rpn([\"-7\", \"2\", \"/\"]) == -3\nassert evaluate_rpn([\"5\"]) == 5\nassert evaluate_rpn([\"3\", \"4\", \"-\"]) == -1\nassert evaluate_rpn([\"0\", \"5\", \"/\"]) == 0\nassert evaluate_rpn([\"-7\", \"-2\", \"/\"]) == 3\nassert type(evaluate_rpn([\"8\", \"2\", \"/\"])) is int\n",
+  "reference": "def evaluate_rpn(tokens):\n    st = []\n    for t in tokens:\n        if t in (\"+\", \"-\", \"*\", \"/\"):\n            b = st.pop(); a = st.pop()\n            if t == \"+\": st.append(a + b)\n            elif t == \"-\": st.append(a - b)\n            elif t == \"*\": st.append(a * b)\n            else:\n                q = abs(a) // abs(b)\n                st.append(q if (a < 0) == (b < 0) else -q)\n        else:\n            st.append(int(t))\n    return st[0]\n"
+ },
+ {
+  "id": "m15",
+  "level": "medium",
+  "prompt": "Write a single Python function `longest_unique_substring(s)`. It returns the LENGTH of the longest substring (contiguous) of s that contains no repeated character. The empty string gives 0. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "longest_unique_substring",
+  "tests": "assert longest_unique_substring(\"\") == 0\nassert longest_unique_substring(\"abcabcbb\") == 3\nassert longest_unique_substring(\"bbbbb\") == 1\nassert longest_unique_substring(\"pwwkew\") == 3\nassert longest_unique_substring(\"abba\") == 2\nassert longest_unique_substring(\"tmmzuxt\") == 5\nassert longest_unique_substring(\"dvdf\") == 3\nassert longest_unique_substring(\"a\") == 1\nassert longest_unique_substring(\"abcdef\") == 6\nassert longest_unique_substring(\"anviaj\") == 5\nassert longest_unique_substring(\"ab\" * 50000) == 2\n",
+  "reference": "def longest_unique_substring(s):\n    last = {}\n    start = best = 0\n    for i, c in enumerate(s):\n        if c in last and last[c] >= start:\n            start = last[c] + 1\n        last[c] = i\n        best = max(best, i - start + 1)\n    return best\n"
+ },
+ {
+  "id": "m16",
+  "level": "medium",
+  "prompt": "Write a single Python function `compress_ranges(nums)`. It receives a list of integers (unsorted, possibly with duplicates, possibly negative) and returns a string describing the distinct values as ascending comma-separated items without spaces: a run of two or more consecutive integers is written 'first-last', a lone integer is written by itself. Example: [1,2,3,5,7,8,9] -> '1-3,5,7-9'. No numbers gives ''. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "compress_ranges",
+  "tests": "assert compress_ranges([]) == \"\"\nassert compress_ranges([1, 2, 3, 5, 7, 8, 9]) == \"1-3,5,7-9\"\nassert compress_ranges([3, 1, 2, 2]) == \"1-3\"\nassert compress_ranges([5]) == \"5\"\nassert compress_ranges([1, 3, 5]) == \"1,3,5\"\nassert compress_ranges([-2, -1, 0, 1]) == \"-2-1\"\nassert compress_ranges([10, 11]) == \"10-11\"\nassert compress_ranges([1, 1, 1]) == \"1\"\nassert compress_ranges([0, 2, 3, 4, 6]) == \"0,2-4,6\"\nassert compress_ranges([-5, -3, -4, 7]) == \"-5--3,7\"\n",
+  "reference": "def compress_ranges(nums):\n    xs = sorted(set(nums))\n    parts = []\n    i = 0\n    while i < len(xs):\n        j = i\n        while j + 1 < len(xs) and xs[j + 1] == xs[j] + 1:\n            j += 1\n        parts.append(str(xs[i]) if i == j else \"%d-%d\" % (xs[i], xs[j]))\n        i = j + 1\n    return \",\".join(parts)\n"
+ },
+ {
+  "id": "m17",
+  "level": "medium",
+  "prompt": "Write a single Python function `number_to_words(n)`. It converts an integer 0 <= n <= 999999 to English words in lower case, separated by single spaces. Numbers from 21 to 99 that are not multiples of ten use a hyphen ('twenty-one', 'ninety-nine'). Do NOT use the word 'and' ('one hundred one', not 'one hundred and one'). Thousands are written like 'twelve thousand three hundred forty-five'; zero is 'zero'; nothing is said for a zero part ('one thousand', 'one hundred thousand'). Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "number_to_words",
+  "tests": "assert number_to_words(0) == \"zero\"\nassert number_to_words(5) == \"five\"\nassert number_to_words(13) == \"thirteen\"\nassert number_to_words(20) == \"twenty\"\nassert number_to_words(21) == \"twenty-one\"\nassert number_to_words(100) == \"one hundred\"\nassert number_to_words(101) == \"one hundred one\"\nassert number_to_words(110) == \"one hundred ten\"\nassert number_to_words(999) == \"nine hundred ninety-nine\"\nassert number_to_words(1000) == \"one thousand\"\nassert number_to_words(1001) == \"one thousand one\"\nassert number_to_words(1010) == \"one thousand ten\"\nassert number_to_words(12345) == \"twelve thousand three hundred forty-five\"\nassert number_to_words(90000) == \"ninety thousand\"\nassert number_to_words(100000) == \"one hundred thousand\"\nassert number_to_words(999999) == \"nine hundred ninety-nine thousand nine hundred ninety-nine\"\n",
+  "reference": "ONES = [\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\", \"eight\", \"nine\", \"ten\",\n        \"eleven\", \"twelve\", \"thirteen\", \"fourteen\", \"fifteen\", \"sixteen\", \"seventeen\",\n        \"eighteen\", \"nineteen\"]\nTENS = [\"\", \"\", \"twenty\", \"thirty\", \"forty\", \"fifty\", \"sixty\", \"seventy\", \"eighty\", \"ninety\"]\n\ndef _below1000(n):\n    parts = []\n    if n >= 100:\n        parts.append(ONES[n // 100] + \" hundred\")\n        n %= 100\n    if n >= 20:\n        t = TENS[n // 10]\n        n %= 10\n        parts.append(t + (\"-\" + ONES[n] if n else \"\"))\n    elif n > 0:\n        parts.append(ONES[n])\n    return \" \".join(parts)\n\ndef number_to_words(n):\n    if n == 0:\n        return \"zero\"\n    parts = []\n    if n >= 1000:\n        parts.append(_below1000(n // 1000) + \" thousand\")\n    if n % 1000:\n        parts.append(_below1000(n % 1000))\n    return \" \".join(parts)\n"
+ },
+ {
+  "id": "m18",
+  "level": "medium",
+  "prompt": "Write a single Python function `excel_column(n)`. It converts a 1-based column number to the spreadsheet column label used by Excel: 1 -> 'A', 26 -> 'Z', 27 -> 'AA', 52 -> 'AZ', 53 -> 'BA', 702 -> 'ZZ', 703 -> 'AAA'. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "excel_column",
+  "tests": "assert excel_column(1) == \"A\"\nassert excel_column(26) == \"Z\"\nassert excel_column(27) == \"AA\"\nassert excel_column(52) == \"AZ\"\nassert excel_column(53) == \"BA\"\nassert excel_column(701) == \"ZY\"\nassert excel_column(702) == \"ZZ\"\nassert excel_column(703) == \"AAA\"\nassert excel_column(16384) == \"XFD\"\nassert excel_column(18278) == \"ZZZ\"\nassert excel_column(18279) == \"AAAA\"\n",
+  "reference": "def excel_column(n):\n    s = \"\"\n    while n > 0:\n        n, r = divmod(n - 1, 26)\n        s = chr(65 + r) + s\n    return s\n"
+ },
+ {
+  "id": "h01",
+  "level": "hard",
+  "prompt": "Write a single Python function `max_overlap(intervals)`. It receives a list of CLOSED integer intervals [start, end] (start <= end, both endpoints included) and returns the largest number of intervals that contain one common integer point. Intervals sharing just an endpoint (e.g. [1,2] and [2,3]) therefore overlap at that point. An empty list gives 0. Coordinates can be huge (up to 10**9 and beyond), so do not iterate over every integer point. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "max_overlap",
+  "tests": "assert max_overlap([]) == 0\nassert max_overlap([[1, 2], [2, 3]]) == 2\nassert max_overlap([[1, 2], [3, 4]]) == 1\nassert max_overlap([[1, 5], [2, 3], [4, 6]]) == 2\nassert max_overlap([[1, 10], [2, 9], [3, 8], [4, 7]]) == 4\nassert max_overlap([[5, 5], [5, 5], [5, 5]]) == 3\nassert max_overlap([[0, 0], [1, 1]]) == 1\nassert max_overlap([[1, 3], [3, 5], [5, 7]]) == 2\nassert max_overlap([[1, 4], [2, 2], [2, 2], [4, 4]]) == 3\nassert max_overlap([[-3, -1], [-2, 0], [-1, 1]]) == 3\nassert max_overlap([[0, 10**9], [5, 10**9 + 5]]) == 2\nassert max_overlap([[7, 9]]) == 1\n",
+  "reference": "def max_overlap(intervals):\n    events = []\n    for s, e in intervals:\n        events.append((s, 1))\n        events.append((e + 1, -1))\n    events.sort()\n    cur = best = 0\n    for _, d in events:\n        cur += d\n        best = max(best, cur)\n    return best\n"
+ },
+ {
+  "id": "h02",
+  "level": "hard",
+  "prompt": "Write a single Python function `free_slots(busy, day_start, day_end)`. `busy` is a list of half-open intervals [start, end) (integers, any order, possibly overlapping, touching, or partly or fully outside the day; an interval with end <= start is empty and must be ignored). Return the list of FREE half-open intervals [start, end) inside the day window [day_start, day_end), sorted ascending, as lists of two integers. Free slots must be non-empty (no zero-length slots) and adjacent busy periods leave no slot between them. If nothing is free (or day_start >= day_end) return []. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "free_slots",
+  "tests": "assert free_slots([], 8, 17) == [[8, 17]]\nassert free_slots([[9, 10], [12, 13]], 8, 17) == [[8, 9], [10, 12], [13, 17]]\nassert free_slots([[9, 12], [10, 11]], 8, 17) == [[8, 9], [12, 17]]\nassert free_slots([[8, 17]], 8, 17) == []\nassert free_slots([[0, 100]], 8, 17) == []\nassert free_slots([[1, 5], [5, 9]], 0, 10) == [[0, 1], [9, 10]]\nassert free_slots([[1, 2], [4, 5]], 3, 4) == [[3, 4]]\nassert free_slots([[20, 30]], 8, 17) == [[8, 17]]\nassert free_slots([[0, 9], [16, 40]], 8, 17) == [[9, 16]]\nassert free_slots([[3, 3]], 0, 10) == [[0, 10]]\nassert free_slots([[7, 3], [4, 6]], 0, 10) == [[0, 4], [6, 10]]\nassert free_slots([], 5, 5) == []\nassert free_slots([[12, 14], [9, 10], [0, 8]], 8, 17) == [[8, 9], [10, 12], [14, 17]]\nassert free_slots([[0, 5]], 8, 17) == [[8, 17]]\n",
+  "reference": "def free_slots(busy, day_start, day_end):\n    cur = day_start\n    out = []\n    for s, e in sorted(busy):\n        if e <= s:\n            continue\n        if cur >= day_end:\n            break\n        if s > cur:\n            out.append([cur, min(s, day_end)])\n        cur = max(cur, e)\n    if cur < day_end:\n        out.append([cur, day_end])\n    return out\n"
+ },
+ {
+  "id": "h03",
+  "level": "hard",
+  "prompt": "Write a single Python function `shortest_path(n, edges, src, dst)`. It computes the length of the shortest path between nodes src and dst in an UNDIRECTED weighted graph with nodes 0..n-1. `edges` is a list of (u, v, w) tuples with non-negative integer weights; there may be parallel edges, zero-weight edges and self-loops. Return the minimum total weight, 0 if src == dst, or -1 if dst is unreachable. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "shortest_path",
+  "tests": "assert shortest_path(1, [], 0, 0) == 0\nassert shortest_path(2, [], 0, 1) == -1\nassert shortest_path(3, [(0, 1, 4), (1, 2, 5), (0, 2, 10)], 0, 2) == 9\nassert shortest_path(2, [(0, 1, 5), (0, 1, 2)], 0, 1) == 2\nassert shortest_path(3, [(0, 1, 0), (1, 2, 0)], 0, 2) == 0\nassert shortest_path(4, [(0, 1, 1), (2, 3, 1)], 0, 3) == -1\nassert shortest_path(2, [(0, 0, 3), (0, 1, 7)], 0, 1) == 7\nassert shortest_path(3, [(1, 0, 2), (2, 1, 3)], 0, 2) == 5\nassert shortest_path(5, [(0, 1, 10), (0, 2, 3), (2, 1, 1), (1, 3, 2), (2, 3, 8), (3, 4, 7)], 0, 4) == 13\nassert shortest_path(5, [(0, 1, 10), (0, 2, 3), (2, 1, 1), (1, 3, 2), (2, 3, 8), (3, 4, 7)], 4, 0) == 13\nimport random\nrng = random.Random(12345)\nINF = float(\"inf\")\nfor _ in range(300):\n    n = rng.randint(1, 7)\n    edges = [(rng.randrange(n), rng.randrange(n), rng.randint(0, 9)) for _ in range(rng.randint(0, 12))]\n    d = [[INF] * n for _ in range(n)]\n    for i in range(n):\n        d[i][i] = 0\n    for u, v, w in edges:\n        d[u][v] = min(d[u][v], w)\n        d[v][u] = min(d[v][u], w)\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                if d[i][k] + d[k][j] < d[i][j]:\n                    d[i][j] = d[i][k] + d[k][j]\n    a, b = rng.randrange(n), rng.randrange(n)\n    exp = -1 if d[a][b] == INF else d[a][b]\n    assert shortest_path(n, edges, a, b) == exp, (n, edges, a, b)\n",
+  "reference": "import heapq\n\ndef shortest_path(n, edges, src, dst):\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n        adj[v].append((u, w))\n    dist = [None] * n\n    pq = [(0, src)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if dist[u] is not None:\n            continue\n        dist[u] = d\n        for v, w in adj[u]:\n            if dist[v] is None:\n                heapq.heappush(pq, (d + w, v))\n    return -1 if dist[dst] is None else dist[dst]\n"
+ },
+ {
+  "id": "h04",
+  "level": "hard",
+  "prompt": "Write a single Python function `topo_smallest(n, edges)`. Nodes are 0..n-1 and `edges` is a list of (a, b) tuples meaning a must come before b (duplicate edges and self-loops may appear). Return the topological order that is lexicographically smallest as a list of node numbers (at every step pick the smallest node that is available). If the graph has a cycle (a self-loop counts), return []. For n = 0 return []. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "topo_smallest",
+  "tests": "assert topo_smallest(0, []) == []\nassert topo_smallest(3, []) == [0, 1, 2]\nassert topo_smallest(4, [(3, 0), (2, 1)]) == [2, 1, 3, 0]\nassert topo_smallest(3, [(0, 1), (1, 2), (2, 0)]) == []\nassert topo_smallest(1, [(0, 0)]) == []\nassert topo_smallest(5, [(4, 3), (3, 2), (2, 1), (1, 0)]) == [4, 3, 2, 1, 0]\nassert topo_smallest(4, [(0, 3), (1, 3), (2, 3)]) == [0, 1, 2, 3]\nassert topo_smallest(3, [(1, 0), (1, 0)]) == [1, 0, 2]\nassert topo_smallest(6, [(5, 2), (5, 0), (4, 0), (4, 1), (2, 3), (3, 1)]) == [4, 5, 0, 2, 3, 1]\nassert topo_smallest(4, [(0, 1), (1, 0), (2, 3)]) == []\nimport random, itertools\nrng = random.Random(777)\nfor _ in range(300):\n    n = rng.randint(1, 6)\n    edges = [(rng.randrange(n), rng.randrange(n), ) for _ in range(rng.randint(0, 7))]\n    best = []\n    for perm in itertools.permutations(range(n)):\n        pos = {v: i for i, v in enumerate(perm)}\n        if all(pos[a] < pos[b] for a, b in edges):\n            best = list(perm)\n            break\n    assert topo_smallest(n, edges) == best, (n, edges)\n",
+  "reference": "import heapq\n\ndef topo_smallest(n, edges):\n    indeg = [0] * n\n    adj = [[] for _ in range(n)]\n    for a, b in edges:\n        adj[a].append(b)\n        indeg[b] += 1\n    h = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(h)\n    out = []\n    while h:\n        u = heapq.heappop(h)\n        out.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(h, v)\n    return out if len(out) == n else []\n"
+ },
+ {
+  "id": "h05",
+  "level": "hard",
+  "prompt": "Write a single Python function `osa_distance(a, b)`. It returns the 'optimal string alignment' edit distance between two strings: the minimum number of operations to turn a into b, where an operation is inserting a character, deleting a character, substituting a character, or swapping two ADJACENT characters, with the restriction that no substring is edited more than once (the restricted Damerau-Levenshtein distance). Consequently osa_distance('ca', 'abc') is 3, not 2. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "osa_distance",
+  "tests": "assert osa_distance(\"\", \"\") == 0\nassert osa_distance(\"abc\", \"\") == 3\nassert osa_distance(\"\", \"xy\") == 2\nassert osa_distance(\"kitten\", \"sitting\") == 3\nassert osa_distance(\"ab\", \"ba\") == 1\nassert osa_distance(\"ca\", \"abc\") == 3\nassert osa_distance(\"abcd\", \"acbd\") == 1\nassert osa_distance(\"a\", \"b\") == 1\nassert osa_distance(\"abc\", \"abc\") == 0\nassert osa_distance(\"flaw\", \"lawn\") == 2\nassert osa_distance(\"teh\", \"the\") == 1\nassert osa_distance(\"abcdef\", \"badcfe\") == 3\nassert osa_distance(\"intention\", \"execution\") == 5\nassert osa_distance(\"abab\", \"baba\") == 2\nassert osa_distance(\"aab\", \"aba\") == 1\n",
+  "reference": "def osa_distance(a, b):\n    la, lb = len(a), len(b)\n    d = [[0] * (lb + 1) for _ in range(la + 1)]\n    for i in range(la + 1):\n        d[i][0] = i\n    for j in range(lb + 1):\n        d[0][j] = j\n    for i in range(1, la + 1):\n        for j in range(1, lb + 1):\n            cost = 0 if a[i - 1] == b[j - 1] else 1\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)\n            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:\n                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)\n    return d[la][lb]\n"
+ },
+ {
+  "id": "h06",
+  "level": "hard",
+  "prompt": "Write a single Python function `count_subsets(nums, target)`. It returns the number of subsets of INDICES of `nums` (a list of integers that may contain zeros, negative numbers and repeated values) whose elements sum to `target`. Two subsets are different if they use different positions, so [0, 0] has 4 subsets with sum 0 (including the empty subset, whose sum is 0). Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "count_subsets",
+  "tests": "import math\nassert count_subsets([], 0) == 1\nassert count_subsets([], 1) == 0\nassert count_subsets([0], 0) == 2\nassert count_subsets([0, 0], 0) == 4\nassert count_subsets([1, 1, 1], 2) == 3\nassert count_subsets([1, 2, 3], 3) == 2\nassert count_subsets([1, 2, 3, 4, 5], 5) == 3\nassert count_subsets([-1, 1], 0) == 2\nassert count_subsets([2, 4, 6, 10], 16) == 2\nassert count_subsets([5], 5) == 1\nassert count_subsets([5], 0) == 1\nassert count_subsets([1, 1, 1, 1], 2) == 6\nassert count_subsets([3, 0, 0], 3) == 4\nassert count_subsets([1] * 20, 10) == math.comb(20, 10)\nassert count_subsets([2, 2, 2], 3) == 0\nassert count_subsets([-2, -3, 5], 0) == 2\nassert count_subsets([1] * 25 + [0] * 5, 12) == math.comb(25, 12) * 32\n",
+  "reference": "def count_subsets(nums, target):\n    d = {0: 1}\n    for x in nums:\n        nd = dict(d)\n        for s, c in d.items():\n            nd[s + x] = nd.get(s + x, 0) + c\n        d = nd\n    return d.get(target, 0)\n"
+ },
+ {
+  "id": "h07",
+  "level": "hard",
+  "prompt": "Write a single Python function `evaluate_expression(expr)`. It evaluates an arithmetic expression given as a string and returns the numeric result. Supported: non-negative integer literals, binary + - * /, parentheses, unary minus and unary plus (e.g. '-3', '2*-3', '--4', '-(2+3)'), and arbitrary spaces. Usual precedence (* and / before + and -), operators of equal precedence are left-associative, '/' is true division (10/4 == 2.5). Division by zero must raise ZeroDivisionError. Do not use eval, exec or ast. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "evaluate_expression",
+  "tests": "assert evaluate_expression(\"1+2*3\") == 7\nassert evaluate_expression(\"(1+2)*3\") == 9\nassert evaluate_expression(\"10/4\") == 2.5\nassert evaluate_expression(\"-3+5\") == 2\nassert evaluate_expression(\"2*-3\") == -6\nassert evaluate_expression(\"--4\") == 4\nassert evaluate_expression(\"-(2+3)*2\") == -10\nassert evaluate_expression(\" 7 - 2 - 1 \") == 4\nassert evaluate_expression(\"8/2/2\") == 2\nassert evaluate_expression(\"2*(3+(4-1))*2\") == 24\nassert evaluate_expression(\"-2*-3\") == 6\nassert evaluate_expression(\"100\") == 100\nassert evaluate_expression(\"((5))\") == 5\nassert evaluate_expression(\"1-(-1)\") == 2\nassert evaluate_expression(\"2-3*4/6\") == 0\nassert evaluate_expression(\"+5\") == 5\nassert evaluate_expression(\"10-2*3+1\") == 5\nassert evaluate_expression(\"2*3-4*5\") == -14\ntry:\n    evaluate_expression(\"1/(2-2)\")\n    assert False, \"expected ZeroDivisionError\"\nexcept ZeroDivisionError:\n    pass\n",
+  "reference": "def evaluate_expression(expr):\n    toks = []\n    i = 0\n    while i < len(expr):\n        c = expr[i]\n        if c.isspace():\n            i += 1\n        elif c.isdigit():\n            j = i\n            while j < len(expr) and expr[j].isdigit():\n                j += 1\n            toks.append(int(expr[i:j]))\n            i = j\n        else:\n            toks.append(c)\n            i += 1\n    pos = [0]\n\n    def peek():\n        return toks[pos[0]] if pos[0] < len(toks) else None\n\n    def take():\n        t = toks[pos[0]]\n        pos[0] += 1\n        return t\n\n    def parse_expr():\n        v = parse_term()\n        while peek() in (\"+\", \"-\"):\n            op = take()\n            r = parse_term()\n            v = v + r if op == \"+\" else v - r\n        return v\n\n    def parse_term():\n        v = parse_unary()\n        while peek() in (\"*\", \"/\"):\n            op = take()\n            r = parse_unary()\n            v = v * r if op == \"*\" else v / r\n        return v\n\n    def parse_unary():\n        t = peek()\n        if t == \"-\":\n            take()\n            return -parse_unary()\n        if t == \"+\":\n            take()\n            return parse_unary()\n        if t == \"(\":\n            take()\n            v = parse_expr()\n            take()\n            return v\n        return take()\n\n    return parse_expr()\n"
+ },
+ {
+  "id": "h08",
+  "level": "hard",
+  "prompt": "Write a single Python function `crt(remainders, moduli)`. It solves the system of congruences x = remainders[i] (mod moduli[i]) for all i, where the moduli are positive integers that are NOT necessarily pairwise coprime and the remainders may be negative or larger than their modulus. Return a tuple (x, m) where x is the smallest non-negative solution and m is the least common multiple of all moduli, or None if the system has no solution. With no congruences at all return (0, 1). Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "crt",
+  "tests": "assert crt([2, 3, 2], [3, 5, 7]) == (23, 105)\nassert crt([1], [5]) == (1, 5)\nassert crt([0, 0], [4, 6]) == (0, 12)\nassert crt([1, 3], [4, 6]) == (9, 12)\nassert crt([1, 2], [4, 6]) is None\nassert crt([5], [3]) == (2, 3)\nassert crt([-1, -1], [3, 5]) == (14, 15)\nassert crt([], []) == (0, 1)\nassert crt([2, 0], [6, 9]) is None\nassert crt([3, 5], [10, 15]) is None\nassert crt([3, 8], [10, 15]) == (23, 30)\nassert crt([0], [1]) == (0, 1)\nassert crt([7, 7], [12, 18]) == (7, 36)\nimport random, math\nrng = random.Random(99)\nfor _ in range(300):\n    k = rng.randint(1, 3)\n    ms = [rng.randint(1, 12) for _ in range(k)]\n    rs = [rng.randint(-20, 30) for _ in range(k)]\n    L = 1\n    for m in ms:\n        L = L * m // math.gcd(L, m)\n    sol = None\n    for x in range(L):\n        if all((x - r) % m == 0 for r, m in zip(rs, ms)):\n            sol = (x, L)\n            break\n    assert crt(rs, ms) == sol, (rs, ms)\n",
+  "reference": "import math\n\ndef crt(remainders, moduli):\n    x, m = 0, 1\n    for r, n in zip(remainders, moduli):\n        r %= n\n        g = math.gcd(m, n)\n        if (r - x) % g:\n            return None\n        # solve x + m*t = r (mod n)\n        n_g = n // g\n        t = ((r - x) // g * pow(m // g, -1, n_g)) % n_g if n_g > 1 else 0\n        x = x + m * t\n        m = m // g * n\n        x %= m\n    return (x, m)\n"
+ },
+ {
+  "id": "h09",
+  "level": "hard",
+  "prompt": "Write a single Python function `trailing_zeros_factorial(n, base)`. It returns the number of trailing zero digits of n! (n >= 0) when written in the given base (an integer >= 2, which may be composite, e.g. 10, 12, 16 or 49). Equivalently, the largest k such that base**k divides n!. n can be as large as 10**18, so do not compute the factorial. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "trailing_zeros_factorial",
+  "tests": "import math\nassert trailing_zeros_factorial(5, 10) == 1\nassert trailing_zeros_factorial(10, 10) == 2\nassert trailing_zeros_factorial(25, 10) == 6\nassert trailing_zeros_factorial(100, 10) == 24\nassert trailing_zeros_factorial(0, 10) == 0\nassert trailing_zeros_factorial(10, 2) == 8\nassert trailing_zeros_factorial(10, 8) == 2\nassert trailing_zeros_factorial(10, 12) == 4\nassert trailing_zeros_factorial(100, 16) == 24\nassert trailing_zeros_factorial(20, 7) == 2\nassert trailing_zeros_factorial(1, 2) == 0\nassert trailing_zeros_factorial(10**6, 10) == 249998\nassert trailing_zeros_factorial(7, 49) == 0\nassert trailing_zeros_factorial(14, 49) == 1\nassert trailing_zeros_factorial(10, 30) == 2\nassert trailing_zeros_factorial(10**18, 2) == 10**18 - bin(10**18).count(\"1\")\nfor n in range(0, 61):\n    f = math.factorial(n)\n    for b in range(2, 41):\n        k = 0\n        while f % (b ** (k + 1)) == 0:\n            k += 1\n        assert trailing_zeros_factorial(n, b) == k, (n, b)\n",
+  "reference": "def trailing_zeros_factorial(n, base):\n    best = None\n    b = base\n    p = 2\n    factors = {}\n    while p * p <= b:\n        while b % p == 0:\n            factors[p] = factors.get(p, 0) + 1\n            b //= p\n        p += 1\n    if b > 1:\n        factors[b] = factors.get(b, 0) + 1\n    for p, e in factors.items():\n        v = 0\n        q = n\n        while q:\n            q //= p\n            v += q\n        k = v // e\n        best = k if best is None else min(best, k)\n    return best\n"
+ },
+ {
+  "id": "h10",
+  "level": "hard",
+  "prompt": "Write a single Python function `parse_csv_line(line)`. It parses ONE line of CSV text into a list of field strings. Fields are separated by commas. A field that starts with a double quote is quoted: it ends at the next double quote that is not doubled, commas inside it are ordinary characters, and two consecutive double quotes inside it stand for one literal double quote. Unquoted fields are kept exactly as written (spaces are NOT stripped). Empty fields are empty strings, a trailing comma gives a last empty field, and the empty line gives [''] (one empty field). The line contains no newline characters. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "parse_csv_line",
+  "tests": "assert parse_csv_line(\"a,b,c\") == [\"a\", \"b\", \"c\"]\nassert parse_csv_line(\"\") == [\"\"]\nassert parse_csv_line(\"a,,c\") == [\"a\", \"\", \"c\"]\nassert parse_csv_line(\"a,b,\") == [\"a\", \"b\", \"\"]\nassert parse_csv_line(\",\") == [\"\", \"\"]\nassert parse_csv_line('\"a,b\",c') == [\"a,b\", \"c\"]\nassert parse_csv_line('\"he said \"\"hi\"\"\",x') == ['he said \"hi\"', \"x\"]\nassert parse_csv_line('\"\"') == [\"\"]\nassert parse_csv_line('\"\",\"\"') == [\"\", \"\"]\nassert parse_csv_line(\" a , b \") == [\" a \", \" b \"]\nassert parse_csv_line('\"a\"\"\",b') == ['a\"', \"b\"]\nassert parse_csv_line('\"\"\"\",x') == ['\"', \"x\"]\nassert parse_csv_line('\"a b\"') == [\"a b\"]\nassert parse_csv_line('x,\"y,z\",w,\"\",') == [\"x\", \"y,z\", \"w\", \"\", \"\"]\nassert parse_csv_line('\"a,\"\"b\"\",c\"') == ['a,\"b\",c']\n",
+  "reference": "def parse_csv_line(line):\n    fields = []\n    cur = []\n    i = 0\n    n = len(line)\n    inq = False\n    while i < n:\n        c = line[i]\n        if inq:\n            if c == '\"':\n                if i + 1 < n and line[i + 1] == '\"':\n                    cur.append('\"')\n                    i += 1\n                else:\n                    inq = False\n            else:\n                cur.append(c)\n        else:\n            if c == '\"' and not cur:\n                inq = True\n            elif c == \",\":\n                fields.append(\"\".join(cur))\n                cur = []\n            else:\n                cur.append(c)\n        i += 1\n    fields.append(\"\".join(cur))\n    return fields\n"
+ },
+ {
+  "id": "h11",
+  "level": "hard",
+  "prompt": "Write a single Python function `largest_rectangle(heights)`. Given the heights of the bars of a histogram (list of non-negative integers, each bar has width 1), it returns the area of the largest rectangle that fits entirely inside the histogram (the rectangle covers consecutive bars and its height is the smallest of them). An empty list gives 0. Aim for O(n) time. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "largest_rectangle",
+  "tests": "assert largest_rectangle([]) == 0\nassert largest_rectangle([2, 1, 5, 6, 2, 3]) == 10\nassert largest_rectangle([2, 4]) == 4\nassert largest_rectangle([1]) == 1\nassert largest_rectangle([0]) == 0\nassert largest_rectangle([5, 5, 5, 5]) == 20\nassert largest_rectangle([6, 2, 5, 4, 5, 1, 6]) == 12\nassert largest_rectangle([1, 2, 3, 4, 5]) == 9\nassert largest_rectangle([5, 4, 3, 2, 1]) == 9\nassert largest_rectangle([0, 0, 0]) == 0\nassert largest_rectangle([3, 0, 3]) == 3\nassert largest_rectangle([2, 1, 2]) == 3\nassert largest_rectangle([1] * 100000) == 100000\nassert largest_rectangle(list(range(1, 2001))) == 1000 * 1001\nimport random\nrng = random.Random(5)\nfor _ in range(300):\n    h = [rng.randint(0, 8) for _ in range(rng.randint(0, 12))]\n    best = 0\n    for i in range(len(h)):\n        m = h[i]\n        for j in range(i, len(h)):\n            m = min(m, h[j])\n            best = max(best, m * (j - i + 1))\n    assert largest_rectangle(h) == best, h\n",
+  "reference": "def largest_rectangle(heights):\n    st = []\n    best = 0\n    hs = list(heights) + [0]\n    for i, h in enumerate(hs):\n        start = i\n        while st and st[-1][1] >= h:\n            s, hh = st.pop()\n            best = max(best, hh * (i - s))\n            start = s\n        st.append((start, h))\n    return best\n"
+ },
+ {
+  "id": "h12",
+  "level": "hard",
+  "prompt": "Write a single Python function `glob_match(pattern, text)`. It returns True (a real bool) if the WHOLE text matches the glob pattern. In the pattern, '*' matches any sequence of characters (including none), '?' matches exactly one character, and a backslash escapes the next pattern character so that it matches itself literally (so '\\*' matches a literal asterisk and '\\\\' matches a literal backslash). A backslash at the very end of the pattern matches a literal backslash. Every other character matches itself. It must not take exponential time on patterns like 'a*a*a*a*a*a*a*a*b' against 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'. Use only the Python standard library. Reply with one ```python code block containing the complete function (plus any imports or helper functions it needs) and nothing else.",
+  "entry": "glob_match",
+  "tests": "assert glob_match(\"\", \"\") is True\nassert glob_match(\"*\", \"\") is True\nassert glob_match(\"?\", \"\") is False\nassert glob_match(\"a*b\", \"ab\") is True\nassert glob_match(\"a*b\", \"axxb\") is True\nassert glob_match(\"a*b\", \"axxbc\") is False\nassert glob_match(\"*a*b*\", \"xxaxxbxx\") is True\nassert glob_match(\"a?c\", \"abc\") is True\nassert glob_match(\"a?c\", \"ac\") is False\nassert glob_match(\"\\\\*\", \"*\") is True\nassert glob_match(\"\\\\*\", \"a\") is False\nassert glob_match(\"a\\\\?\", \"a?\") is True\nassert glob_match(\"a\\\\?\", \"ab\") is False\nassert glob_match(\"**\", \"\") is True\nassert glob_match(\"*?*\", \"\") is False\nassert glob_match(\"\\\\\\\\\", \"\\\\\") is True\nassert glob_match(\"a\\\\\", \"a\\\\\") is True\nassert glob_match(\"*abc\", \"ababc\") is True\nassert glob_match(\"a*a*a*a*a*a*a*a*b\", \"a\" * 40) is False\nassert glob_match(\"a*a*a*a*a*a*a*a*b\", \"a\" * 40 + \"b\") is True\nassert glob_match(\"abc\", \"abcd\") is False\nassert glob_match(\"?*\", \"x\") is True\n",
+  "reference": "def glob_match(pattern, text):\n    toks = []\n    i = 0\n    while i < len(pattern):\n        c = pattern[i]\n        if c == \"\\\\\":\n            if i + 1 < len(pattern):\n                toks.append((\"lit\", pattern[i + 1]))\n                i += 2\n            else:\n                toks.append((\"lit\", \"\\\\\"))\n                i += 1\n        elif c == \"*\":\n            toks.append((\"star\", None))\n            i += 1\n        elif c == \"?\":\n            toks.append((\"any\", None))\n            i += 1\n        else:\n            toks.append((\"lit\", c))\n            i += 1\n    m = len(toks)\n\n    def close(cur):\n        for j in range(m):\n            if cur[j] and toks[j][0] == \"star\":\n                cur[j + 1] = True\n\n    cur = [False] * (m + 1)\n    cur[0] = True\n    close(cur)\n    for ch in text:\n        nxt = [False] * (m + 1)\n        for j in range(m):\n            if not cur[j]:\n                continue\n            kind, c = toks[j]\n            if kind == \"star\":\n                nxt[j] = True\n            elif kind == \"any\":\n                nxt[j + 1] = True\n            elif c == ch:\n                nxt[j + 1] = True\n        close(nxt)\n        cur = nxt\n    return cur[m]\n"
+ }
+]

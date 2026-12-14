@@ -1,0 +1,771 @@
+[
+ {
+  "id": "t01",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a coding assistant working in a project workspace. Use the provided tools when you need to inspect or change the project or look something up; answer directly when no tool is needed."
+   },
+   {
+    "role": "user",
+    "content": "Show me what is inside src/app.js."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "description": "Read a text file from the workspace and return its contents.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "description": "Create or overwrite a file in the workspace with the given content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       },
+       "content": {
+        "type": "string",
+        "description": "Full text content to write."
+       }
+      },
+      "required": [
+       "path",
+       "content"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "run_shell",
+     "description": "Run a shell command in the workspace and return its stdout, stderr and exit code.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The shell command line to execute."
+       }
+      },
+      "required": [
+       "command"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "read_file",
+   "args": {
+    "path": "src/app.js"
+   }
+  }
+ },
+ {
+  "id": "t02",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a coding assistant working in a project workspace. Use the provided tools when you need to inspect or change the project or look something up; answer directly when no tool is needed."
+   },
+   {
+    "role": "user",
+    "content": "Run the unit tests of this project with npm."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "description": "Read a text file from the workspace and return its contents.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "run_shell",
+     "description": "Run a shell command in the workspace and return its stdout, stderr and exit code.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The shell command line to execute."
+       }
+      },
+      "required": [
+       "command"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "search",
+     "description": "Search the web and return the top results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "The search query."
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "run_shell",
+   "args": {
+    "command": {
+     "contains": "npm test"
+    }
+   }
+  }
+ },
+ {
+  "id": "t03",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a coding assistant working in a project workspace. Use the provided tools when you need to inspect or change the project or look something up; answer directly when no tool is needed."
+   },
+   {
+    "role": "user",
+    "content": "Create a file called hello.py that prints the text Hello, students!"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "description": "Read a text file from the workspace and return its contents.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "description": "Create or overwrite a file in the workspace with the given content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       },
+       "content": {
+        "type": "string",
+        "description": "Full text content to write."
+       }
+      },
+      "required": [
+       "path",
+       "content"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "write_file",
+   "args": {
+    "path": "hello.py",
+    "content": {
+     "contains": "print"
+    }
+   }
+  }
+ },
+ {
+  "id": "t04",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What's the weather like in Barcelona right now?"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string",
+        "description": "City name, e.g. 'Madrid'."
+       },
+       "unit": {
+        "type": "string",
+        "enum": [
+         "celsius",
+         "fahrenheit"
+        ],
+        "description": "Temperature unit."
+       }
+      },
+      "required": [
+       "city"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "search",
+     "description": "Search the web and return the top results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "The search query."
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "get_weather",
+   "args": {
+    "city": {
+     "contains": "Barcelona"
+    }
+   }
+  }
+ },
+ {
+  "id": "t05",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a coding assistant working in a project workspace. Use the provided tools when you need to inspect or change the project or look something up; answer directly when no tool is needed."
+   },
+   {
+    "role": "user",
+    "content": "Look up on the web how SQLite WAL mode works."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search",
+     "description": "Search the web and return the top results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "The search query."
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "description": "Read a text file from the workspace and return its contents.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "run_shell",
+     "description": "Run a shell command in the workspace and return its stdout, stderr and exit code.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The shell command line to execute."
+       }
+      },
+      "required": [
+       "command"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "search",
+   "args": {
+    "query": {
+     "contains": "WAL"
+    }
+   }
+  }
+ },
+ {
+  "id": "t06",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a coding assistant working in a project workspace. Use the provided tools when you need to inspect or change the project or look something up; answer directly when no tool is needed."
+   },
+   {
+    "role": "user",
+    "content": "Open README.md and tell me if it mentions the install step, then run the tests."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_1",
+      "type": "function",
+      "function": {
+       "name": "read_file",
+       "arguments": "{\"path\": \"README.md\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "content": "# Demo\n\n## Install\n\nRun `pip install -r requirements.txt`.\n\n## Tests\n\nRun `pytest -q`."
+   },
+   {
+    "role": "user",
+    "content": "Good. Now run the tests as the README says."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "description": "Read a text file from the workspace and return its contents.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "description": "Create or overwrite a file in the workspace with the given content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       },
+       "content": {
+        "type": "string",
+        "description": "Full text content to write."
+       }
+      },
+      "required": [
+       "path",
+       "content"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "run_shell",
+     "description": "Run a shell command in the workspace and return its stdout, stderr and exit code.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The shell command line to execute."
+       }
+      },
+      "required": [
+       "command"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "run_shell",
+   "args": {
+    "command": {
+     "contains": "pytest"
+    }
+   }
+  }
+ },
+ {
+  "id": "t07",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a coding assistant working in a project workspace. Use the provided tools when you need to inspect or change the project or look something up; answer directly when no tool is needed."
+   },
+   {
+    "role": "user",
+    "content": "Which files have I modified so far? Check with git."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "description": "Read a text file from the workspace and return its contents.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "run_shell",
+     "description": "Run a shell command in the workspace and return its stdout, stderr and exit code.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The shell command line to execute."
+       }
+      },
+      "required": [
+       "command"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "search",
+     "description": "Search the web and return the top results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "The search query."
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "write_file",
+     "description": "Create or overwrite a file in the workspace with the given content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       },
+       "content": {
+        "type": "string",
+        "description": "Full text content to write."
+       }
+      },
+      "required": [
+       "path",
+       "content"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "run_shell",
+   "args": {
+    "command": {
+     "contains": "git status"
+    }
+   }
+  }
+ },
+ {
+  "id": "t08",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Tell me the temperature in Paris, in celsius please."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string",
+        "description": "City name, e.g. 'Madrid'."
+       },
+       "unit": {
+        "type": "string",
+        "enum": [
+         "celsius",
+         "fahrenheit"
+        ],
+        "description": "Temperature unit."
+       }
+      },
+      "required": [
+       "city"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "search",
+     "description": "Search the web and return the top results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "The search query."
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": "get_weather",
+   "args": {
+    "city": {
+     "contains": "Paris"
+    },
+    "unit": "celsius"
+   }
+  }
+ },
+ {
+  "id": "t09",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a coding assistant working in a project workspace. Use the provided tools when you need to inspect or change the project or look something up; answer directly when no tool is needed."
+   },
+   {
+    "role": "user",
+    "content": "Without touching any files: what is the difference between a list and a tuple in Python?"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read_file",
+     "description": "Read a text file from the workspace and return its contents.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path of the file, relative to the workspace root."
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "run_shell",
+     "description": "Run a shell command in the workspace and return its stdout, stderr and exit code.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The shell command line to execute."
+       }
+      },
+      "required": [
+       "command"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": null
+  }
+ },
+ {
+  "id": "t10",
+  "messages": [
+   {
+    "role": "user",
+    "content": "What does the HTTP status code 404 mean? Answer in one sentence."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search",
+     "description": "Search the web and return the top results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "The search query."
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string",
+        "description": "City name, e.g. 'Madrid'."
+       },
+       "unit": {
+        "type": "string",
+        "enum": [
+         "celsius",
+         "fahrenheit"
+        ],
+        "description": "Temperature unit."
+       }
+      },
+      "required": [
+       "city"
+      ]
+     }
+    }
+   }
+  ],
+  "expect": {
+   "name": null
+  }
+ }
+]
