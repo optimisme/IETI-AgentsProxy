@@ -1,0 +1,167 @@
+# Qwen4-35B-A3B on TensorFold 1.4.2, self-contained: one file that downloads and builds everything it needs.
+#
+# For one NVIDIA DGX Spark / GB10 (Linux arm64, 128 GB unified memory) with Docker Compose and the NVIDIA container
+# toolkit. Nothing else may be using the GPU memory: only one model of this size fits.
+#
+#   docker compose -f qwen4-35b-a3b-tensorfold-142-nvfp4-128gb-standalone.yml up -d
+#   docker compose -f qwen4-35b-a3b-tensorfold-142-nvfp4-128gb-standalone.yml logs -f
+#
+# The first start runs "prepare", which fills two volumes, and then starts the server. Later starts reuse them.
+#   runtime  TensorFold 1.4.2 compiled from its public source, plus two libraries:
+#            libtfgrammar (structured output, from the TensorFold 1.1.6 release) and libturbojpeg (JPEG input).
+#   weights  RadixArk/Qwen4-35B-A3B-NVFP4 from Hugging Face, about 44 GiB, no account needed.
+# It is compiled because of -Dflashnext-qwen4-moe=true, which makes the Flash Next CUDA engine serve this checkpoint;
+# without that switch TensorFold 1.4.2 uses a different engine for it.
+#
+# The API is OpenAI-compatible: http://127.0.0.1:8000/v1. It has no authentication, so it listens on this machine only.
+# To open it to a trusted network: BIND_ADDRESS=0.0.0.0 docker compose -f ... up -d
+# Images work (PNG and JPEG, one per request); WebP and video do not, their libraries are not included.
+name: qwen4-35b-a3b-tensorfold-142-standalone
+
+x-image: &image nvcr.io/nvidia/pytorch:26.07-py3@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c
+
+x-model: &model
+  MODEL_ID: RadixArk/Qwen4-35B-A3B-NVFP4
+  MODEL_REVISION: b5e5f103d0413640b83981af5b9cb932fd0e6d53
+
+services:
+  prepare:
+    image: *image
+    platform: linux/arm64
+    restart: "no"
+    init: true
+    mem_limit: 24g
+    volumes:
+      - runtime:/runtime
+      - weights:/root/.cache/huggingface
+    environment:
+      <<: *model
+      TENSORFOLD_VERSION: "1.4.2"
+      TENSORFOLD_COMMIT: 4781e2836f6fe6b01ac423480585fc4cad151317
+      ZIG_VERSION: "0.17.0"
+      ZIG_SHA256: 9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8
+      GRAMMAR_VERSION: "1.1.6"
+      GRAMMAR_SHA256: 3184367a195ae966354dc374cf5e793907e5919f5180f94b053772f76da428b1
+      JPEG_VERSION: "3.1.4.1"
+      JPEG_SHA256: d3f9d7ddd998758e1850b37153a7904bdcdeb8cf54a782c772780b0bc50dd553
+      BUILD_JOBS: "${BUILD_JOBS:-4}"
+    command:
+      - /bin/bash
+      - -lc
+      - |
+        set -euo pipefail
+        fetch() { # url sha256 file
+          curl -fsSL --retry 3 -o "$$3" "$$1"
+          echo "$$2  $$3" | sha256sum -c -
+        }
+
+        READY="/runtime/ready-$${TENSORFOLD_COMMIT}"
+        if [ ! -f "$$READY" ]; then
+          # Inside this container, not in a volume: it goes away with the container.
+          WORK=$$(mktemp -d)
+          mkdir -p /runtime/bin /runtime/lib
+
+          echo "== libraries"
+          fetch "https://github.com/ashhart/TensorFold/releases/download/v$${GRAMMAR_VERSION}/tensorfold-$${GRAMMAR_VERSION}-linux-aarch64.tar.gz" "$${GRAMMAR_SHA256}" "$$WORK/grammar.tar.gz"
+          tar -xzf "$$WORK/grammar.tar.gz" -C "$$WORK"
+          cp "$$WORK/tensorfold-$${GRAMMAR_VERSION}-linux-aarch64/lib/libtfgrammar.so" /runtime/lib/
+          fetch "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/$${JPEG_VERSION}/libjpeg-turbo-official_$${JPEG_VERSION}_arm64.deb" "$${JPEG_SHA256}" "$$WORK/jpeg.deb"
+          dpkg-deb -x "$$WORK/jpeg.deb" "$$WORK/jpeg"
+          cp -a "$$WORK"/jpeg/opt/libjpeg-turbo/lib64/libturbojpeg.so* /runtime/lib/
+
+          echo "== Zig $${ZIG_VERSION}"
+          fetch "https://ziglang.org/download/$${ZIG_VERSION}/zig-aarch64-linux-$${ZIG_VERSION}.tar.xz" "$${ZIG_SHA256}" "$$WORK/zig.tar.xz"
+          mkdir "$$WORK/zig"
+          tar -xJf "$$WORK/zig.tar.xz" -C "$$WORK/zig" --strip-components=1
+
+          echo "== TensorFold $${TENSORFOLD_VERSION} source"
+          git init -q "$$WORK/source"
+          cd "$$WORK/source"
+          git fetch -q --depth 1 https://github.com/ashhart/TensorFold.git "$${TENSORFOLD_COMMIT}"
+          git checkout -q FETCH_HEAD
+          test "$$(git rev-parse HEAD)" = "$${TENSORFOLD_COMMIT}"
+
+          echo "== compiling (several minutes, little output)"
+          ZIG_GLOBAL_CACHE_DIR="$$WORK/global-cache" "$$WORK/zig/zig" build native \
+            -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -Dflashnext-qwen4-moe=true -Doptimize=fast \
+            -Dversion="$${TENSORFOLD_VERSION}" --prefix "$$WORK/install" --cache-dir "$$WORK/cache" \
+            -j"$${BUILD_JOBS}" --summary failures
+          cp "$$WORK/install/native/bin/tensorfold-native" /runtime/bin/
+          cp LICENSE NOTICE THIRD_PARTY_NOTICES.md /runtime/
+          /runtime/bin/tensorfold-native --version
+          touch "$$READY"
+        fi
+
+        WEIGHTS_READY="/root/.cache/huggingface/ready-$${MODEL_REVISION}"
+        if [ ! -f "$$WEIGHTS_READY" ]; then
+          echo "== weights, about 44 GiB"
+          hf download "$${MODEL_ID}" --revision "$${MODEL_REVISION}"
+          touch "$$WEIGHTS_READY"
+        fi
+        echo "== ready"
+
+  server:
+    image: *image
+    platform: linux/arm64
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    ipc: host
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8000}:8000"
+    volumes:
+      - runtime:/runtime:ro
+      - weights:/root/.cache/huggingface:ro
+    environment:
+      <<: *model
+      LD_LIBRARY_PATH: /runtime/lib
+      TENSORFOLD_NO_UPDATE_CHECK: "1"
+      # Tokens per conversation, and conversations served at once. Raising either uses more memory.
+      CONTEXT_LENGTH: "${CONTEXT_LENGTH:-75000}"
+      PARALLEL_STREAMS: "${PARALLEL_STREAMS:-16}"
+      PROMPT_CACHE_GIB: "${PROMPT_CACHE_GIB:-24}"
+      REASONING_EFFORT: "${REASONING_EFFORT:-low}"
+    command:
+      - /bin/bash
+      - -lc
+      - |
+        set -euo pipefail
+        SNAP="/root/.cache/huggingface/hub/models--$${MODEL_ID//\//--}/snapshots/$${MODEL_REVISION}"
+        test -f "$$SNAP/config.json"
+        # The checkpoint keeps its tokenizer in tokenizer-compat/; serve a folder that links those files to the top level.
+        MODEL_PATH=/tmp/model
+        mkdir -p "$$MODEL_PATH"
+        for f in "$$SNAP"/* "$$SNAP"/tokenizer-compat/*; do
+          if [ -f "$$f" ]; then ln -sf "$$f" "$$MODEL_PATH/"; fi
+        done
+        exec /runtime/bin/tensorfold-native serve "$$MODEL_PATH" \
+          --host 0.0.0.0 --port 8000 --name "$${MODEL_ID}" \
+          --context "$${CONTEXT_LENGTH}" --parallel "$${PARALLEL_STREAMS}" \
+          --max-tokens 32768 --temperature 0.1 --top-p 0.95 --top-k 20 \
+          --thinking --reasoning-effort "$${REASONING_EFFORT}" --thinking-budget 1024 \
+          --prompt-cache-gib "$${PROMPT_CACHE_GIB}" --kv-cache bf16 \
+          --vision --vision-max-images 1 --vision-image-tokens 4096 \
+          --no-update-check
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5).read()"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  runtime:
+  weights:

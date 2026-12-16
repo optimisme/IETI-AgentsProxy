@@ -1,9 +1,34 @@
 # Models Docker
 
-## Perfil vàlid per defecte: Qwen4-35B-A3B amb TensorFold 1.4.2 (10 de desembre, revisió del 13)
+## Perfil vàlid per defecte: Qwen4-35B-A3B amb TensorFold 1.4.3 (16 de desembre)
+
+El perfil [`qwen4-35b-a3b-tensorfold-143-nvfp4-128gb.yml`](models/qwen4-35b-a3b-tensorfold-143-nvfp4-128gb.yml)
+és el que serveixen la 2225 i la 2226 des del 16 de desembre: TensorFold 1.4.3
+sense cap patch nostre, compilat amb `-Dflashnext-qwen4-moe=true`, amb el mateix
+checkpoint, revisió (`b5e5f103`) i paràmetres que el perfil de la 1.4.2.
+
+Guanya en prompts llargs nous: 19,4 s un prompt fred de 74k (21,0 s amb la
+1.4.2 el mateix dia). La resta queda igual dins del soroll: 432 tokens/s amb
+setze fluxos, 239 en la càrrega d'agent de setze usuaris, i 75/80 codi, 18/20
+eines i 16/16 format. Capacitat 16×74k: 356 s en fred, tornades de 159 i 181 s i
+un mínim de 29 GiB lliures. S'arrenca amb
+`TENSORFOLD_BIND_ADDRESS=0.0.0.0 TENSORFOLD_BIND_PORT=8000 TENSORFOLD_RESTART=unless-stopped`
+i [`up-143-production.sh`](benchmarks/qwen4-35b-a3b-tf144-20261216/up-143-production.sh).
+Per tornar a la 1.4.2 en un servidor:
+`docker stop qwen4_35b_a3b_tensorfold_143_cuda` i
+`docker start qwen4_35b_a3b_tensorfold_142_cuda`.
+
+La 1.4.4 es va provar el mateix dia i es va descartar: reté uns 11 GiB més amb
+converses de mida variable i deixa 21 GiB lliures en la prova de capacitat. Hi
+ha un avís obert d'esgotament de memòria en una GB10
+([ashhart/TensorFold#8984](https://github.com/ashhart/TensorFold/issues/8984)),
+que nosaltres no hem reproduït. Dades a
+[`benchmarks/qwen4-35b-a3b-tf144-20261216/`](benchmarks/qwen4-35b-a3b-tf144-20261216/).
+
+## Perfil anterior: Qwen4-35B-A3B amb TensorFold 1.4.2 (10 de desembre, revisió del 13)
 
 El perfil [`qwen4-35b-a3b-tensorfold-142-nvfp4-128gb.yml`](models/qwen4-35b-a3b-tensorfold-142-nvfp4-128gb.yml)
-és el que serveixen la 2225 i la 2226 des del 10 de desembre: TensorFold 1.4.2
+és el que van servir la 2225 i la 2226 del 10 al 16 de desembre: TensorFold 1.4.2
 sense cap patch nostre, compilat amb `-Dflashnext-qwen4-moe=true`, sobre el
 checkpoint NVFP4 `RadixArk/Qwen4-35B-A3B-NVFP4`. Setze fluxos a 75k tokens, KV
 bf16, drafts, raonament `low` i entrada d'imatges.
