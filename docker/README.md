@@ -66,11 +66,13 @@ fluxos). Dades a
 El 17 de desembre es van treure els perfils que ja no s'utilitzen: Flash-Next de
 128 GB (TensorFold Zig, TensorFold Python i vLLM), Inkling 2 Mini, Qwen3.8-27B
 amb TensorFold i vLLM, Qwen3.6-35B-A3B de 96 GB i els Qwen4 amb TensorFold 1.4.1
-i TFQ5. Els informes i les dades de les proves continuen a `benchmarks/` i a
-`archive/benchmarks/`; si citen un d'aquests YAML, cal buscar-lo a l'historial de git:
+i TFQ5. També es van treure les carpetes de proves de TensorFold Python, vLLM amb
+Flash-Next, TensorFold 1.1.2, EXL3, snapshots i Qwen3.8-27B. La resta d'informes
+continua a `benchmarks/` i a `archive/benchmarks/`; si citen un YAML o una carpeta
+que ja no hi és, cal buscar-los a l'historial de git:
 
 ```bash
-git log --diff-filter=D --name-only --oneline -- docker/models docker/archive/models
+git log --diff-filter=D --name-only --oneline -- docker/models docker/archive/models docker/benchmarks
 git show COMMIT^:docker/models/NOM_DEL_PERFIL.yml
 ```
 
