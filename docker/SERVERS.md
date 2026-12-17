@@ -12,14 +12,14 @@ no ha d'arrencar ni aturar contenidors remots. El desti habitual de la copia es
 `~/docker`. Mantén els hosts, usuaris, ports i claus SSH reals a la configuracio
 local, per exemple amb un alias a `~/.ssh/config`.
 
-La copia remota dels fitxers versionats ha de coincidir amb l'origen local.
+La copia remota dels perfils que es conserven ha de coincidir amb l'origen local.
 Els tokens son locals de cada servidor i es preserven durant la sincronitzacio.
 Exemple executat des de l'arrel del repositori, substituint `gpu-server` pel teu
 alias SSH local:
 
 ```bash
-rsync -av --delete --dry-run --exclude='tokens.env' --exclude='.DS_Store' --exclude='__pycache__/' docker/ gpu-server:~/docker/
-rsync -av --delete --exclude='tokens.env' --exclude='.DS_Store' --exclude='__pycache__/' docker/ gpu-server:~/docker/
+rsync -av --dry-run --exclude='tokens.env' --exclude='.DS_Store' --exclude='__pycache__/' docker/ gpu-server:~/docker/
+rsync -av --exclude='tokens.env' --exclude='.DS_Store' --exclude='__pycache__/' docker/ gpu-server:~/docker/
 ssh gpu-server
 cd ~/docker
 ```
@@ -30,7 +30,9 @@ al servidor segons el README.
 
 Abans de retirar un YAML de la copia remota, atura el seu desplegament i, si es
 vol alliberar espai, elimina'n els volums amb aquell fitxer encara disponible.
-La sincronitzacio amb `--delete` nomes retira fitxers; no neteja recursos Docker.
+No sincronitzis amb `--delete` mentre hi hagi contenidors aturats de perfils que
+aquí ja s'han retirat: n'esborraria els YAML, que només queden al servidor.
+A més, `--delete` nomes retira fitxers; no neteja recursos Docker.
 Per migrar un contenidor creat amb la disposicio anterior, segueix la seccio de
 migracio del README abans del primer `up`.
 

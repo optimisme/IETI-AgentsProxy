@@ -1,12 +1,13 @@
 # Arxiu de proves TensorFold Zig
 
-Perfils, patches i campanyes de TensorFold Zig superats per la millor build
-actual: [`../models/qwen38-flash-next-tensorfold-117-mlx-4bit-vision-128gb-best.yml`](../models/qwen38-flash-next-tensorfold-117-mlx-4bit-vision-128gb-best.yml)
-i [el seu informe](../benchmarks/tensorfold-zig-117-20261027/REPORT.md).
+Patches i campanyes de TensorFold Zig amb Flash-Next, superats per
+[la build 1.1.7](../benchmarks/tensorfold-zig-117-20261027/REPORT.md) i, des del
+desembre, per Qwen4-35B-A3B. Els perfils YAML d'aquestes proves es van retirar el
+17 de desembre i només són a l'historial de git.
 
-Es conserven com a registre: 1.1.0 (`tensorfold-110-*`), 1.1.2, 1.1.4, els perfils
+Es conserven com a registre: 1.1.0 (`tensorfold-110-*`), 1.1.2, 1.1.4, les proves
 Zig INT4 i NVIDIA FP4 del 18 d'octubre i els patches corresponents. L'estructura
-replica `docker/` (`models/`, `benchmarks/`, `patches/`), de manera que els camins
+replica `docker/` (`benchmarks/`, `patches/`), de manera que els camins
 relatius entre elements arxivats continuen funcionant; els scripts que apunten a
 `~/docker/models/...` a la màquina de proves s'han de corregir abans de tornar-los
 a executar.
