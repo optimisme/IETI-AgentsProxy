@@ -18,6 +18,12 @@ Per tornar a la 1.4.2 en un servidor:
 `docker stop qwen4_35b_a3b_tensorfold_143_cuda` i
 `docker start qwen4_35b_a3b_tensorfold_142_cuda`.
 
+Aquest perfil necessita volums ja preparats. Per a una DGX Spark nova sense
+aquest projecte hi ha
+[`qwen4-35b-a3b-tensorfold-143-nvfp4-128gb-standalone.yml`](models/qwen4-35b-a3b-tensorfold-143-nvfp4-128gb-standalone.yml):
+un sol fitxer que compila TensorFold 1.4.3, baixa els pesos (uns 44 GiB) i
+arrenca el servidor. Encara no s'ha provat una instal·lació de zero.
+
 La 1.4.4 es va provar el mateix dia i es va descartar: reté uns 11 GiB més amb
 converses de mida variable i deixa 21 GiB lliures en la prova de capacitat. Hi
 ha un avís obert d'esgotament de memòria en una GB10
