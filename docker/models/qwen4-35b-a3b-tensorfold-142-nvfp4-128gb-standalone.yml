@@ -16,6 +16,7 @@
 # The API is OpenAI-compatible: http://127.0.0.1:8000/v1. It has no authentication, so it listens on this machine only.
 # To open it to a trusted network: BIND_ADDRESS=0.0.0.0 docker compose -f ... up -d
 # Images work (PNG and JPEG, one per request); WebP and video do not, their libraries are not included.
+# Served model: RadixArk/Qwen4-35B-A3B-NVFP4
 name: qwen4-35b-a3b-tensorfold-142-standalone
 
 x-image: &image nvcr.io/nvidia/pytorch:26.07-py3@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c
@@ -103,6 +104,9 @@ services:
   server:
     image: *image
     platform: linux/arm64
+    labels:
+      com.ieti.inference: "true"
+      com.ieti.profile: "qwen4-35b-a3b-tensorfold-142-nvfp4-128gb-standalone.yml"
     depends_on:
       prepare:
         condition: service_completed_successfully

@@ -19,6 +19,7 @@
 #
 # Same source, build options, weights and serving settings as qwen4-35b-a3b-tensorfold-143-nvfp4-128gb.yml, the profile
 # in production, which needs volumes prepared beforehand. This file has not been run from scratch yet (2026-12-17).
+# Served model: RadixArk/Qwen4-35B-A3B-NVFP4
 name: qwen4-35b-a3b-tensorfold-143-standalone
 
 x-image: &image nvcr.io/nvidia/pytorch:26.07-py3@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c
@@ -106,6 +107,9 @@ services:
   server:
     image: *image
     platform: linux/arm64
+    labels:
+      com.ieti.inference: "true"
+      com.ieti.profile: "qwen4-35b-a3b-tensorfold-143-nvfp4-128gb-standalone.yml"
     depends_on:
       prepare:
         condition: service_completed_successfully
